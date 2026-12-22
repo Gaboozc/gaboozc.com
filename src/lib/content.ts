@@ -27,11 +27,11 @@ export function guideTopicsMeta(topics: string[]): string {
   return topics.join(' · ');
 }
 
-/** Contact form deep-link for requesting a full guide. */
+/** Deep-link to the dedicated guide request form. */
 export function guideContactHref(idOrSlug?: string): string {
-  if (!idOrSlug) return '/contact?topic=guide';
+  if (!idOrSlug) return '/guides#request-guide';
   const slug = guideSlug(idOrSlug);
-  return `/contact?topic=guide&guide=${encodeURIComponent(slug)}`;
+  return `/guides/${encodeURIComponent(slug)}#request-guide`;
 }
 
 export function absoluteUrl(path: string, site: URL | undefined): string {

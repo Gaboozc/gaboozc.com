@@ -2,16 +2,16 @@ export const site = {
   name: 'Gabriel Zavarse',
   title: 'Gabriel Zavarse',
   description:
-    'Gabriel Zavarse — AI & Full-Stack Engineer, founder of AlphaDev Studios, AI Engineering professor and mentor at 4Geeks Academy. Based in Mexico, working remotely with teams in the US and Latin America.',
+    'Gabriel Zavarse — AI & Full-Stack Engineer, AI Engineering professor and mentor at 4Geeks Academy. Based in Mexico, working remotely with teams in the US and Latin America.',
   headline:
     'AI & Full-Stack Engineer building production APIs, RAG search, and governed multi-agent workflows.',
   subline:
     'Used to wire telecommunications for theme parks, hotels, and hospitals; now I wire agents—and still hate messy cables.',
   about: {
-    p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer and founder of AlphaDev Studios. I'm based in Mexico and work remotely with teams in the US and Latin America.",
+    p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer based in Mexico. I work remotely with teams in the US and Latin America.",
     p2: "I moved into software after three years in telecommunications as Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. I founded AlphaDev Studios in 2025 during that transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy across US cohorts.",
   },
-  aboutSubtitle: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico',
+  aboutSubtitle: 'AI & Full-Stack Engineer · Mexico',
   faqsSubtitle: 'Answers to the questions visitors, recruiters, and clients ask most.',
   blogSubtitle: 'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software.',
   guidesSubtitle:
@@ -46,7 +46,7 @@ export const facts = [
   },
   {
     label: 'role',
-    value: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios',
+    value: 'AI & Full-Stack Engineer',
   },
   {
     label: 'before software',

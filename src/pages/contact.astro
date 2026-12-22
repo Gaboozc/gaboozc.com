@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
-import { getGuides, guideSlug } from '../lib/content';
 import { ICONS } from '../data/site';
 import { pages } from '../i18n/pages';
-import { guidesEs } from '../i18n/content-es';
+import { AMERICAS_DIAL_CODES, MESSAGE_MIN_LENGTH } from '../../shared/form-constants';
 
-const guides = await getGuides();
 const t = pages.contact;
 ---
 <Base
@@ -39,6 +37,7 @@ const t = pages.contact;
         id="contact-form"
         class="contact-form"
         novalidate
+        data-msg-min={MESSAGE_MIN_LENGTH}
         data-msg-sending-en={t.en.sending}
         data-msg-sending-es={t.es.sending}
         data-msg-submit-en={t.en.submit}
@@ -47,6 +46,12 @@ const t = pages.contact;
         data-msg-err-es={t.es.errGeneric}
         data-msg-net-en={t.en.errNetwork}
         data-msg-net-es={t.es.errNetwork}
+        data-msg-required-en={t.en.requiredField}
+        data-msg-required-es={t.es.requiredField}
+        data-msg-email-en={t.en.invalidEmail}
+        data-msg-email-es={t.es.invalidEmail}
+        data-msg-short-en={t.en.messageTooShort}
+        data-msg-short-es={t.es.messageTooShort}
       >
         <div class="hp" aria-hidden="true">
           <label for="company_website">Company website</label>
@@ -59,20 +64,72 @@ const t = pages.contact;
           />
         </div>
 
-        <div class="field">
-          <label for="name">
-            <span class="lang-en">{t.en.name}</span>
-            <span class="lang-es">{t.es.name}</span>
-          </label>
-          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" />
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">
+              <span class="lang-en">{t.en.firstName}</span>
+              <span class="lang-es">{t.es.firstName}</span>
+            </label>
+            <input id="firstName" name="firstName" type="text" required maxlength="80" autocomplete="given-name" />
+            <p class="field-error" data-error-for="firstName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="lastName">
+              <span class="lang-en">{t.en.lastName}</span>
+              <span class="lang-es">{t.es.lastName}</span>
+            </label>
+            <input id="lastName" name="lastName" type="text" required maxlength="80" autocomplete="family-name" />
+            <p class="field-error" data-error-for="lastName" hidden></p>
+          </div>
         </div>
 
         <div class="field">
+          <label for="contactMethod">
+            <span class="lang-en">{t.en.contactMethod}</span>
+            <span class="lang-es">{t.es.contactMethod}</span>
+          </label>
+          <select id="contactMethod" name="contactMethod" required>
+            <option value="" data-label-en={t.en.contactMethodPlaceholder} data-label-es={t.es.contactMethodPlaceholder}>{t.en.contactMethodPlaceholder}</option>
+            <option value="email" data-label-en={t.en.methodEmail} data-label-es={t.es.methodEmail}>{t.en.methodEmail}</option>
+            <option value="phone" data-label-en={t.en.methodPhone} data-label-es={t.es.methodPhone}>{t.en.methodPhone}</option>
+            <option value="whatsapp" data-label-en={t.en.methodWhatsapp} data-label-es={t.es.methodWhatsapp}>{t.en.methodWhatsapp}</option>
+          </select>
+          <p class="field-error" data-error-for="contactMethod" hidden></p>
+        </div>
+
+        <div class="field" id="email-field" hidden>
           <label for="email">
             <span class="lang-en">{t.en.email}</span>
             <span class="lang-es">{t.es.email}</span>
           </label>
-          <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" />
+          <input id="email" name="email" type="email" maxlength="200" autocomplete="email" />
+          <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="field-row phone-fields" id="phone-fields" hidden>
+          <div class="field">
+            <label for="countryCode">
+              <span class="lang-en">{t.en.countryCode}</span>
+              <span class="lang-es">{t.es.countryCode}</span>
+            </label>
+            <select id="countryCode" name="countryCode">
+              <option value="" data-label-en={t.en.countryCodePlaceholder} data-label-es={t.es.countryCodePlaceholder}>{t.en.countryCodePlaceholder}</option>
+              {AMERICAS_DIAL_CODES.map((entry) => (
+                <option value={entry.code} data-label-en={entry.labelEn} data-label-es={entry.labelEs}>
+                  {entry.labelEn}
+                </option>
+              ))}
+            </select>
+            <p class="field-error" data-error-for="countryCode" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">
+              <span class="lang-en">{t.en.phone}</span>
+              <span class="lang-es">{t.es.phone}</span>
+            </label>
+            <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel-national" />
+            <p class="field-error" data-error-for="phone" hidden></p>
+          </div>
         </div>
 
         <div class="field">
@@ -82,44 +139,13 @@ const t = pages.contact;
           </label>
           <select id="topic" name="topic" required>
             <option value="" data-label-en={t.en.topicPlaceholder} data-label-es={t.es.topicPlaceholder}>{t.en.topicPlaceholder}</option>
-            <option value="guide" data-label-en={t.en.topicGuide} data-label-es={t.es.topicGuide}>{t.en.topicGuide}</option>
+            <option value="service" data-label-en={t.en.topicService} data-label-es={t.es.topicService}>{t.en.topicService}</option>
             <option value="consulting" data-label-en={t.en.topicConsulting} data-label-es={t.es.topicConsulting}>{t.en.topicConsulting}</option>
-            <option value="role" data-label-en={t.en.topicRole} data-label-es={t.es.topicRole}>{t.en.topicRole}</option>
+            <option value="hiring" data-label-en={t.en.topicHiring} data-label-es={t.es.topicHiring}>{t.en.topicHiring}</option>
+            <option value="collaboration" data-label-en={t.en.topicCollaboration} data-label-es={t.es.topicCollaboration}>{t.en.topicCollaboration}</option>
             <option value="general" data-label-en={t.en.topicGeneral} data-label-es={t.es.topicGeneral}>{t.en.topicGeneral}</option>
           </select>
-        </div>
-
-        <div class="field-row guide-fields" id="guide-fields" hidden>
-          <div class="field">
-            <label for="guide">
-              <span class="lang-en">{t.en.guide}</span>
-              <span class="lang-es">{t.es.guide}</span>
-            </label>
-            <select id="guide" name="guide">
-              <option value="" data-label-en={t.en.guidePlaceholder} data-label-es={t.es.guidePlaceholder}>{t.en.guidePlaceholder}</option>
-              {guides.map((entry) => {
-                const slug = guideSlug(entry.id);
-                const esTitle = guidesEs[slug]?.title ?? entry.data.title;
-                return (
-                  <option value={slug} data-label-en={entry.data.title} data-label-es={esTitle}>
-                    {entry.data.title}
-                  </option>
-                );
-              })}
-              <option value="all" data-label-en={t.en.guideAll} data-label-es={t.es.guideAll}>{t.en.guideAll}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="edition">
-              <span class="lang-en">{t.en.edition}</span>
-              <span class="lang-es">{t.es.edition}</span>
-            </label>
-            <select id="edition" name="edition">
-              <option value="en" data-label-en={t.en.editionEn} data-label-es={t.es.editionEn}>{t.en.editionEn}</option>
-              <option value="es" data-label-en={t.en.editionEs} data-label-es={t.es.editionEs}>{t.en.editionEs}</option>
-              <option value="both" selected data-label-en={t.en.editionBoth} data-label-es={t.es.editionBoth}>{t.en.editionBoth}</option>
-            </select>
-          </div>
+          <p class="field-error" data-error-for="topic" hidden></p>
         </div>
 
         <div class="field">
@@ -127,7 +153,12 @@ const t = pages.contact;
             <span class="lang-en">{t.en.message}</span>
             <span class="lang-es">{t.es.message}</span>
           </label>
-          <textarea id="message" name="message" required maxlength="4000" rows="6"></textarea>
+          <textarea id="message" name="message" required maxlength="4000" minlength={MESSAGE_MIN_LENGTH} rows="6"></textarea>
+          <p class="field-hint">
+            <span class="lang-en">{t.en.messageHint}</span>
+            <span class="lang-es">{t.es.messageHint}</span>
+          </p>
+          <p class="field-error" data-error-for="message" hidden></p>
         </div>
 
         <div class="form-actions">
@@ -167,54 +198,138 @@ const t = pages.contact;
 
   function initContactForm() {
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
-    const guideFields = document.getElementById('guide-fields') as HTMLElement | null;
-    const guideEl = document.getElementById('guide') as HTMLSelectElement | null;
+    const methodEl = document.getElementById('contactMethod') as HTMLSelectElement | null;
+    const emailField = document.getElementById('email-field') as HTMLElement | null;
+    const phoneFields = document.getElementById('phone-fields') as HTMLElement | null;
+    const emailEl = document.getElementById('email') as HTMLInputElement | null;
+    const countryEl = document.getElementById('countryCode') as HTMLSelectElement | null;
+    const phoneEl = document.getElementById('phone') as HTMLInputElement | null;
+    const messageEl = document.getElementById('message') as HTMLTextAreaElement | null;
     const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
     const statusEl = document.getElementById('contact-status') as HTMLElement | null;
     const successEl = document.getElementById('contact-success') as HTMLElement | null;
 
-    if (!form || form.dataset.bound === '1') {
-      if (topicEl && guideEl && guideFields) {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('topic') === 'guide') {
-          topicEl.value = 'guide';
-          guideFields.hidden = false;
-          guideEl.required = true;
-          const guide = params.get('guide');
-          if (guide && Array.from(guideEl.options).some((o) => o.value === guide)) {
-            guideEl.value = guide;
-          }
-        }
-      }
+    if (!form || !methodEl || !emailField || !phoneFields || !emailEl || !countryEl || !phoneEl || !messageEl) return;
+    if (form.dataset.bound === '1') {
+      syncMethodFields();
       return;
     }
     form.dataset.bound = '1';
 
-    function syncGuideFields() {
-      if (!topicEl || !guideFields || !guideEl) return;
-      const isGuide = topicEl.value === 'guide';
-      guideFields.hidden = !isGuide;
-      guideEl.required = isGuide;
-      if (!isGuide) guideEl.value = '';
-    }
+    const minLen = Number(form.getAttribute('data-msg-min') || '15');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    function prefillFromQuery() {
-      if (!topicEl || !guideEl) return;
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('topic') === 'guide') {
-        topicEl.value = 'guide';
-        syncGuideFields();
-        const guide = params.get('guide');
-        if (guide && Array.from(guideEl.options).some((o) => o.value === guide)) {
-          guideEl.value = guide;
-        }
+    function setError(name: string, message: string | null) {
+      const el = form!.querySelector(`[data-error-for="${name}"]`) as HTMLElement | null;
+      const control = form!.elements.namedItem(name) as HTMLElement | null;
+      if (!el) return;
+      if (message) {
+        el.textContent = message;
+        el.hidden = false;
+        control?.setAttribute('aria-invalid', 'true');
+      } else {
+        el.textContent = '';
+        el.hidden = true;
+        control?.removeAttribute('aria-invalid');
       }
     }
 
-    topicEl?.addEventListener('change', syncGuideFields);
-    prefillFromQuery();
-    syncGuideFields();
+    function clearErrors() {
+      form!.querySelectorAll('[data-error-for]').forEach((node) => {
+        const el = node as HTMLElement;
+        el.textContent = '';
+        el.hidden = true;
+      });
+      form!.querySelectorAll('[aria-invalid]').forEach((node) => node.removeAttribute('aria-invalid'));
+    }
+
+    function syncMethodFields() {
+      const method = methodEl!.value;
+      const showEmail = method === 'email';
+      const showPhone = method === 'phone' || method === 'whatsapp';
+
+      emailField!.hidden = !showEmail;
+      phoneFields!.hidden = !showPhone;
+
+      emailEl!.required = showEmail;
+      countryEl!.required = showPhone;
+      phoneEl!.required = showPhone;
+
+      if (!showEmail) {
+        emailEl!.value = '';
+        setError('email', null);
+      }
+      if (!showPhone) {
+        countryEl!.value = '';
+        phoneEl!.value = '';
+        setError('countryCode', null);
+        setError('phone', null);
+      }
+    }
+
+    function validateLiveMessage() {
+      const value = messageEl!.value.trim();
+      if (!value) {
+        setError('message', formMsg(form!, 'required'));
+        return false;
+      }
+      if (value.length < minLen) {
+        setError('message', formMsg(form!, 'short'));
+        return false;
+      }
+      setError('message', null);
+      return true;
+    }
+
+    function validateAll(): boolean {
+      clearErrors();
+      let ok = true;
+      const required = formMsg(form!, 'required');
+
+      const firstName = String(new FormData(form!).get('firstName') ?? '').trim();
+      const lastName = String(new FormData(form!).get('lastName') ?? '').trim();
+      const method = methodEl!.value;
+      const topic = String(new FormData(form!).get('topic') ?? '').trim();
+
+      if (!firstName) { setError('firstName', required); ok = false; }
+      if (!lastName) { setError('lastName', required); ok = false; }
+      if (!method) { setError('contactMethod', required); ok = false; }
+      if (!topic) { setError('topic', required); ok = false; }
+
+      if (method === 'email') {
+        const email = emailEl!.value.trim();
+        if (!email) { setError('email', required); ok = false; }
+        else if (!emailRe.test(email)) { setError('email', formMsg(form!, 'email')); ok = false; }
+      } else if (method === 'phone' || method === 'whatsapp') {
+        if (!countryEl!.value) { setError('countryCode', required); ok = false; }
+        if (!phoneEl!.value.trim()) { setError('phone', required); ok = false; }
+      }
+
+      if (!validateLiveMessage()) ok = false;
+      return ok;
+    }
+
+    methodEl.addEventListener('change', () => {
+      setError('contactMethod', null);
+      syncMethodFields();
+    });
+    messageEl.addEventListener('input', validateLiveMessage);
+    messageEl.addEventListener('blur', validateLiveMessage);
+    document.addEventListener('gz:lang', () => {
+      const err = form.querySelector('[data-error-for="message"]') as HTMLElement | null;
+      if (err && !err.hidden) validateLiveMessage();
+      if (submitBtn && !submitBtn.disabled) {
+        submitBtn.textContent = formMsg(form, 'submit');
+      }
+    });
+
+    ['firstName', 'lastName', 'topic', 'email', 'countryCode', 'phone'].forEach((name) => {
+      const el = form.elements.namedItem(name) as HTMLElement | null;
+      el?.addEventListener('change', () => setError(name, null));
+      el?.addEventListener('input', () => setError(name, null));
+    });
+
+    syncMethodFields();
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -222,16 +337,26 @@ const t = pages.contact;
 
       statusEl.textContent = '';
       statusEl.classList.remove('is-error');
+
+      if (!validateAll()) {
+        statusEl.textContent = formMsg(form, 'required');
+        statusEl.classList.add('is-error');
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = formMsg(form, 'sending');
 
       const data = new FormData(form);
       const payload = {
-        name: String(data.get('name') ?? ''),
+        formType: 'contact',
+        firstName: String(data.get('firstName') ?? ''),
+        lastName: String(data.get('lastName') ?? ''),
+        contactMethod: String(data.get('contactMethod') ?? ''),
         email: String(data.get('email') ?? ''),
+        countryCode: String(data.get('countryCode') ?? ''),
+        phone: String(data.get('phone') ?? ''),
         topic: String(data.get('topic') ?? ''),
-        guide: String(data.get('guide') ?? ''),
-        edition: String(data.get('edition') ?? ''),
         message: String(data.get('message') ?? ''),
         company_website: String(data.get('company_website') ?? ''),
       };

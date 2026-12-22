@@ -9,6 +9,7 @@ import {
   guideSlug,
   guideTopicsMeta,
 } from '../../lib/content';
+import GuideRequestForm from '../../components/GuideRequestForm.astro';
 import { ICONS } from '../../data/site';
 import { ui } from '../../i18n/ui';
 import { guidesEs } from '../../i18n/content-es';
@@ -91,6 +92,10 @@ const tGuides = pages.guides;
         </a>
       </div>
     </aside>
+
+    <div style="margin-top: 28px;">
+      <GuideRequestForm selectedGuide={slug} />
+    </div>
 
     <nav class="pager" aria-label="Guide navigation">
       {prev ? (

@@ -31,9 +31,9 @@ export const ui = {
     openContact: 'Open contact form →',
     ctaGuideTitle: 'Want the full guide (EN & ES editions)?',
     ctaGuideBody:
-      'Fill out the contact form to request the full guide (EN & ES editions). This page is a summary only.',
+      'Use the guide request form below to request the full guide (EN & ES editions). This page is a summary only.',
     ctaGuidesIndexBody:
-      'Fill out the contact form to request the full guide (EN & ES editions). Summaries stay on this site.',
+      'Use the guide request form below to request the full guide (EN & ES editions). Summaries stay on this site.',
   },
   es: {
     skip: 'Saltar al contenido',
@@ -67,9 +67,9 @@ export const ui = {
     openContact: 'Abrir formulario de contacto →',
     ctaGuideTitle: '¿Quieres la guía completa (ediciones EN y ES)?',
     ctaGuideBody:
-      'Completa el formulario de contacto para pedir la guía completa (ediciones EN y ES). Esta página es solo un resumen.',
+      'Usa el formulario de solicitud de guía más abajo para pedir la guía completa (ediciones EN y ES). Esta página es solo un resumen.',
     ctaGuidesIndexBody:
-      'Completa el formulario de contacto para pedir la guía completa (ediciones EN y ES). En este sitio solo están los resúmenes.',
+      'Usa el formulario de solicitud de guía más abajo para pedir la guía completa (ediciones EN y ES). En este sitio solo están los resúmenes.',
   },
 } as const;
 

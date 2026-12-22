@@ -23,32 +23,48 @@ const featuredGuides = featuredGuideIds
 const featuredProjects = systems.slice(0, 3);
 const latestPosts = writing.slice(0, 3);
 ---
-<Base section="home">
+<Base
+  section="home"
+  description={site.description}
+  descriptionEs="Gabriel Zavarse — Ingeniero de IA y Full-Stack, profesor y mentor de AI Engineering en 4Geeks Academy. Con base en México, trabaja en remoto con equipos en EE. UU. y Latinoamérica."
+>
   <main class="page-main shell">
     <div class="bento">
       <!-- Hero -->
-      <section class="card card-glow span-8" aria-labelledby="home-name">
-        <p class="eyebrow lang-en">{t.en.eyebrow}</p>
-        <p class="eyebrow lang-es">{t.es.eyebrow}</p>
-        <h1 id="home-name">{site.name}</h1>
-        <p class="lede lang-en">{t.en.lede}</p>
-        <p class="lede lang-es">{t.es.lede}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/guides">
-            <span class="lang-en">{t.en.ctaGuides}</span>
-            <span class="lang-es">{t.es.ctaGuides}</span>
-          </a>
-          <a class="btn btn-secondary" href="/contact">
-            <span class="lang-en">{t.en.ctaContact}</span>
-            <span class="lang-es">{t.es.ctaContact}</span>
-          </a>
+      <section class="card card-glow span-8 hero-card" aria-labelledby="home-name">
+        <div class="hero-copy">
+          <p class="eyebrow lang-en">{t.en.eyebrow}</p>
+          <p class="eyebrow lang-es">{t.es.eyebrow}</p>
+          <h1 id="home-name">{site.name}</h1>
+          <p class="lede lang-en">{t.en.lede}</p>
+          <p class="lede lang-es">{t.es.lede}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/guides">
+              <span class="lang-en">{t.en.ctaGuides}</span>
+              <span class="lang-es">{t.es.ctaGuides}</span>
+            </a>
+            <a class="btn btn-secondary" href="/contact">
+              <span class="lang-en">{t.en.ctaContact}</span>
+              <span class="lang-es">{t.es.ctaContact}</span>
+            </a>
+          </div>
+          <div class="inline-links">
+            <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
+          </div>
         </div>
-        <div class="inline-links">
-          <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
-          <span class="sep" aria-hidden="true">·</span>
-          <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
-          <span class="sep" aria-hidden="true">·</span>
-          <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
+        <div class="hero-portrait">
+          <img
+            src="/images/gabriel-zavarse.jpg"
+            alt="Gabriel Zavarse"
+            width="1433"
+            height="1600"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -115,9 +131,9 @@ const latestPosts = writing.slice(0, 3);
           })}
         </ul>
         <div class="card-foot">
-          <a href="/guides">
-            <span class="lang-en">{t.en.browseGuides}</span>
-            <span class="lang-es">{t.es.browseGuides}</span>
+          <a href="/guides#request-guide">
+            <span class="lang-en">{t.en.requestGuideCta}</span>
+            <span class="lang-es">{t.es.requestGuideCta}</span>
           </a>
         </div>
       </section>
@@ -200,6 +216,10 @@ const latestPosts = writing.slice(0, 3);
           <a class="btn btn-primary" href="/contact">
             <span class="lang-en">{t.en.openForm}</span>
             <span class="lang-es">{t.es.openForm}</span>
+          </a>
+          <a class="btn btn-secondary" href="/guides#request-guide">
+            <span class="lang-en">{t.en.requestGuideCta}</span>
+            <span class="lang-es">{t.es.requestGuideCta}</span>
           </a>
         </div>
       </section>

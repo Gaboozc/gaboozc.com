@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '## Identity',
     '',
     `- Name: ${site.name}`,
-    '- Role: AI & Full-Stack Engineer; founder of AlphaDev Studios (founded 2025)',
+    '- Role: AI & Full-Stack Engineer',
     '- Base: Mexico',
     '- Work: remote with teams in the US and Latin America',
     '- Studio: AlphaDev Studios — founded in 2025 during the transition from telecommunications to software development and AI engineering; collaborating across fields like marketing evolved into digital engineering (alphadev.studio)',
@@ -81,7 +81,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '## Notes',
     '',
     '- No write APIs are offered except the contact form POST endpoint.',
-    '- Guide PDFs are not hosted here; request full guides through /contact.',
+    '- Guide PDFs are not hosted here; request full guides through /guides#request-guide.',
     '',
   ];
 

@@ -1,0 +1,256 @@
+---
+import { getGuides, guideSlug } from '../lib/content';
+import { pages } from '../i18n/pages';
+import { guidesEs } from '../i18n/content-es';
+
+interface Props {
+  /** Pre-select this guide slug on detail pages. */
+  selectedGuide?: string;
+}
+
+const { selectedGuide } = Astro.props;
+const guides = await getGuides();
+const t = pages.guideRequest;
+const formId = selectedGuide ? `guide-request-form-${selectedGuide}` : 'guide-request-form';
+---
+<section id="request-guide" class="card panel-pad guide-request-card" aria-labelledby="guide-request-title">
+  <h2 id="guide-request-title">
+    <span class="lang-en">{t.en.title}</span>
+    <span class="lang-es">{t.es.title}</span>
+  </h2>
+  <p class="contact-note lang-en">{t.en.intro}</p>
+  <p class="contact-note lang-es">{t.es.intro}</p>
+
+  <form
+    id={formId}
+    class="contact-form guide-request-form"
+    novalidate
+    data-msg-sending-en={t.en.sending}
+    data-msg-sending-es={t.es.sending}
+    data-msg-submit-en={t.en.submit}
+    data-msg-submit-es={t.es.submit}
+    data-msg-err-en={t.en.errGeneric}
+    data-msg-err-es={t.es.errGeneric}
+    data-msg-net-en={t.en.errNetwork}
+    data-msg-net-es={t.es.errNetwork}
+    data-msg-required-en={t.en.requiredField}
+    data-msg-required-es={t.es.requiredField}
+    data-msg-email-en={t.en.invalidEmail}
+    data-msg-email-es={t.es.invalidEmail}
+  >
+    <div class="hp" aria-hidden="true">
+      <label for={`${formId}-company_website`}>Company website</label>
+      <input
+        type="text"
+        id={`${formId}-company_website`}
+        name="company_website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-email`}>
+        <span class="lang-en">{t.en.email}</span>
+        <span class="lang-es">{t.es.email}</span>
+      </label>
+      <input id={`${formId}-email`} name="email" type="email" required maxlength="200" autocomplete="email" />
+      <p class="field-error" data-error-for="email" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-guide`}>
+        <span class="lang-en">{t.en.guide}</span>
+        <span class="lang-es">{t.es.guide}</span>
+      </label>
+      <select id={`${formId}-guide`} name="guide" required>
+        <option value="" data-label-en={t.en.guidePlaceholder} data-label-es={t.es.guidePlaceholder}>{t.en.guidePlaceholder}</option>
+        {guides.map((entry) => {
+          const slug = guideSlug(entry.id);
+          const esTitle = guidesEs[slug]?.title ?? entry.data.title;
+          return (
+            <option
+              value={slug}
+              selected={selectedGuide === slug}
+              data-label-en={entry.data.title}
+              data-label-es={esTitle}
+            >
+              {entry.data.title}
+            </option>
+          );
+        })}
+      </select>
+      <p class="field-error" data-error-for="guide" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for={`${formId}-edition`}>
+        <span class="lang-en">{t.en.edition}</span>
+        <span class="lang-es">{t.es.edition}</span>
+      </label>
+      <select id={`${formId}-edition`} name="edition" required>
+        <option value="en" data-label-en={t.en.editionEn} data-label-es={t.es.editionEn}>{t.en.editionEn}</option>
+        <option value="es" data-label-en={t.en.editionEs} data-label-es={t.es.editionEs}>{t.en.editionEs}</option>
+        <option value="both" selected data-label-en={t.en.editionBoth} data-label-es={t.es.editionBoth}>{t.en.editionBoth}</option>
+      </select>
+      <p class="field-error" data-error-for="edition" hidden></p>
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="btn btn-primary"
+        type="submit"
+        data-label-en={t.en.submit}
+        data-label-es={t.es.submit}
+      >{t.en.submit}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <div class="form-success" data-guide-success hidden>
+    <h2>
+      <span class="lang-en">{t.en.successTitle}</span>
+      <span class="lang-es">{t.es.successTitle}</span>
+    </h2>
+    <p class="lang-en">{t.en.successBody}</p>
+    <p class="lang-es">{t.es.successBody}</p>
+  </div>
+</section>
+
+<script>
+  function currentLang(): 'en' | 'es' {
+    const lang = document.documentElement.getAttribute('data-lang');
+    return lang === 'es' ? 'es' : 'en';
+  }
+
+  function formMsg(form: HTMLFormElement, key: string): string {
+    const lang = currentLang();
+    return form.getAttribute(`data-msg-${key}-${lang}`) || form.getAttribute(`data-msg-${key}-en`) || '';
+  }
+
+  function initGuideRequestForms() {
+    const forms = document.querySelectorAll<HTMLFormElement>('form.guide-request-form');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    forms.forEach((form) => {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+
+      const section = form.closest('#request-guide') as HTMLElement | null;
+      const statusEl = form.querySelector('.form-status') as HTMLElement | null;
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      const successEl = section?.querySelector('[data-guide-success]') as HTMLElement | null;
+
+      function setError(name: string, message: string | null) {
+        const el = form.querySelector(`[data-error-for="${name}"]`) as HTMLElement | null;
+        const control = form.elements.namedItem(name) as HTMLElement | null;
+        if (!el) return;
+        if (message) {
+          el.textContent = message;
+          el.hidden = false;
+          control?.setAttribute('aria-invalid', 'true');
+        } else {
+          el.textContent = '';
+          el.hidden = true;
+          control?.removeAttribute('aria-invalid');
+        }
+      }
+
+      function clearErrors() {
+        form.querySelectorAll('[data-error-for]').forEach((node) => {
+          const el = node as HTMLElement;
+          el.textContent = '';
+          el.hidden = true;
+        });
+        form.querySelectorAll('[aria-invalid]').forEach((node) => node.removeAttribute('aria-invalid'));
+      }
+
+      function validateAll(): boolean {
+        clearErrors();
+        let ok = true;
+        const required = formMsg(form, 'required');
+        const data = new FormData(form);
+        const email = String(data.get('email') ?? '').trim();
+        const guide = String(data.get('guide') ?? '').trim();
+        const edition = String(data.get('edition') ?? '').trim();
+
+        if (!email) {
+          setError('email', required);
+          ok = false;
+        } else if (!emailRe.test(email)) {
+          setError('email', formMsg(form, 'email'));
+          ok = false;
+        }
+        if (!guide) {
+          setError('guide', required);
+          ok = false;
+        }
+        if (!edition) {
+          setError('edition', required);
+          ok = false;
+        }
+        return ok;
+      }
+
+      ['email', 'guide', 'edition'].forEach((name) => {
+        const el = form.elements.namedItem(name) as HTMLElement | null;
+        el?.addEventListener('change', () => setError(name, null));
+        el?.addEventListener('input', () => setError(name, null));
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!submitBtn || !statusEl || !successEl) return;
+
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-error');
+
+        if (!validateAll()) {
+          statusEl.textContent = formMsg(form, 'required');
+          statusEl.classList.add('is-error');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = formMsg(form, 'sending');
+
+        const data = new FormData(form);
+        const payload = {
+          formType: 'guide',
+          email: String(data.get('email') ?? ''),
+          guide: String(data.get('guide') ?? ''),
+          edition: String(data.get('edition') ?? ''),
+          company_website: String(data.get('company_website') ?? ''),
+        };
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+
+          if (!res.ok || !body.ok) {
+            statusEl.textContent = body.error || formMsg(form, 'err');
+            statusEl.classList.add('is-error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = formMsg(form, 'submit');
+            return;
+          }
+
+          form.hidden = true;
+          successEl.hidden = false;
+        } catch {
+          statusEl.textContent = formMsg(form, 'net');
+          statusEl.classList.add('is-error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = formMsg(form, 'submit');
+        }
+      });
+    });
+  }
+
+  initGuideRequestForms();
+  document.addEventListener('astro:page-load', initGuideRequestForms);
+</script>

@@ -8,6 +8,7 @@ import {
   guideSlug,
   guideTopicsMeta,
 } from '../../lib/content';
+import GuideRequestForm from '../../components/GuideRequestForm.astro';
 import { ICONS } from '../../data/site';
 import { pages } from '../../i18n/pages';
 import { ui } from '../../i18n/ui';
@@ -143,5 +144,9 @@ const t = pages.guides;
         </a>
       </div>
     </aside>
+
+    <div style="margin-top: 28px;">
+      <GuideRequestForm />
+    </div>
   </main>
 </Base>

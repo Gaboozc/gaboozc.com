@@ -72,7 +72,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       topics: entry.data.topics,
       editions: entry.data.editions,
       url: absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin),
-      requestVia: absoluteUrl(`/contact?topic=guide&guide=${guideSlug(entry.id)}`, origin),
+      requestVia: absoluteUrl(`/guides/${guideSlug(entry.id)}#request-guide`, origin),
     })),
     systems: systems.map((entry) => ({
       id: entry.id,
