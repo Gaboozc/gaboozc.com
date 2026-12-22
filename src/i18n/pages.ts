@@ -113,7 +113,7 @@ export const pages = {
       items: [
         {
           q: 'Who is Gabriel Zavarse, and what do you do?',
-          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios (founded in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering). I'm based in Mexico and work remotely with teams in the US and Latin America. Since October 2026 I also work as an AI & Backend Systems Engineer on Miami Dade College's Digital Platform.",
+          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios (founded in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering). I'm based in Mexico and work remotely with teams in the US and Latin America. Since October 2026 I also work as an AI System engineer on Miami Dade College's Digital Platform.",
         },
         {
           q: 'What did you do before software engineering?',
@@ -150,7 +150,7 @@ export const pages = {
       items: [
         {
           q: '¿Quién es Gabriel Zavarse y a qué te dedicas?',
-          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios (fundado en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital). Tengo base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI & Backend Systems Engineer en la plataforma digital de Miami Dade College.',
+          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios (fundado en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital). Tengo base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI System engineer en la plataforma digital de Miami Dade College.',
         },
         {
           q: '¿Qué hacías antes de la ingeniería de software?',
