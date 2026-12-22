@@ -262,7 +262,7 @@ export const writingEs: Record<
     tags: ['agencia', 'operaciones'],
     dateLabel: 'Oct 2026',
     dateLabelLong: 'octubre de 2026',
-    bodyHtml: `<p>En 2024 fundé AlphaDev Studios, una agencia de ingeniería digital que entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica. El trabajo incluye plataformas de reservas, tienda e inventario con autenticación, paneles de administración y bases PostgreSQL o Supabase con row-level security.</p>
+    bodyHtml: `<p>Fundé AlphaDev Studios en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital. Es una agencia que entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica. El trabajo incluye plataformas de reservas, tienda e inventario con autenticación, paneles de administración y bases PostgreSQL o Supabase con row-level security.</p>
 <p>Además de los proyectos, corro el estudio con un equipo de agentes de IA. Este post habla de cómo funciona en la práctica, y dónde mantengo a los humanos en el circuito.</p>
 <h2>Los agentes aceleran; no son dueños de las decisiones</h2>
 <p>Los agentes de IA son buenos produciendo una primera versión rápido: scaffolding, componentes, borradores, tests. Lo que no deben hacer es decidir solos qué se entrega a un cliente o qué se publica. En mi flujo, las acciones riesgosas o de cara al exterior esperan aprobación humana. El mismo principio aparece en el flujo editorial multiagente que diseñé en Miami Dade College: automatiza investigación de keywords y SEO y generación de borradores, con aprobación humana antes de publicar.</p>
@@ -346,8 +346,8 @@ export const systemsEs: Record<
   },
   'alphadev-studios': {
     title: 'AlphaDev Studios',
-    summary: 'agencia · ingeniería digital · EE. UU. y LATAM · desde 2024',
-    bodyHtml: `<p>AlphaDev Studios es la agencia de ingeniería digital que fundé en 2024. Entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica.</p>
+    summary: 'agencia · ingeniería digital · EE. UU. y LATAM · desde 2025',
+    bodyHtml: `<p>AlphaDev Studios es la agencia de ingeniería digital que fundé en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital. Entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica.</p>
 <h2>Qué construimos</h2>
 <ul>
 <li>Plataformas de reservas, tienda e inventario</li>

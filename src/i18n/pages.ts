@@ -66,7 +66,7 @@ export const pages = {
         "Before software, I spent 2022 to 2025 in telecommunications at Wiring Technologies Inc as Lead Technician and Project Manager Assistant. I led technical crews delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. The job was about coordinating field teams, schedules and client stakeholders, and making sure handoffs between the crews and management were clean. That habit — plan the work, make every step traceable, hand it off properly — is still how I approach software.",
       hBuild: 'Building software and AI systems',
       pBuild1:
-        'I moved into software in 2024 and founded AlphaDev Studios (alphadev.studio), a digital engineering agency that delivers production full-stack web apps for local service businesses and clients in the US and Latin America: booking, store and inventory platforms with authentication, admin dashboards, and PostgreSQL/Supabase secured with row-level security.',
+        'I moved into software during my transition out of telecommunications and founded AlphaDev Studios (alphadev.studio) in 2025 — collaborating with people across fields like marketing, which naturally evolved into digital engineering. AlphaDev delivers production full-stack web apps for local service businesses and clients in the US and Latin America: booking, store and inventory platforms with authentication, admin dashboards, and PostgreSQL/Supabase secured with row-level security.',
       pBuild2:
         "Since October 2026 I work as an AI & Backend Systems Engineer on Miami Dade College's digital platform. There I built a governed MCP platform that gives AI agents role-based, OAuth 2.0-secured access to backoffice tools, with server-side session tracking and centralized audit logging; semantic search and FAQ retrieval (RAG) to help students find courses; and a multi-agent editorial workflow that automates keyword and SEO research and draft generation, with human approval before publishing.",
       hTeach: 'Teaching',
@@ -89,7 +89,7 @@ export const pages = {
         'Antes del software, de 2022 a 2025 trabajé en telecomunicaciones en Wiring Technologies Inc como Lead Technician y Project Manager Assistant. Lideré cuadrillas técnicas que entregaban infraestructura de red y cableado en parques temáticos, hoteles y hospitales — entre ellos Universal Orlando’s Epic Universe, Orlando Health y renovaciones Marriott. El trabajo era coordinar equipos de campo, calendarios y stakeholders del cliente, y dejar handoffs limpios entre las cuadrillas y la gerencia. Ese hábito — planear el trabajo, dejar cada paso trazable y entregar bien — sigue siendo cómo abordo el software.',
       hBuild: 'Construir software y sistemas de IA',
       pBuild1:
-        'Pasé al software en 2024 y fundé AlphaDev Studios (alphadev.studio), una agencia de ingeniería digital que entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica: reservas, tienda e inventario con autenticación, paneles de administración y PostgreSQL/Supabase con row-level security.',
+        'Pasé al software durante mi transición fuera de las telecomunicaciones y fundé AlphaDev Studios (alphadev.studio) en 2025 — conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital. AlphaDev entrega apps full-stack de producción para negocios de servicios locales y clientes en EE. UU. y Latinoamérica: reservas, tienda e inventario con autenticación, paneles de administración y PostgreSQL/Supabase con row-level security.',
       pBuild2:
         'Desde octubre de 2026 trabajo como AI & Backend Systems Engineer en la plataforma digital de Miami Dade College. Allí construí una plataforma MCP gobernada que da a agentes de IA acceso con roles y OAuth 2.0 a herramientas de backoffice, con seguimiento de sesión en servidor y auditoría centralizada; búsqueda semántica y recuperación de FAQs (RAG) para que los estudiantes encuentren cursos; y un flujo editorial multiagente que automatiza investigación de keywords/SEO y borradores, con aprobación humana antes de publicar.',
       hTeach: 'Docencia',
@@ -111,7 +111,7 @@ export const pages = {
       items: [
         {
           q: 'Who is Gabriel Zavarse, and what do you do?',
-          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios, based in Mexico and working remotely with teams in the US and Latin America. Since October 2026 I also work as an AI & Backend Systems Engineer on Miami Dade College's Digital Platform.",
+          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios (founded in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering). I'm based in Mexico and work remotely with teams in the US and Latin America. Since October 2026 I also work as an AI & Backend Systems Engineer on Miami Dade College's Digital Platform.",
         },
         {
           q: 'What did you do before software engineering?',
@@ -148,7 +148,7 @@ export const pages = {
       items: [
         {
           q: '¿Quién es Gabriel Zavarse y a qué te dedicas?',
-          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios, con base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI & Backend Systems Engineer en la plataforma digital de Miami Dade College.',
+          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios (fundado en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital). Tengo base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI & Backend Systems Engineer en la plataforma digital de Miami Dade College.',
         },
         {
           q: '¿Qué hacías antes de la ingeniería de software?',

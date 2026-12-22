@@ -11,7 +11,7 @@ draft: false
 fullText: true
 ---
 
-In 2024 I founded AlphaDev Studios, a digital engineering agency that delivers production full-stack web apps for local service businesses and clients in the US and Latin America. The work includes booking, store, and inventory platforms with authentication, admin dashboards, and PostgreSQL or Supabase databases secured with row-level security.
+I founded AlphaDev Studios in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering. It delivers production full-stack web apps for local service businesses and clients in the US and Latin America. The work includes booking, store, and inventory platforms with authentication, admin dashboards, and PostgreSQL or Supabase databases secured with row-level security.
 
 Alongside the projects, I run the studio with a team of AI agents. This post is about how that works in practice, and where I keep humans in the loop.
 

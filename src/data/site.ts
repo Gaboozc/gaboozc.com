@@ -9,7 +9,7 @@ export const site = {
     'Used to wire telecommunications for theme parks, hotels, and hospitals; now I wire agents—and still hate messy cables.',
   about: {
     p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer and founder of AlphaDev Studios. I'm based in Mexico and work remotely with teams in the US and Latin America.",
-    p2: "I moved into software in 2024 after three years in telecommunications as Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy across US cohorts.",
+    p2: "I moved into software after three years in telecommunications as Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. I founded AlphaDev Studios in 2025 during that transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy across US cohorts.",
   },
   aboutSubtitle: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico',
   faqsSubtitle: 'Answers to the questions visitors, recruiters, and clients ask most.',
@@ -54,8 +54,9 @@ export const facts = [
       "Telecommunications — Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025); theme parks, hotels, and hospitals (Universal Orlando's Epic Universe, Orlando Health, Marriott renovations)",
   },
   {
-    label: 'since 2024',
-    value: 'Full-Stack development; founded AlphaDev Studios',
+    label: 'since 2025',
+    value:
+      'Founded AlphaDev Studios during the transition from telecommunications to software and AI engineering; digital engineering for US & LATAM',
   },
   {
     label: 'teaching',
@@ -98,7 +99,7 @@ export const ICONS = {
 
 /** Short left-column labels for project list rows (never numeric indexes). */
 export const projectYear: Record<string, string> = {
-  'alphadev-studios': '2024',
+  'alphadev-studios': '2025',
   'swarm-clean-code': '2026',
   ghostoperator: '2026',
   'leads-inbox': '2026',

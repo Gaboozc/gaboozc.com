@@ -18,7 +18,9 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       role: 'AI & Full-Stack Engineer',
       base: 'Mexico',
       work: 'Remote US & LATAM',
-      studio: 'AlphaDev Studios',
+      studio: 'AlphaDev Studios (founded 2025)',
+      studioOrigin:
+        'Founded in 2025 during the transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering.',
       teaching:
         '4Geeks Academy — Teaching Assistant since May 2025; AI Engineering professor & mentor for US cohorts (students across the United States)',
       beforeSoftware:
