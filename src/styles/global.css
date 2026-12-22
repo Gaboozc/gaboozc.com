@@ -743,6 +743,13 @@ a.entry:hover .entry-title, a.entry-title:hover { color: var(--gold-hi); }
   letter-spacing: -0.02em;
   color: var(--text);
 }
+.guide-request-card--glow {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 18px 50px -28px rgba(212, 175, 55, 0.3);
+}
+.guide-request-card--glow:hover {
+  border-color: rgba(212, 175, 55, 0.28);
+}
 @media (max-width: 640px) {
   .contact-form .field-row {
     grid-template-columns: 1fr;

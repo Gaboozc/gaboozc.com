@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import PageChrome from '../../components/PageChrome.astro';
 import {
   getGuides,
-  guideContactHref,
   guideHref,
   guideSlug,
   guideTopicsMeta,
@@ -29,7 +28,6 @@ export async function getStaticPaths() {
 
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
-const contactHref = guideContactHref(entry.id);
 const slug = guideSlug(entry.id);
 const es = guidesEs[slug];
 const tGuides = pages.guides;
@@ -73,21 +71,6 @@ const tGuides = pages.guides;
         {es?.bodyHtml ? <div set:html={es.bodyHtml} /> : null}
       </div>
     </article>
-
-    <aside class="cta-box">
-      <h2>
-        <span class="lang-en">{ui.en.ctaGuideTitle}</span>
-        <span class="lang-es">{ui.es.ctaGuideTitle}</span>
-      </h2>
-      <p class="lang-en">{ui.en.ctaGuideBody}</p>
-      <p class="lang-es">{ui.es.ctaGuideBody}</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href={contactHref}>
-          <span class="lang-en">{ui.en.requestGuide}</span>
-          <span class="lang-es">{ui.es.requestGuide}</span>
-        </a>
-      </div>
-    </aside>
 
     <div style="margin-top: 28px;">
       <GuideRequestForm selectedGuide={slug} />
