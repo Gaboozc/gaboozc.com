@@ -120,8 +120,8 @@ export const pages = {
           a: 'Before starting my career in full-stack software development and AI engineering, I worked in telecommunications as a Lead Technician and Assistant Project Manager at Wiring Technologies Inc., delivering telecom infrastructure across a diverse range of projects—including theme parks, hotels, and hospitals such as Epic Universe, Orlando Health, AdventHealth, and Marriott hotels, among others.',
         },
         {
-          q: 'What do you teach at 4Geeks Academy?',
-          a: "I've been a Teaching Assistant at 4Geeks Academy since May 2025, and I teach and mentor AI Engineering for US cohorts — students from across the United States. Mentoring covers production APIs, RAG pipelines, agentic workflows, and code review.",
+          q: 'What do you do at 4Geeks Academy?',
+          a: '4Geeks Academy is where I started my transition in 2024 through the Full-Stack Software Development bootcamp. Afterward, I got the opportunity to join the team—starting as a 1-on-1 mentor for Full-Stack students and advancing to Teaching Assistant (TA) for the AI Engineering cohorts, as well as serving as the mentor for the AI Engineering prework.',
         },
         {
           q: 'How do you build software, and what is your stack?',
@@ -157,8 +157,8 @@ export const pages = {
           a: 'Antes de empezar mi carrera en desarrollo de software full-stack e ingeniería de IA, trabajé en el área de telecomunicaciones como Lead Technician y asistente de Project Manager en Wiring Technologies Inc., entregando infraestructura de telecomunicaciones en una gran diversidad de proyectos como parques temáticos, hoteles y hospitales —incluyendo Epic Universe, Orlando Health, AdventHealth y hoteles Marriott, entre otros.',
         },
         {
-          q: '¿Qué enseñas en 4Geeks Academy?',
-          a: 'Soy Teaching Assistant en 4Geeks Academy desde mayo de 2025, y enseño y mentoreo AI Engineering en cohorts de EE. UU. — estudiantes de todo el país. La mentoría cubre APIs de producción, pipelines RAG, flujos agenticos y revisión de código.',
+          q: '¿Qué haces en 4Geeks Academy?',
+          a: 'En 4Geeks Academy inicié mi transición en 2024 con el bootcamp de Full-Stack Software Development. Después tuve la oportunidad de trabajar con ellos, empezando como mentor 1 a 1 para Full-Stack y avanzando hasta ser Teaching Assistant (TA) para los cohorts de AI Engineering, además de ser mentor del prework de AI Engineering.',
         },
         {
           q: '¿Cómo construyes software y cuál es tu stack?',
