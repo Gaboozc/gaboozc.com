@@ -28,7 +28,6 @@ export const ui = {
     next: 'next →',
     whoFor: "Who it's for",
     requestGuide: 'Request the full guide',
-    openContact: 'Open contact form →',
     ctaGuideTitle: 'Want the full guide (EN & ES editions)?',
     ctaGuideBody:
       'Use the guide request form below to request the full guide (EN & ES editions). This page is a summary only.',
@@ -64,7 +63,6 @@ export const ui = {
     next: 'siguiente →',
     whoFor: 'Para quién es',
     requestGuide: 'Pedir la guía completa',
-    openContact: 'Abrir formulario de contacto →',
     ctaGuideTitle: '¿Quieres la guía completa (ediciones EN y ES)?',
     ctaGuideBody:
       'Usa el formulario de solicitud de guía más abajo para pedir la guía completa (ediciones EN y ES). Esta página es solo un resumen.',
