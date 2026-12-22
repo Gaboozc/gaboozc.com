@@ -84,6 +84,8 @@ async function assertToggle(page, viewportName) {
     ),
     navHrefs: Array.from(document.querySelectorAll('.top-nav-links a')).map((a) => a.getAttribute('href')),
     overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    position: getComputedStyle(document.querySelector('.top-nav')).position,
+    top: getComputedStyle(document.querySelector('.top-nav')).top,
   }));
 
   const before = await page.evaluate(() => ({
@@ -159,6 +161,22 @@ async function assertToggle(page, viewportName) {
     isOpen: document.querySelector('[data-spotify-popover]')?.classList.contains('is-open'),
   }));
 
+  // Static header must leave the viewport after scrolling (not sticky/fixed).
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.waitForFunction(() => window.scrollY > 400);
+  const scrollCheck = await page.evaluate(() => {
+    const nav = document.querySelector('.top-nav');
+    const rect = nav.getBoundingClientRect();
+    return {
+      scrollY: window.scrollY,
+      position: getComputedStyle(nav).position,
+      top: getComputedStyle(nav).top,
+      bottom: rect.bottom,
+      leftViewport: rect.bottom < 0,
+    };
+  });
+  await page.evaluate(() => window.scrollTo(0, 0));
+
   // Persist lang across navigation
   await page.locator('[data-lang-set="es"]').click();
   await page.waitForFunction(() => document.documentElement.getAttribute('data-lang') === 'es');
@@ -183,6 +201,7 @@ async function assertToggle(page, viewportName) {
     !chrome.hasFaqsInNav &&
     chrome.navHrefs.join(',') === '/,/guides,/projects,/blog,/about,/contact' &&
     !chrome.overflowX &&
+    chrome.position === 'relative' &&
     before.lang === 'en' &&
     before.enVisible &&
     !before.esVisible &&
@@ -205,6 +224,9 @@ async function assertToggle(page, viewportName) {
     spotifyAfterClose.expanded === 'false' &&
     spotifyAfterClose.iframeStillMounted === true &&
     spotifyAfterClose.isOpen === false &&
+    scrollCheck.scrollY > 400 &&
+    scrollCheck.position === 'relative' &&
+    scrollCheck.leftViewport === true &&
     navChecks.every((n) => n.lang === 'es' && n.stored === 'es' && n.esPressed === 'true') &&
     filteredErrors.length === 0;
 
@@ -218,6 +240,7 @@ async function assertToggle(page, viewportName) {
     spotifyClosed,
     spotifyOpen,
     spotifyAfterClose,
+    scrollCheck,
     navChecks,
     errors: filteredErrors,
   });
