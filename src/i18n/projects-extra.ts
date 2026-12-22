@@ -5,6 +5,7 @@ export type ExtraProject = {
   href?: string;
 };
 
+/** Completed / shipped additional builds (public GitHub only when approved). */
 export const additionalBuilds: ExtraProject[] = [
   {
     title: "Psique 'n' Pixel Web",
@@ -13,24 +14,9 @@ export const additionalBuilds: ExtraProject[] = [
     href: 'https://github.com/Gaboozc/psiquenpixelweb',
   },
   {
-    title: 'Scope Admin',
-    en: 'Warehouse audit & YTS simulation tool with Claude — React, TypeScript, IndexedDB, Recharts',
-    es: 'Herramienta de auditoría de almacén y simulación YTS con Claude — React, TypeScript, IndexedDB, Recharts',
-  },
-  {
-    title: 'Trading Agent',
-    en: 'Python paper-trading bots with Supabase',
-    es: 'Bots de paper trading en Python con Supabase',
-  },
-  {
     title: 'RackPlaner',
     en: 'Single-file HTML warehouse racking planner',
     es: 'Planificador de racking de almacén en un solo HTML',
-  },
-  {
-    title: 'Game Prod',
-    en: 'React RPG engine (10 races, 15 classes)',
-    es: 'Motor RPG en React (10 razas, 15 clases)',
   },
   {
     title: 'Leer con Monstruos',
@@ -44,14 +30,9 @@ export const additionalBuilds: ExtraProject[] = [
     es: 'Tier list de Wild Rift en Next.js',
     href: 'https://github.com/Gaboozc/wild-meta-rift',
   },
-  {
-    title: 'AgentHub Admin Panel',
-    en: 'Spec + HTML prototype',
-    es: 'Spec + prototipo HTML',
-    href: 'https://github.com/4GeeksAcademy/gaboozc-AgentHub-Admin-Panel-Specs-and-Prompt-Driven-Prototype',
-  },
 ];
 
+/** Completed client / organization work. */
 export const clientWork: ExtraProject[] = [
   {
     title: 'Miami Dade College — Digital Platform',
@@ -101,6 +82,29 @@ export const clientWork: ExtraProject[] = [
     en: 'Business site',
     es: 'Sitio de negocio',
     href: 'https://github.com/Gaboozc/zambranospartners',
+  },
+];
+
+/**
+ * Concepts, explorations, and client/internal initiatives in discussion
+ * or early development (not presented as shipped products).
+ */
+export const projectsInDiscussion: ExtraProject[] = [
+  {
+    title: 'Scope Admin',
+    en: 'Warehouse audit & YTS simulation tool with Claude — React, TypeScript, IndexedDB, Recharts',
+    es: 'Herramienta de auditoría de almacén y simulación YTS con Claude — React, TypeScript, IndexedDB, Recharts',
+  },
+  {
+    title: 'Game Prod',
+    en: 'React RPG engine (10 races, 15 classes)',
+    es: 'Motor RPG en React (10 razas, 15 clases)',
+  },
+  {
+    title: 'AgentHub Admin Panel',
+    en: 'Spec + HTML prototype',
+    es: 'Spec + prototipo HTML',
+    href: 'https://github.com/4GeeksAcademy/gaboozc-AgentHub-Admin-Panel-Specs-and-Prompt-Driven-Prototype',
   },
   {
     title: 'FenixGroup',

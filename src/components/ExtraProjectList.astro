@@ -1,0 +1,36 @@
+---
+import type { ExtraProject } from '../i18n/projects-extra';
+
+interface Props {
+  items: ExtraProject[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="entry-list">
+  {items.map((item) =>
+    item.href ? (
+      <li>
+        <a class="entry" href={item.href} rel="noopener noreferrer">
+          <span class="entry-year"></span>
+          <span class="entry-body">
+            <span class="entry-title">{item.title}</span>
+            <span class="entry-meta lang-en">{item.en}</span>
+            <span class="entry-meta lang-es">{item.es}</span>
+          </span>
+        </a>
+      </li>
+    ) : (
+      <li>
+        <div class="entry entry-static">
+          <span class="entry-year"></span>
+          <span class="entry-body">
+            <span class="entry-title">{item.title}</span>
+            <span class="entry-meta lang-en">{item.en}</span>
+            <span class="entry-meta lang-es">{item.es}</span>
+          </span>
+        </div>
+      </li>
+    )
+  )}
+</ul>

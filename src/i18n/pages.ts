@@ -306,6 +306,9 @@ export const pages = {
       title: 'Projects',
       subtitle: 'Products, workflows, and work I build and teach.',
       sectionLabel: 'projects',
+      discussionTitle: 'Projects in discussion',
+      discussionSub:
+        'Concepts, explorations, and client or internal initiatives currently in discussion or early development.',
       extraTitle: 'Additional & client work',
       extraSub: 'Builds, prototypes, and client / organization projects',
       buildsTitle: 'Additional builds',
@@ -315,6 +318,9 @@ export const pages = {
       title: 'Proyectos',
       subtitle: 'Productos, flujos y trabajo que construyo y enseño.',
       sectionLabel: 'proyectos',
+      discussionTitle: 'Proyectos en discusión',
+      discussionSub:
+        'Conceptos, exploraciones e iniciativas de clientes o internas actualmente en discusión o en etapas tempranas.',
       extraTitle: 'Trabajos adicionales y clientes',
       extraSub: 'Builds, prototipos y proyectos de clientes / organizaciones',
       buildsTitle: 'Builds adicionales',
