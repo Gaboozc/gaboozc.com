@@ -6,31 +6,39 @@ interface Props {
   section?: string;
 }
 const { section = 'other' } = Astro.props;
-const items = [
+
+const primary = [
   { id: 'home', href: '/', en: ui.en.home, es: ui.es.home },
-  { id: 'about', href: '/about', en: ui.en.about, es: ui.es.about },
-  { id: 'faqs', href: '/faqs', en: ui.en.faqs, es: ui.es.faqs },
-  { id: 'blog', href: '/blog', en: ui.en.blog, es: ui.es.blog },
   { id: 'guides', href: '/guides', en: ui.en.guides, es: ui.es.guides },
   { id: 'projects', href: '/projects', en: ui.en.projects, es: ui.es.projects },
-  { id: 'contact', href: '/contact', en: ui.en.contact, es: ui.es.contact },
+  { id: 'blog', href: '/blog', en: ui.en.blog, es: ui.es.blog },
+  { id: 'about', href: '/about', en: ui.en.about, es: ui.es.about },
 ] as const;
 ---
 <header class="top-nav">
-  <div class="top-nav-in">
+  <div class="top-nav-pill">
     <nav
       class="top-nav-links"
       aria-label={ui.en.navAria}
       data-i18n-aria-label-en={ui.en.navAria}
       data-i18n-aria-label-es={ui.es.navAria}
     >
-      {items.map((item) => (
+      {primary.map((item) => (
         <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
           <span class="lang-en">{item.en}</span>
           <span class="lang-es">{item.es}</span>
         </a>
       ))}
+      <a
+        class="nav-cta"
+        href="/contact"
+        aria-current={section === 'contact' ? 'page' : undefined}
+      >
+        <span class="lang-en">{ui.en.contact}</span>
+        <span class="lang-es">{ui.es.contact}</span>
+      </a>
     </nav>
+    <span class="top-nav-divider" aria-hidden="true"></span>
     <LangToggle />
   </div>
 </header>

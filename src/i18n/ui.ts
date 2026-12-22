@@ -38,7 +38,7 @@ export const ui = {
     skip: 'Saltar al contenido',
     navAria: 'Principal',
     home: 'Inicio',
-    about: 'Sobre mí',
+    about: 'Acerca',
     faqs: 'Preguntas',
     blog: 'Blog',
     guides: 'Guías',
