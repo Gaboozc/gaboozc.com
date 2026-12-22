@@ -2,7 +2,7 @@
 title: WhatsApp Reservation
 summary: "AlphaDev demo platform with bookings, catalog, and orders modules integrated with Google Calendar, Sheets, and WhatsApp. Stack: React, TypeScript, FastAPI."
 tele: SYS // 13 · WHATSAPP RESERVATION
-order: 13
+order: 10
 lang: en
 draft: false
 ---

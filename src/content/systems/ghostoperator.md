@@ -2,7 +2,7 @@
 title: GhostOperator
 summary: hackathon · Frontier Labs · 2nd place · Oct 2026 · Python, FastAPI
 tele: SYS // 03 · GHOSTOPERATOR
-order: 3
+order: 5
 lang: en
 href: https://github.com/Gaboozc/Ghostoperator
 draft: false

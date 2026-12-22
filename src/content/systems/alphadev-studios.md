@@ -2,7 +2,7 @@
 title: AlphaDev Studios
 summary: agency · digital engineering · US & LATAM · since 2025
 tele: SYS // 01 · ALPHADEV STUDIOS
-order: 1
+order: 11
 lang: en
 href: https://alphadev.studio
 draft: false

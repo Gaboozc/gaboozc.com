@@ -2,7 +2,7 @@
 title: 4Geeks Academy — AI Engineering teaching & mentoring
 summary: teaching · mentoring · since May 2025
 tele: SYS // 05 · 4GEEKS ACADEMY
-order: 5
+order: 13
 lang: en
 draft: false
 ---

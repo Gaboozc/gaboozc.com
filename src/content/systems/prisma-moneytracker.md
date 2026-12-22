@@ -2,7 +2,7 @@
 title: Prisma (MoneyTracker)
 summary: "Prisma Desktop / Web Suite — personal finance tracking application. Stack: React, Flask, Electron, Chart.js."
 tele: SYS // 08 · PRISMA
-order: 8
+order: 12
 lang: en
 draft: false
 ---

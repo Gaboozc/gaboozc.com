@@ -97,21 +97,24 @@ export const ICONS = {
   contact: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6',
 } as const;
 
-/** Short left-column labels for project list rows (never numeric indexes). */
-export const projectYear: Record<string, string> = {
-  'alphadev-studios': '2025',
-  'swarm-clean-code': '2026',
-  ghostoperator: '2026',
-  'leads-inbox': '2026',
-  '4geeks-ai-engineering-teaching': '2025',
-  athenea: '2026',
-  wirescope: '2026',
-  'prisma-moneytracker': '2026',
-  myscriptum: '2026',
-  'la-bocina': '2026',
-  'digimon-alysion-meta': '2026',
-  myresume: '2026',
-  'whatsapp-reservation': '2025–2026',
+/**
+ * Bilingual left-column date labels for featured project rows.
+ * Sorted on the page via systems `order` (newest → oldest).
+ */
+export const projectDateLabels: Record<string, { en: string; es: string }> = {
+  wirescope: { en: 'Dec 2026', es: 'Dic 2026' },
+  'digimon-alysion-meta': { en: 'Dec 2026', es: 'Dic 2026' },
+  'swarm-clean-code': { en: 'Dec 2026', es: 'Dic 2026' },
+  'la-bocina': { en: 'Nov 2026', es: 'Nov 2026' },
+  ghostoperator: { en: 'Oct 2026', es: 'Oct 2026' },
+  'leads-inbox': { en: 'Oct 2026', es: 'Oct 2026' },
+  myresume: { en: 'Mar 2026', es: 'Mar 2026' },
+  athenea: { en: 'Feb 2026', es: 'Feb 2026' },
+  myscriptum: { en: 'Jan 2026', es: 'Ene 2026' },
+  'whatsapp-reservation': { en: '2025–2026', es: '2025–2026' },
+  'alphadev-studios': { en: '2025–2026', es: '2025–2026' },
+  'prisma-moneytracker': { en: 'Aug 2025', es: 'Ago 2025' },
+  '4geeks-ai-engineering-teaching': { en: 'May 2025', es: 'May 2025' },
 };
 
 export function writingMeta(tags: string[], minutes: number, dateLabel: string): string {

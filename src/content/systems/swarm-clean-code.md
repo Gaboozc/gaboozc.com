@@ -2,7 +2,7 @@
 title: swarm-clean-code
 summary: agentic workflow · spec-driven · independent QA gate · quality gates
 tele: SYS // 02 · SWARM-CLEAN-CODE
-order: 2
+order: 3
 lang: en
 draft: false
 ---

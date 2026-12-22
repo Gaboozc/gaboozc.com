@@ -2,7 +2,7 @@
 title: Leads Inbox
 summary: full-stack · Flask REST API · MCP server · React
 tele: SYS // 04 · LEADS INBOX
-order: 4
+order: 6
 lang: en
 href: https://github.com/Gaboozc/mcp-leads-manager
 draft: false

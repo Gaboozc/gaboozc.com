@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
 import ExtraProjectList from '../components/ExtraProjectList.astro';
 import { getSystems } from '../lib/content';
-import { ICONS, projectYear, projectsHref } from '../data/site';
+import { ICONS, projectDateLabels, projectsHref } from '../data/site';
 import { pages } from '../i18n/pages';
 import { systemsEs } from '../i18n/content-es';
 import {
@@ -45,7 +45,10 @@ const showExtra = additionalBuilds.length > 0 || clientWork.length > 0;
           return (
             <li>
               <a class="entry" href={projectsHref(entry.id)}>
-                <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
+                <span class="entry-year">
+                  <span class="lang-en">{projectDateLabels[entry.id]?.en ?? '—'}</span>
+                  <span class="lang-es">{projectDateLabels[entry.id]?.es ?? '—'}</span>
+                </span>
                 <span class="entry-body">
                   <span class="entry-title">
                     <span class="lang-en">{entry.data.title}</span>
