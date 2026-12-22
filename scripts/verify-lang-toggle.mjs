@@ -162,8 +162,11 @@ async function assertToggle(page, viewportName) {
   }));
 
   // Static header must leave the viewport after scrolling (not sticky/fixed).
-  // Use page.evaluate only (avoid waitForFunction string eval under CSP).
+  // Force instant scroll — site CSS uses scroll-behavior: smooth.
   const scrollCheck = await page.evaluate(() => {
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
     window.scrollTo(0, 500);
     const nav = document.querySelector('.top-nav');
     const rect = nav.getBoundingClientRect();
@@ -175,6 +178,7 @@ async function assertToggle(page, viewportName) {
       leftViewport: rect.bottom < 0,
     };
     window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
     return result;
   });
 
