@@ -11,7 +11,7 @@ draft: false
 fullText: true
 ---
 
-I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor AI Engineering students in the Miami Full-Time cohort. My days there are mostly two things: mentoring sessions with students, and reviewing their code and project submissions.
+I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor AI Engineering for US cohorts — students across the United States. My days there are mostly two things: mentoring sessions with students, and reviewing their code and project submissions.
 
 Reviewing a lot of projects gives you a particular view of learning. You see the same patterns repeat across different students and different topics, and you start to notice where people actually get stuck.
 

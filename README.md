@@ -30,7 +30,7 @@ npm run preview
 - Guides: `src/content/guides/*.md` → `/guides/[slug]` (summaries only; request full guides via `/contact`)
 - Site copy: `src/data/site.ts`
 
-Human routes: `/`, `/about`, `/facts`, `/blog`, `/guides`, `/projects`, `/contact`.
+Human routes: `/`, `/about`, `/faqs`, `/blog`, `/guides`, `/projects`, `/contact`.
 
 ## Contact
 

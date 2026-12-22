@@ -11,7 +11,7 @@ draft: false
 fullText: true
 ---
 
-For three years, my job was infrastructure you could touch. From 2022 to 2025 I worked at Wiring Technologies Inc as Lead Technician and Project Manager Assistant, leading technical crews that delivered network and cabling infrastructure for enterprise clients. The projects included Universal Orlando's Epic Universe, Orlando Health, and Marriott hotel renovations.
+For three years, my job was telecommunications infrastructure you could touch. From 2022 to 2025 I worked at Wiring Technologies Inc as Lead Technician and Project Manager Assistant, leading technical crews that delivered network and cabling infrastructure across theme parks, hotels, and hospitals. The projects included Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations.
 
 In 2024 I moved into software. Today I build APIs, RAG-powered search, and multi-agent workflows. The tools changed completely. The habits did not.
 
@@ -35,6 +35,6 @@ A team of AI agents works in a similar way. I split the work into four phases wi
 
 ## What changed
 
-The move into software was not a clean break from what came before. I still care about clean runs, clear labels, and knowing exactly where everything goes. I used to wire fiber for theme parks and hospitals; now I wire agents, and I still hate messy cables.
+The move into software was not a clean break from what came before. I still care about clean runs, clear labels, and knowing exactly where everything goes. I used to wire telecommunications for theme parks, hotels, and hospitals; now I wire agents, and I still hate messy cables.
 
 What I took from infrastructure is simple: plan before you build, make every handoff explicit, and check the work independently before you call it done. Those rules worked for physical networks. They work for agent workflows too.

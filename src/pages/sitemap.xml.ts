@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const paths = [
     '/',
     '/about',
-    '/facts',
+    '/faqs',
     '/blog',
     '/guides',
     '/projects',

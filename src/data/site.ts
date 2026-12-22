@@ -6,13 +6,13 @@ export const site = {
   headline:
     'AI & Full-Stack Engineer building production APIs, RAG search, and governed multi-agent workflows.',
   subline:
-    'Used to wire fiber for theme parks and hospitals; now I wire agents—and still hate messy cables.',
+    'Used to wire telecommunications for theme parks, hotels, and hospitals; now I wire agents—and still hate messy cables.',
   about: {
     p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer and founder of AlphaDev Studios. I'm based in Mexico and work remotely with teams in the US and Latin America.",
-    p2: "I moved into software in 2024 after three years leading network and cabling infrastructure crews for projects such as Universal Orlando's Epic Universe, Orlando Health and Marriott hotel renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy.",
+    p2: "I moved into software in 2024 after three years in telecommunications as Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy across US cohorts.",
   },
   aboutSubtitle: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico',
-  factsSubtitle: 'The short version of who I am and what I do.',
+  faqsSubtitle: 'Answers to the questions visitors, recruiters, and clients ask most.',
   blogSubtitle: 'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software.',
   guidesSubtitle:
     'Practical AI guides for business owners, teams, developers and agencies — available in English and Spanish. Read any summary, then ask for the full guide.',
@@ -51,7 +51,7 @@ export const facts = [
   {
     label: 'before software',
     value:
-      "Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025) — Universal Orlando's Epic Universe, Orlando Health, Marriott hotel renovations",
+      "Telecommunications — Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025); theme parks, hotels, and hospitals (Universal Orlando's Epic Universe, Orlando Health, Marriott renovations)",
   },
   {
     label: 'since 2024',
@@ -60,7 +60,7 @@ export const facts = [
   {
     label: 'teaching',
     value:
-      'Teaching Assistant at 4Geeks Academy since May 2025; AI Engineering professor & mentor, Miami Full-Time cohort',
+      'Teaching Assistant at 4Geeks Academy since May 2025; AI Engineering professor & mentor for US cohorts (students across the United States)',
   },
   {
     label: 'current',
@@ -89,7 +89,7 @@ export const facts = [
 
 export const ICONS = {
   about: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
-  facts: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 12h6M9 16h6',
+  faqs: 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01M22 12A10 10 0 1 1 12 2a10 10 0 0 1 10 10z',
   blog: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z',
   guides: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   projects: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',

@@ -375,7 +375,18 @@ a.entry:hover .entry-title, a.entry-title:hover { color: var(--gold-hi); }
   line-height: 1.5;
 }
 
-/* ——— Facts / contact ——— */
+/* ——— FAQs / contact ——— */
+.faq-answer {
+  padding: 0 20px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.faq-answer p { margin: 14px 0 0; max-width: 52em; }
+.faq-answer a { color: var(--gold); font-weight: 600; }
+.faq-answer a:hover { color: var(--gold-hi); }
+
 .fact-list { margin: 0; padding: 0; }
 .fact-list .fact-row {
   display: grid;

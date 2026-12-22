@@ -19,14 +19,17 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       base: 'Mexico',
       work: 'Remote US & LATAM',
       studio: 'AlphaDev Studios',
-      teaching: '4Geeks Academy — AI Engineering professor & mentor',
+      teaching:
+        '4Geeks Academy — Teaching Assistant since May 2025; AI Engineering professor & mentor for US cohorts (students across the United States)',
+      beforeSoftware:
+        "Telecommunications — Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025); theme parks, hotels, and hospitals (Universal Orlando's Epic Universe, Orlando Health, Marriott renovations)",
       current: 'AI & Backend Systems Engineer, Miami Dade College — Digital Platform',
       languages: ['Spanish (native)', 'English (C1, fluent)'],
     },
     endpoints: {
       home: absoluteUrl('/', origin),
       about: absoluteUrl('/about', origin),
-      facts: absoluteUrl('/facts', origin),
+      faqs: absoluteUrl('/faqs', origin),
       blog: absoluteUrl('/blog', origin),
       guides: absoluteUrl('/guides', origin),
       projects: absoluteUrl('/projects', origin),

@@ -35,6 +35,6 @@ The platforms I deliver handle real users and real data: logins, admin panels, b
 
 ## What stays human
 
-Before software, I spent three years leading technical crews and supporting project management at Wiring Technologies Inc. That work taught me to coordinate people, track progress, and make handoffs clear. Running a studio with agents uses the same discipline: clear scope, visible progress, and a clean handoff at every step, including the handoff between an agent and the person who approves its work.
+Before software, I spent three years in telecommunications leading technical crews and supporting project management at Wiring Technologies Inc across theme parks, hotels, and hospitals. That work taught me to coordinate people, track progress, and make handoffs clear. Running a studio with agents uses the same discipline: clear scope, visible progress, and a clean handoff at every step, including the handoff between an agent and the person who approves its work.
 
 Scoping, client communication, approvals, and the final decision to ship stay with me. Agents help with the work in between, inside clear boundaries. That is the model I want for the studio: agents do more of the execution, and people stay responsible for what goes out the door.

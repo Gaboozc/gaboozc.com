@@ -7,7 +7,7 @@ lang: en
 draft: false
 ---
 
-I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor AI Engineering students in the Miami Full-Time cohort.
+I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor AI Engineering for US cohorts — students across the United States.
 
 ## What I do
 

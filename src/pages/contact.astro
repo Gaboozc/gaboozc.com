@@ -91,86 +91,105 @@ const guides = await getGuides();
 </Base>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
-  const guideFields = document.getElementById('guide-fields') as HTMLElement | null;
-  const guideEl = document.getElementById('guide') as HTMLSelectElement | null;
-  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
-  const statusEl = document.getElementById('contact-status') as HTMLElement | null;
-  const successEl = document.getElementById('contact-success') as HTMLElement | null;
+  function initContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
+    const guideFields = document.getElementById('guide-fields') as HTMLElement | null;
+    const guideEl = document.getElementById('guide') as HTMLSelectElement | null;
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('contact-status') as HTMLElement | null;
+    const successEl = document.getElementById('contact-success') as HTMLElement | null;
 
-  function syncGuideFields() {
-    if (!topicEl || !guideFields || !guideEl) return;
-    const isGuide = topicEl.value === 'guide';
-    guideFields.hidden = !isGuide;
-    guideEl.required = isGuide;
-    if (!isGuide) {
-      guideEl.value = '';
+    if (!form || form.dataset.bound === '1') {
+      // Still refresh query prefill on soft navigations.
+      if (topicEl && guideEl && guideFields) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('topic') === 'guide') {
+          topicEl.value = 'guide';
+          guideFields.hidden = false;
+          guideEl.required = true;
+          const guide = params.get('guide');
+          if (guide && Array.from(guideEl.options).some((o) => o.value === guide)) {
+            guideEl.value = guide;
+          }
+        }
+      }
+      return;
     }
-  }
+    form.dataset.bound = '1';
 
-  function prefillFromQuery() {
-    if (!topicEl || !guideEl) return;
-    const params = new URLSearchParams(window.location.search);
-    const topic = params.get('topic');
-    const guide = params.get('guide');
-    if (topic === 'guide') {
-      topicEl.value = 'guide';
-      syncGuideFields();
-      if (guide) {
-        const option = Array.from(guideEl.options).find((o) => o.value === guide);
-        if (option) guideEl.value = guide;
+    function syncGuideFields() {
+      if (!topicEl || !guideFields || !guideEl) return;
+      const isGuide = topicEl.value === 'guide';
+      guideFields.hidden = !isGuide;
+      guideEl.required = isGuide;
+      if (!isGuide) guideEl.value = '';
+    }
+
+    function prefillFromQuery() {
+      if (!topicEl || !guideEl) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('topic') === 'guide') {
+        topicEl.value = 'guide';
+        syncGuideFields();
+        const guide = params.get('guide');
+        if (guide && Array.from(guideEl.options).some((o) => o.value === guide)) {
+          guideEl.value = guide;
+        }
       }
     }
-  }
 
-  topicEl?.addEventListener('change', syncGuideFields);
-  prefillFromQuery();
-  syncGuideFields();
+    topicEl?.addEventListener('change', syncGuideFields);
+    prefillFromQuery();
+    syncGuideFields();
 
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!form || !submitBtn || !statusEl || !successEl) return;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!submitBtn || !statusEl || !successEl) return;
 
-    statusEl.textContent = '';
-    statusEl.classList.remove('is-error');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-error');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
 
-    const data = new FormData(form);
-    const payload = {
-      name: String(data.get('name') ?? ''),
-      email: String(data.get('email') ?? ''),
-      topic: String(data.get('topic') ?? ''),
-      guide: String(data.get('guide') ?? ''),
-      edition: String(data.get('edition') ?? ''),
-      message: String(data.get('message') ?? ''),
-      company_website: String(data.get('company_website') ?? ''),
-    };
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        topic: String(data.get('topic') ?? ''),
+        guide: String(data.get('guide') ?? ''),
+        edition: String(data.get('edition') ?? ''),
+        message: String(data.get('message') ?? ''),
+        company_website: String(data.get('company_website') ?? ''),
+      };
 
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
-      if (!res.ok || !body.ok) {
-        statusEl.textContent = body.error || 'Something went wrong. Please try again.';
+        if (!res.ok || !body.ok) {
+          statusEl.textContent = body.error || 'Something went wrong. Please try again.';
+          statusEl.classList.add('is-error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+          return;
+        }
+
+        form.hidden = true;
+        successEl.hidden = false;
+      } catch {
+        statusEl.textContent = 'Network error. Please try again.';
         statusEl.classList.add('is-error');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send message';
-        return;
       }
+    });
+  }
 
-      form.hidden = true;
-      successEl.hidden = false;
-    } catch {
-      statusEl.textContent = 'Network error. Please try again.';
-      statusEl.classList.add('is-error');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send message';
-    }
-  });
+  initContactForm();
+  document.addEventListener('astro:page-load', initContactForm);
 </script>
