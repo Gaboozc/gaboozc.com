@@ -117,7 +117,7 @@ export const pages = {
         },
         {
           q: 'What did you do before software engineering?',
-          a: "Telecommunications. From 2022 to 2025 I was Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering telecom infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations.",
+          a: 'Before starting my career in full-stack software development and AI engineering, I worked in telecommunications as a Lead Technician and Assistant Project Manager at Wiring Technologies Inc., delivering telecom infrastructure across a diverse range of projects—including theme parks, hotels, and hospitals such as Epic Universe, Orlando Health, AdventHealth, and Marriott hotels, among others.',
         },
         {
           q: 'What do you teach at 4Geeks Academy?',
@@ -154,7 +154,7 @@ export const pages = {
         },
         {
           q: '¿Qué hacías antes de la ingeniería de software?',
-          a: 'Telecomunicaciones. De 2022 a 2025 fui Lead Technician & Project Manager Assistant en Wiring Technologies Inc, entregando infraestructura telecom en parques temáticos, hoteles y hospitales — entre ellos Universal Orlando’s Epic Universe, Orlando Health y renovaciones Marriott.',
+          a: 'Antes de empezar mi carrera en desarrollo de software full-stack e ingeniería de IA, trabajé en el área de telecomunicaciones como Lead Technician y asistente de Project Manager en Wiring Technologies Inc., entregando infraestructura de telecomunicaciones en una gran diversidad de proyectos como parques temáticos, hoteles y hospitales —incluyendo Epic Universe, Orlando Health, AdventHealth y hoteles Marriott, entre otros.',
         },
         {
           q: '¿Qué enseñas en 4Geeks Academy?',
