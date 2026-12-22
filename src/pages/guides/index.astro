@@ -1,107 +1,87 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getGuides, guideHref, guideRequestMailto, guideTopicsMeta } from '../../lib/content';
-import { pad2, site } from '../../data/site';
+import PageChrome from '../../components/PageChrome.astro';
+import {
+  getGuides,
+  guideHref,
+  guideRequestMailto,
+  guideTopicsMeta,
+} from '../../lib/content';
+import { ICONS, site } from '../../data/site';
 
 const guides = await getGuides();
 const business = guides.filter((g) => g.data.track === 'business');
 const technical = guides.filter((g) => g.data.track === 'technical');
 const seriesMailto = guideRequestMailto('AlphaDev Practical AI Guides');
-
-const principles = [
-  { label: 'Start small', text: 'one process, one measurable improvement' },
-  { label: 'A person stays in charge', text: 'AI drafts and proposes; people approve anything that affects customers, money, or data' },
-  { label: 'Measure results', text: 'a baseline before, data after' },
-  { label: 'Protect data', text: null as string | null },
-  { label: 'Honest claims', text: null as string | null },
-];
 ---
-<Base
-  title="Guides"
-  description={site.guidesDesc}
-  view="other"
-  readout="GUIDES // INDEX"
->
-  <main class="essay col">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">← home</a>
-      <span class="mem">GUIDES // INDEX</span>
-    </nav>
-    <h1><span class="slice" data-text="Guides" data-slice>Guides</span></h1>
-    <div class="essay-meta">AlphaDev Practical AI · 11 available · EN &amp; ES</div>
+<Base title="Guides" description={site.guidesSubtitle} section="guides">
+  <main class="page-main col">
+    <PageChrome sectionLabel="guides" iconPath={ICONS.guides} />
+    <header class="page-header">
+      <h1>Guides</h1>
+      <p class="subtitle">{site.guidesSubtitle}</p>
+    </header>
 
-    <article class="prose">
+    <div class="guides-intro">
       <p>{site.guidesIndexIntro}</p>
+    </div>
 
-      <h2>Series principles</h2>
-      <ul>
-        {principles.map((item) => (
-          <li><strong>{item.label}</strong>{item.text ? ` — ${item.text}` : ''}</li>
-        ))}
-      </ul>
-    </article>
+    <div class="guide-groups">
+      <details class="guide-group">
+        <summary>
+          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="guide-summary-text">
+            <span class="guide-summary-title">Business &amp; Teams</span>
+            <span class="guide-summary-sub">6 guides · strategy, WhatsApp, funnels, workflows, RAG</span>
+          </span>
+        </summary>
+        <ul class="entry-list">
+          {business.map((entry) => (
+            <li>
+              <a class="entry" href={guideHref(entry.id)}>
+                <span class="entry-year"></span>
+                <span class="entry-body">
+                  <span class="entry-title">{entry.data.title}</span>
+                  <span class="entry-desc">{entry.data.hook}</span>
+                  <span class="entry-meta">{guideTopicsMeta(entry.data.topics)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
 
-    <section class="guide-track" aria-labelledby="track-business">
-      <h2 id="track-business" class="eyebrow">
-        <span class="idx">◆</span>
-        <span>For every business and professional</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">{pad2(business.length)}</span>
-      </h2>
-      <ul class="list index-list">
-        {business.map((entry) => (
-          <li>
-            <a class="row" href={guideHref(entry.id)} data-tele={`GUIDE // ${entry.data.number} · SUMMARY`} data-wipe>
-              <span class="row-idx">{entry.data.number}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}</span>
-                <span class="row-meta">{entry.data.hook}</span>
-                <span class="row-meta row-meta-topics">{guideTopicsMeta(entry.data.topics)}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <details class="guide-group">
+        <summary>
+          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="guide-summary-text">
+            <span class="guide-summary-title">Technical &amp; Agencies</span>
+            <span class="guide-summary-sub">5 guides · ESP32, Instagram automation, n8n, MCP servers</span>
+          </span>
+        </summary>
+        <ul class="entry-list">
+          {technical.map((entry) => (
+            <li>
+              <a class="entry" href={guideHref(entry.id)}>
+                <span class="entry-year"></span>
+                <span class="entry-body">
+                  <span class="entry-title">{entry.data.title}</span>
+                  <span class="entry-desc">{entry.data.hook}</span>
+                  <span class="entry-meta">{guideTopicsMeta(entry.data.topics)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
 
-    <section class="guide-track" aria-labelledby="track-technical">
-      <h2 id="track-technical" class="eyebrow">
-        <span class="idx">◆</span>
-        <span>For technical teams and agencies</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">{pad2(technical.length)}</span>
-      </h2>
-      <ul class="list index-list">
-        {technical.map((entry) => (
-          <li>
-            <a class="row" href={guideHref(entry.id)} data-tele={`GUIDE // ${entry.data.number} · SUMMARY`} data-wipe>
-              <span class="row-idx">{entry.data.number}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}</span>
-                <span class="row-meta">{entry.data.hook}</span>
-                <span class="row-meta row-meta-topics">{guideTopicsMeta(entry.data.topics)}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <aside class="guide-cta panel" data-tele="GUIDE // REQUEST">
-      <span class="rt tl" aria-hidden="true"></span>
-      <span class="rt tr" aria-hidden="true"></span>
-      <span class="rt bl" aria-hidden="true"></span>
-      <span class="rt br" aria-hidden="true"></span>
-      <div class="panel-in">
-        <div class="panel-head"><span><span class="c">◆</span> FULL GUIDE REQUEST</span><span>EN · ES</span></div>
-        <h2 class="guide-cta-title">Want the full guide (EN &amp; ES editions)?</h2>
-        <p>Summaries stay on this site. The full AlphaDev Practical AI Guides are delivered on request by email.</p>
-        <div class="guide-cta-actions">
-          <a class="guide-cta-primary" href={seriesMailto}>Request the full guide</a>
-          <a class="guide-cta-secondary" href="/#contact">Or use the contact section →</a>
-        </div>
+    <aside class="cta-box">
+      <h2>Want the full guide (EN &amp; ES editions)?</h2>
+      <p>Summaries stay on this site. The full AlphaDev Practical AI Guides are delivered on request by email.</p>
+      <div class="cta-actions">
+        <a class="cta-primary" href={seriesMailto}>Request the full guide</a>
+        <a class="cta-secondary" href="/contact">Or go to contact →</a>
       </div>
     </aside>
   </main>

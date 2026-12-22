@@ -1,0 +1,24 @@
+---
+interface Props {
+  section?: string;
+}
+const { section = 'other' } = Astro.props;
+const items = [
+  { id: 'home', href: '/', label: 'home' },
+  { id: 'about', href: '/about', label: 'about' },
+  { id: 'facts', href: '/facts', label: 'facts' },
+  { id: 'blog', href: '/blog', label: 'blog' },
+  { id: 'guides', href: '/guides', label: 'guides' },
+  { id: 'projects', href: '/projects', label: 'projects' },
+  { id: 'contact', href: '/contact', label: 'contact' },
+] as const;
+---
+<nav class="top-nav" aria-label="Primary">
+  <div class="top-nav-in">
+    <div class="top-nav-links">
+      {items.map((item) => (
+        <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>

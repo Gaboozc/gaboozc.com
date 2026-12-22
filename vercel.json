@@ -9,8 +9,23 @@
       "permanent": true
     },
     {
+      "source": "/writing/:slug",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/writing/:slug.md",
+      "destination": "/blog/:slug.md",
+      "permanent": true
+    },
+    {
       "source": "/systems/ghostagent",
-      "destination": "/systems/ghostoperator",
+      "destination": "/projects/ghostoperator",
+      "permanent": true
+    },
+    {
+      "source": "/systems/:slug",
+      "destination": "/projects/:slug",
       "permanent": true
     }
   ],

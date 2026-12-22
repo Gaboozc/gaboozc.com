@@ -1,21 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { facts } from '../data/site';
+import PageChrome from '../components/PageChrome.astro';
+import HomeSocial from '../components/HomeSocial.astro';
+import { ICONS, site } from '../data/site';
 ---
-<Base
-  title="About me"
-  description="AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico"
-  view="other"
-  readout="PROFILE // ABOUT"
->
-  <main class="essay col about-page">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">← home</a>
-      <span class="mem">PROFILE // ABOUT</span>
-    </nav>
-    <h1><span class="slice" data-text="About me" data-slice>About me</span></h1>
-    <div class="essay-meta">AI &amp; Full-Stack Engineer · Founder of AlphaDev Studios · Mexico</div>
+<Base title="About" description={site.aboutSubtitle} section="about">
+  <main class="page-main col">
+    <PageChrome sectionLabel="about" iconPath={ICONS.about} />
+    <header class="page-header">
+      <h1>About</h1>
+      <p class="subtitle">{site.aboutSubtitle}</p>
+    </header>
 
     <article class="prose">
       <p>I'm Gabriel Zavarse, an AI &amp; Full-Stack Engineer based in Mexico. I work remotely with teams in the US and Latin America, I founded AlphaDev Studios, and I teach and mentor AI Engineering students at 4Geeks Academy.</p>
@@ -37,30 +32,8 @@ import { facts } from '../data/site';
       <p>Today I build production APIs, RAG-powered search and governed agentic workflows, teach AI Engineering, and keep improving how humans and AI agents work together with clear approvals and reviews.</p>
     </article>
 
-    <aside class="about-facts" aria-labelledby="about-facts-title">
-      <h2 id="about-facts-title" class="eyebrow">
-        <span class="idx">◆</span>
-        <span>quick facts</span>
-        <span class="rule" aria-hidden="true"></span>
-      </h2>
-      <dl class="facts">
-        {facts.map((fact) => (
-          <div class="fact-row">
-            <dt>{fact.label}</dt>
-            <dd>
-              {'href' in fact && fact.href ? (
-                <a href={fact.href}>{fact.value}</a>
-              ) : (
-                fact.value
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </aside>
-
-    <div class="bottom-bar about-links">
-      <div class="hero-links"><SocialLinks /></div>
+    <div style="margin-top: 32px;">
+      <HomeSocial />
     </div>
   </main>
 </Base>

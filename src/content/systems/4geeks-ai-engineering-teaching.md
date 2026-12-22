@@ -19,4 +19,4 @@ I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now tea
 
 LangGraph agents and MCP servers and clients, RAG with Qdrant, Spec-Driven Development and context engineering, FastAPI, PostgreSQL and Supabase, SSE and WebSockets, Prefect pipelines, Redis and Celery queues, Docker Compose, and OWASP LLM security.
 
-Related post: [What Teaching AI Engineering at 4Geeks Reveals About How Developers Actually Learn](/writing/what-teaching-ai-engineering-at-4geeks-reveals)
+Related post: [What Teaching AI Engineering at 4Geeks Reveals About How Developers Actually Learn](/blog/what-teaching-ai-engineering-at-4geeks-reveals)

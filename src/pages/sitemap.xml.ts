@@ -9,14 +9,16 @@ export const GET: APIRoute = async ({ site }) => {
   const paths = [
     '/',
     '/about',
+    '/facts',
     '/blog',
     '/guides',
     '/projects',
+    '/contact',
     '/docs',
     '/mcp',
-    ...writing.map((entry) => `/writing/${entry.id}`),
+    ...writing.map((entry) => `/blog/${entry.id}`),
     ...guides.map((entry) => `/guides/${guideSlug(entry.id)}`),
-    ...systems.map((entry) => `/systems/${entry.id}`),
+    ...systems.map((entry) => `/projects/${entry.id}`),
   ];
 
   const urls = paths

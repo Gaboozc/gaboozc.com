@@ -1,168 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { getGuides, getSystems, getWriting, guideHref, guideTopicsMeta } from '../lib/content';
-import { contactRows, facts, pad2, site, writingHref, writingMeta, systemsHref } from '../data/site';
-
-const writing = await getWriting();
-const guides = await getGuides();
-const systems = await getSystems();
+import HomeSocial from '../components/HomeSocial.astro';
+import IconNav from '../components/IconNav.astro';
+import { site } from '../data/site';
 ---
-<Base view="home" readout="SYNC READY">
-  <main>
-    <section class="hero col">
-      <p class="hero-kicker">
-        <span>{site.kickerLeft}</span>
-        <span class="gold">◆</span>
-        <span>{site.kickerRight}</span>
-      </p>
-      <h1><span class="slice" data-text={site.name} data-slice>{site.name}</span></h1>
-      <p class="headline">{site.headline}</p>
-      <p class="subline">{site.subline}</p>
-      <div class="hero-links"><SocialLinks /></div>
-    </section>
-
-    <section class="section col" id="about">
-      <h2 class="eyebrow">
-        <span class="idx">01</span>
-        <a class="section-title" href="/about"><span class="slice" data-text="about me" data-slice>about me</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">PROFILE</span>
-      </h2>
-      <p class="section-desc">{site.aboutDesc}</p>
-      <div class="panel" data-tele="PROFILE // LOADED">
-        <span class="rt tl" aria-hidden="true"></span>
-        <span class="rt tr" aria-hidden="true"></span>
-        <span class="rt bl" aria-hidden="true"></span>
-        <span class="rt br" aria-hidden="true"></span>
-        <div class="panel-in">
-          <div class="panel-head"><span><span class="c">◆</span> SUBJECT PROFILE</span></div>
-          <p>{site.about.p1}</p>
-          <p>{site.about.p2}</p>
-          <div class="panel-foot">
-            <span><b>BASE</b>{site.about.base}</span>
-            <span><b>STUDIO</b>{site.about.studio}</span>
-            <span><b>TEACHING</b>{site.about.teaching}</span>
-          </div>
-        </div>
-      </div>
-      <p class="section-more"><a href="/about" data-wipe>read the full about →</a></p>
-    </section>
-
-    <section class="section col" id="facts">
-      <h2 class="eyebrow">
-        <span class="idx">02</span>
-        <a class="section-title" href="/#facts"><span class="slice" data-text="quick facts" data-slice>quick facts</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">FACTS {pad2(facts.length)}</span>
-      </h2>
-      <p class="section-desc">{site.factsDesc}</p>
-      <dl class="facts">
-        {facts.map((fact) => (
-          <div class="fact-row">
-            <dt>{fact.label}</dt>
-            <dd>
-              {'href' in fact && fact.href ? (
-                <a href={fact.href}>{fact.value}</a>
-              ) : (
-                fact.value
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section class="section col" id="blog">
-      <h2 class="eyebrow">
-        <span class="idx">03</span>
-        <a class="section-title" href="/blog"><span class="slice" data-text="blog" data-slice>blog</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">POSTS {pad2(writing.length)}</span>
-      </h2>
-      <p class="section-desc">{site.blogDesc}</p>
-      <ul class="list">
-        {writing.map((entry) => (
-          <li>
-            <a class="row" href={writingHref(entry.id)} data-tele={`MEM // ${pad2(entry.data.mem)} · READING`} data-wipe>
-              <span class="row-idx">{pad2(entry.data.mem)}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
-                <span class="row-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabel)}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section col" id="guides">
-      <h2 class="eyebrow">
-        <span class="idx">04</span>
-        <a class="section-title" href="/guides"><span class="slice" data-text="guides" data-slice>guides</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">GUIDES {pad2(guides.length)}</span>
-      </h2>
-      <p class="section-desc">{site.guidesDesc}</p>
-      <ul class="list guide-list">
-        {guides.map((entry) => (
-          <li>
-            <a class="row" href={guideHref(entry.id)} data-tele={`GUIDE // ${entry.data.number} · SUMMARY`} data-wipe>
-              <span class="row-idx">{entry.data.number}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}</span>
-                <span class="row-meta">{guideTopicsMeta(entry.data.topics)}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="section-more"><a href="/#contact">Request a full guide →</a></p>
-    </section>
-
-    <section class="section col" id="projects">
-      <h2 class="eyebrow">
-        <span class="idx">05</span>
-        <a class="section-title" href="/projects"><span class="slice" data-text="projects" data-slice>projects</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">PROJECTS {pad2(systems.length)}</span>
-      </h2>
-      <p class="section-desc">{site.projectsDesc}</p>
-      <ul class="list">
-        {systems.map((entry) => (
-          <li>
-            <a class="row" href={systemsHref(entry.id)} data-tele={entry.data.tele} data-wipe>
-              <span class="row-idx">{pad2(entry.data.order)}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
-                <span class="row-meta">{entry.data.summary}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section col" id="contact">
-      <h2 class="eyebrow">
-        <span class="idx">06</span>
-        <a class="section-title" href="/#contact"><span class="slice" data-text="contact" data-slice>contact</span></a>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">REACH</span>
-      </h2>
-      <p class="section-desc">{site.contactDesc}</p>
-      <p class="contact-intro">{site.contactIntro}</p>
-      <dl class="facts contact-facts">
-        {contactRows.map((row) => (
-          <div class="fact-row">
-            <dt>{row.label}</dt>
-            <dd><a href={row.href} {...(row.href.startsWith('http') ? { rel: 'noopener noreferrer' } : {})}>{row.value}</a></dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+<Base home>
+  <main class="home">
+    <h1>{site.name}</h1>
+    <p class="home-tagline">{site.headline}</p>
+    <HomeSocial />
+    <p class="home-note">{site.subline}</p>
+    <IconNav />
   </main>
+  <footer class="home-footer">
+    <a href="/about">about</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/contact">contact</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/docs">docs</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/mcp">mcp</a>
+  </footer>
 </Base>

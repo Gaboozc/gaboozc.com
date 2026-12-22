@@ -1,0 +1,21 @@
+---
+interface Props {
+  backHref?: string;
+  backLabel?: string;
+  sectionLabel: string;
+  iconPath: string;
+}
+const {
+  backHref = '/',
+  backLabel = '← back to home',
+  sectionLabel,
+  iconPath,
+} = Astro.props;
+---
+<div class="crumb">
+  <a href={backHref}>{backLabel}</a>
+  <span class="crumb-section">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconPath} /></svg>
+    {sectionLabel}
+  </span>
+</div>

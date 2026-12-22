@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
-import { contactRows, facts, pad2, site } from '../data/site';
+import { contactRows, facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
@@ -27,16 +27,18 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## About',
     '',
-    `- Full about: ${absoluteUrl('/about', origin)}`,
+    `- ${absoluteUrl('/about', origin)}`,
     '',
-    '## Quick facts',
+    '## Facts',
     '',
+    `- ${absoluteUrl('/facts', origin)}`,
     ...facts.map((fact) => `- ${fact.label}: ${fact.value}`),
     '',
     '## Blog',
     '',
+    `- Index: ${absoluteUrl('/blog', origin)}`,
     ...writing.map((entry) => {
-      return `- [${entry.data.title}](${absoluteUrl(`/writing/${entry.id}`, origin)}) — ${entry.data.tags.join(', ')} · ${entry.data.minutes} min · ${entry.data.dateLabel} · ${entry.data.lang} · full text published`;
+      return `- [${entry.data.title}](${absoluteUrl(`/blog/${entry.id}`, origin)}) — ${entry.data.tags.join(', ')} · ${entry.data.minutes} min · ${entry.data.dateLabel}`;
     }),
     '',
     '## Guides',
@@ -48,33 +50,36 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Projects',
     '',
+    `- Index: ${absoluteUrl('/projects', origin)}`,
     ...systems.map((entry) => {
-      return `- [${entry.data.title}](${absoluteUrl(`/systems/${entry.id}`, origin)}) — ${entry.data.summary}`;
+      return `- [${entry.data.title}](${absoluteUrl(`/projects/${entry.id}`, origin)}) — ${entry.data.summary}`;
     }),
     '',
     '## Contact',
     '',
+    `- ${absoluteUrl('/contact', origin)}`,
     ...contactRows.map((row) => `- ${row.label}: ${row.href.startsWith('mailto:') ? row.value : row.href}`),
     '',
     '## Endpoints',
     '',
     `- Home: ${absoluteUrl('/', origin)}`,
     `- About: ${absoluteUrl('/about', origin)}`,
+    `- Facts: ${absoluteUrl('/facts', origin)}`,
     `- Blog: ${absoluteUrl('/blog', origin)}`,
     `- Guides: ${absoluteUrl('/guides', origin)}`,
     `- Projects: ${absoluteUrl('/projects', origin)}`,
+    `- Contact: ${absoluteUrl('/contact', origin)}`,
     `- Docs: ${absoluteUrl('/docs', origin)}`,
     `- llms.txt: ${absoluteUrl('/llms.txt', origin)}`,
     `- RSS: ${absoluteUrl('/rss.xml', origin)}`,
-    `- MCP docs (read-only, not a live server): ${absoluteUrl('/mcp', origin)}`,
-    `- MCP JSON index: ${absoluteUrl('/mcp.json', origin)}`,
+    `- MCP docs: ${absoluteUrl('/mcp', origin)}`,
+    `- MCP JSON: ${absoluteUrl('/mcp.json', origin)}`,
     `- Sitemap: ${absoluteUrl('/sitemap.xml', origin)}`,
     '',
     '## Notes',
     '',
     '- No write APIs are offered.',
     '- Guide PDFs are not hosted here; request full guides by email.',
-    `- BLOG count: ${pad2(writing.length)}. GUIDES count: ${pad2(guides.length)}. PROJECTS count: ${pad2(systems.length)}.`,
     '',
   ];
 

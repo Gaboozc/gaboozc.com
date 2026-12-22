@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import { contactRows, ICONS, site } from '../data/site';
+---
+<Base title="Contact" description={site.contactSubtitle} section="contact">
+  <main class="page-main col">
+    <PageChrome sectionLabel="contact" iconPath={ICONS.contact} />
+    <header class="page-header">
+      <h1>Contact</h1>
+      <p class="subtitle">{site.contactSubtitle}</p>
+    </header>
+
+    <p class="contact-note">{site.contactIntro}</p>
+
+    <ul class="contact-links">
+      {contactRows.map((row) => (
+        <li>
+          <span class="label">{row.label}</span>
+          <a href={row.href} {...(row.href.startsWith('http') ? { rel: 'noopener noreferrer' } : {})}>{row.value}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

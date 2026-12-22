@@ -1,29 +1,28 @@
 ---
 import '../styles/global.css';
-import TelemetryBar from '../components/TelemetryBar.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import TopNav from '../components/TopNav.astro';
+import InnerFooter from '../components/InnerFooter.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  view?: 'home' | 'essay' | 'other';
-  readout?: string;
+  home?: boolean;
+  section?: 'about' | 'facts' | 'blog' | 'guides' | 'projects' | 'contact' | 'docs' | 'mcp' | 'other';
 }
 
 const {
   title = site.title,
   description = site.description,
-  view = 'other',
-  readout = 'SYNC READY',
+  home = false,
+  section = 'other',
 } = Astro.props;
 
 const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-fx="on">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -37,31 +36,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
-    <script is:inline src="/fx-boot.js"></script>
   </head>
-  <body data-view={view} data-readout={readout}>
+  <body class:list={[{ 'is-home': home }]}>
     <a class="skip" href="#content">Skip to content</a>
-    <canvas id="lattice" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="hud-edge l" aria-hidden="true">MEMORY CORRIDOR · 01</div>
-    <div class="hud-edge r" aria-hidden="true">SYNC · STABLE · 02</div>
-    <div class="wipe" aria-hidden="true">
-      <div class="veil"></div>
-      <div class="hline h1"></div>
-      <div class="hline h2"></div>
-      <div class="bar"></div>
-      <div class="lbl">SYNCHRONIZING…</div>
-    </div>
     <div class="page">
-      <TelemetryBar view={view} readout={readout} />
-      <Header />
+      {!home && <TopNav section={section} />}
       <div id="content">
         <slot />
       </div>
-      <Footer />
+      {!home && <InnerFooter />}
     </div>
-    <script>
-      import '../scripts/animus.js';
-    </script>
   </body>
 </html>

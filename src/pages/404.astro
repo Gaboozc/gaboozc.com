@@ -1,16 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found" description="This memory is not in the archive." view="other" readout="NOT FOUND">
-  <main class="essay col">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">← home</a>
-      <span class="mem">MEM // --</span>
-    </nav>
-    <h1><span class="slice" data-text="Not found" data-slice>Not found</span></h1>
-    <div class="essay-meta">this path is not in the archive</div>
-    <article class="prose">
-      <p>Return to <a href="/">home</a>, or open the <a href="/docs">docs</a> index.</p>
-    </article>
+<Base title="Not found" description="Page not found." section="other">
+  <main class="page-main col">
+    <header class="page-header">
+      <h1>Not found</h1>
+      <p class="subtitle">That page does not exist.</p>
+    </header>
+    <p class="contact-note"><a href="/">← back to home</a></p>
   </main>
 </Base>

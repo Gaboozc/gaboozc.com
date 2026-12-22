@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import { facts, ICONS, site } from '../data/site';
+---
+<Base title="Facts" description={site.factsSubtitle} section="facts">
+  <main class="page-main col">
+    <PageChrome sectionLabel="facts" iconPath={ICONS.facts} />
+    <header class="page-header">
+      <h1>Facts</h1>
+      <p class="subtitle">{site.factsSubtitle}</p>
+    </header>
+
+    <dl class="fact-list">
+      {facts.map((fact) => (
+        <div class="fact-row">
+          <dt>{fact.label}</dt>
+          <dd>
+            {'href' in fact && fact.href ? (
+              <a href={fact.href}>{fact.value}</a>
+            ) : (
+              fact.value
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </main>
+</Base>

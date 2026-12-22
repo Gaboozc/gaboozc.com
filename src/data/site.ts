@@ -3,34 +3,25 @@ export const site = {
   title: 'Gabriel Zavarse',
   description:
     'Gabriel Zavarse — AI & Full-Stack Engineer, founder of AlphaDev Studios, AI Engineering professor and mentor at 4Geeks Academy. Based in Mexico, working remotely with teams in the US and Latin America.',
-  location: 'Mexico · Remote US & LATAM',
-  kickerLeft: 'SUBJECT // GABRIEL ZAVARSE',
-  kickerRight: 'MEXICO · REMOTE US & LATAM',
   headline:
     'AI & Full-Stack Engineer building production APIs, RAG search, and governed multi-agent workflows.',
   subline:
     'Used to wire fiber for theme parks and hospitals; now I wire agents—and still hate messy cables.',
   about: {
     p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer and founder of AlphaDev Studios. I'm based in Mexico and work remotely with teams in the US and Latin America.",
-    p2: 'I moved into software in 2024 after three years leading network and cabling infrastructure crews for projects such as Universal Orlando\'s Epic Universe, Orlando Health and Marriott hotel renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy.',
-    base: 'Mexico',
-    studio: 'AlphaDev Studios',
-    teaching: '4Geeks Academy',
+    p2: "I moved into software in 2024 after three years leading network and cabling infrastructure crews for projects such as Universal Orlando's Epic Universe, Orlando Health and Marriott hotel renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy.",
   },
-  aboutDesc: 'Who is behind the work',
-  factsDesc: 'The short version',
-  blogDesc:
-    'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software',
-  guidesDesc:
-    'Practical AI guides I wrote for business owners, teams, developers and agencies, in English and Spanish. Read the summary, then ask me for the full guide.',
+  aboutSubtitle: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico',
+  factsSubtitle: 'The short version of who I am and what I do.',
+  blogSubtitle: 'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software.',
+  guidesSubtitle:
+    'Practical AI guides for business owners, teams, developers and agencies — available in English and Spanish. Read any summary, then ask for the full guide.',
   guidesIndexIntro:
-    '"Practical AI, Step by Step": a bilingual series of hands-on guides for business owners, freelancers, students, agencies and developers who want to use AI safely and with measurable results. 11 guides are available today, every guide in English and Spanish.',
-  projectsDesc: 'Products, workflows, and work I build and teach',
-  contactDesc: 'The best way to reach me',
+    'Practical AI, Step by Step is a bilingual series of hands-on guides for business owners, freelancers, students, agencies and developers who want to use AI safely and with measurable results. Eleven guides are available today, every one in English and Spanish.',
+  projectsSubtitle: 'Products, workflows, and work I build and teach.',
+  contactSubtitle: 'For roles, collaborations, consulting, or requesting a full guide.',
   contactIntro:
-    'For roles, collaborations, or projects with AlphaDev Studios, email is the fastest way to reach me.',
-  footerSigLeft: 'END OF MEMORY BLOCK',
-  footerSigRight: 'GZ · 2026',
+    'Email is the fastest way to reach me — for engineering roles, AlphaDev Studios projects, teaching collaborations, or requesting any of the AlphaDev Practical AI Guides (EN & ES editions).',
 } as const;
 
 export const links = {
@@ -47,7 +38,7 @@ export const links = {
     href: 'https://www.linkedin.com/in/gabriel-zavarse',
   },
   studio: {
-    label: 'alphadev.studio',
+    label: 'alphadev',
     href: 'https://alphadev.studio',
   },
 } as const;
@@ -128,18 +119,32 @@ export const contactRows = [
   },
 ] as const;
 
-export function pad2(n: number): string {
-  return String(n).padStart(2, '0');
-}
+export const ICONS = {
+  about: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  facts: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 12h6M9 16h6',
+  blog: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z',
+  guides: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
+  projects: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+  contact: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6',
+} as const;
 
-export function writingHref(id: string): string {
-  return `/writing/${id}`;
-}
-
-export function systemsHref(id: string): string {
-  return `/systems/${id}`;
-}
+/** Short left-column labels for project list rows (never numeric indexes). */
+export const projectYear: Record<string, string> = {
+  'alphadev-studios': '2024',
+  'swarm-clean-code': '2026',
+  ghostoperator: '2026',
+  'leads-inbox': '2026',
+  '4geeks-ai-engineering-teaching': '2025',
+};
 
 export function writingMeta(tags: string[], minutes: number, dateLabel: string): string {
   return `${tags.join(', ')} · ${minutes} min · ${dateLabel}`;
+}
+
+export function blogHref(id: string): string {
+  return `/blog/${id}`;
+}
+
+export function projectsHref(id: string): string {
+  return `/projects/${id}`;
 }

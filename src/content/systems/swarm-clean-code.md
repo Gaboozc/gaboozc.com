@@ -27,4 +27,4 @@ swarm-clean-code is the agentic development workflow I use with Claude Code and 
 
 The gates catch what is measurable; QA catches what is not, such as a spec that was technically met but solved the wrong problem.
 
-Related post: [Why My Multi-Agent Workflow Needed an Independent QA Gate](/writing/why-my-multi-agent-workflow-needed-an-independent-qa-gate)
+Related post: [Why My Multi-Agent Workflow Needed an Independent QA Gate](/blog/why-my-multi-agent-workflow-needed-an-independent-qa-gate)

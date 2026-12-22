@@ -35,3 +35,7 @@ export function absoluteUrl(path: string, site: URL | undefined): string {
   const origin = site?.origin ?? 'http://localhost:4321';
   return new URL(path, origin).toString();
 }
+
+export function yearFromDate(date: Date): string {
+  return String(date.getUTCFullYear());
+}

@@ -1,33 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
 import { getSystems } from '../lib/content';
-import { pad2, site, systemsHref } from '../data/site';
+import { ICONS, projectYear, projectsHref, site } from '../data/site';
 
 const systems = await getSystems();
 ---
-<Base
-  title="Projects"
-  description={site.projectsDesc}
-  view="other"
-  readout="PROJECTS // INDEX"
->
-  <main class="essay col">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">← home</a>
-      <span class="mem">PROJECTS // INDEX</span>
-    </nav>
-    <h1><span class="slice" data-text="Projects" data-slice>Projects</span></h1>
-    <div class="essay-meta">{site.projectsDesc}</div>
-    <ul class="list index-list">
+<Base title="Projects" description={site.projectsSubtitle} section="projects">
+  <main class="page-main col">
+    <PageChrome sectionLabel="projects" iconPath={ICONS.projects} />
+    <header class="page-header">
+      <h1>Projects</h1>
+      <p class="subtitle">{site.projectsSubtitle}</p>
+    </header>
+
+    <ul class="entry-list">
       {systems.map((entry) => (
         <li>
-          <a class="row" href={systemsHref(entry.id)} data-tele={entry.data.tele} data-wipe>
-            <span class="row-idx">{pad2(entry.data.order)}</span>
-            <span class="row-body">
-              <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
-              <span class="row-meta">{entry.data.summary}</span>
+          <a class="entry" href={projectsHref(entry.id)}>
+            <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
+            <span class="entry-body">
+              <span class="entry-title">{entry.data.title}</span>
+              <span class="entry-meta">{entry.data.summary}</span>
             </span>
-            <span class="row-go" aria-hidden="true">▸</span>
           </a>
         </li>
       ))}
