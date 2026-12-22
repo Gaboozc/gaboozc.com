@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getSystems, getWriting, absoluteUrl } from '../lib/content';
-import { pad2, site } from '../data/site';
+import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
+import { facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
+  const guides = await getGuides();
   const systems = await getSystems();
   const origin = astroSite ?? new URL('http://localhost:4321');
 
@@ -17,46 +18,70 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '## Identity',
     '',
     `- Name: ${site.name}`,
-    '- Role: founder of AlphaDev Studios; AI and full-stack engineer',
+    '- Role: AI & Full-Stack Engineer',
     '- Base: Mexico',
     '- Work: remote with teams in the US and Latin America',
-    '- Teaching: 4Geeks Academy — AI Engineering Professor & TA, since May 2025',
-    '- Also: MDC / Caxton work; multi-agent workflows with human approval',
+    '- Studio: AlphaDev Studios — founded in 2025 during the transition from telecommunications to software development and AI engineering; collaborating across fields like marketing evolved into digital engineering (alphadev.studio)',
+    '- Teaching: 4Geeks Academy — Teaching Assistant since May 2025; AI Engineering professor & mentor for US cohorts (students across the United States)',
+    '- Before software: Telecommunications — Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025); theme parks, hotels, and hospitals (Universal Orlando\'s Epic Universe, Orlando Health, Marriott renovations)',
+    '- Current: AI & Backend Systems Engineer, Miami Dade College — Digital Platform (since Oct 2026)',
+    '- Languages: Spanish (native) · English (C1, fluent)',
     '',
-    '## Writing',
+    '## About',
     '',
+    `- ${absoluteUrl('/about', origin)}`,
+    '',
+    '## FAQs',
+    '',
+    `- ${absoluteUrl('/faqs', origin)}`,
+    ...facts.map((fact) => `- ${fact.label}: ${fact.value}`),
+    '',
+    '## Blog',
+    '',
+    `- Index: ${absoluteUrl('/blog', origin)}`,
     ...writing.map((entry) => {
-      const status = entry.data.fullText ? 'full text published' : 'title and metadata only; full text not published yet';
-      return `- [${entry.data.title}](${absoluteUrl(`/writing/${entry.id}`, origin)}) — ${entry.data.tags.join(', ')} · ${entry.data.minutes} min · ${entry.data.dateLabel} · ${entry.data.lang} · ${status}`;
+      return `- [${entry.data.title}](${absoluteUrl(`/blog/${entry.id}`, origin)}) — ${entry.data.tags.join(', ')} · ${entry.data.minutes} min · ${entry.data.dateLabel}`;
     }),
     '',
-    '## Systems',
+    '## Guides',
     '',
+    `- Index: ${absoluteUrl('/guides', origin)} — AlphaDev Practical AI Guides (11 available, EN & ES). Summaries only; request full guides via the contact form.`,
+    ...guides.map((entry) => {
+      return `- [${entry.data.title}](${absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin)}) — ${entry.data.hook}`;
+    }),
+    '',
+    '## Projects',
+    '',
+    `- Index: ${absoluteUrl('/projects', origin)}`,
     ...systems.map((entry) => {
-      return `- [${entry.data.title}](${absoluteUrl(`/systems/${entry.id}`, origin)}) — ${entry.data.summary}`;
+      return `- [${entry.data.title}](${absoluteUrl(`/projects/${entry.id}`, origin)}) — ${entry.data.summary}`;
     }),
     '',
-    '## Teaching & community',
+    '## Contact',
     '',
-    '- 4Geeks Academy — AI Engineering Professor & TA · teaching · since May 2025 · miami-ft-ai-engineering-2',
-    '- Frontier Labs Hackathon · hackathon · 2nd place · Challenge #2 · 2026',
-    '- Before software — Wiring Technologies Inc · telecom & field ops · 2022–2025 · Universal Epic Universe · Orlando Health · Marriott',
+    `- Form only: ${absoluteUrl('/contact', origin)}`,
+    '- Direct email addresses are not published. Use the contact form for roles, consulting, or full guide requests.',
     '',
     '## Endpoints',
     '',
     `- Home: ${absoluteUrl('/', origin)}`,
+    `- About: ${absoluteUrl('/about', origin)}`,
+    `- FAQs: ${absoluteUrl('/faqs', origin)}`,
+    `- Blog: ${absoluteUrl('/blog', origin)}`,
+    `- Guides: ${absoluteUrl('/guides', origin)}`,
+    `- Projects: ${absoluteUrl('/projects', origin)}`,
+    `- Contact: ${absoluteUrl('/contact', origin)}`,
     `- Docs: ${absoluteUrl('/docs', origin)}`,
     `- llms.txt: ${absoluteUrl('/llms.txt', origin)}`,
     `- RSS: ${absoluteUrl('/rss.xml', origin)}`,
-    `- MCP docs (read-only, not a live server): ${absoluteUrl('/mcp', origin)}`,
-    `- MCP JSON index: ${absoluteUrl('/mcp.json', origin)}`,
+    `- MCP docs: ${absoluteUrl('/mcp', origin)}`,
+    `- MCP JSON: ${absoluteUrl('/mcp.json', origin)}`,
     `- Sitemap: ${absoluteUrl('/sitemap.xml', origin)}`,
     '',
     '## Notes',
     '',
-    '- Copy on this site comes from the approved Animus prototype.',
-    '- No write APIs are offered.',
-    `- MEM count: ${pad2(writing.length)}. SYS count: ${pad2(systems.length)}.`,
+    '- No write APIs are offered except the contact form POST endpoint.',
+    '- Guide PDFs are not hosted here; request full guides through /guides#request-guide.',
     '',
   ];
 

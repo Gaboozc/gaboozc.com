@@ -1,0 +1,31 @@
+---
+import { ui } from '../i18n/ui';
+
+interface Props {
+  backHref?: string;
+  backLabelEn?: string;
+  backLabelEs?: string;
+  sectionLabelEn: string;
+  sectionLabelEs: string;
+  iconPath: string;
+}
+const {
+  backHref = '/',
+  backLabelEn = ui.en.backHome,
+  backLabelEs = ui.es.backHome,
+  sectionLabelEn,
+  sectionLabelEs,
+  iconPath,
+} = Astro.props;
+---
+<div class="crumb">
+  <a href={backHref}>
+    <span class="lang-en">{backLabelEn}</span>
+    <span class="lang-es">{backLabelEs}</span>
+  </a>
+  <span class="crumb-section">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconPath} /></svg>
+    <span class="lang-en">{sectionLabelEn}</span>
+    <span class="lang-es">{sectionLabelEs}</span>
+  </span>
+</div>

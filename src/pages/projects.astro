@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import ExtraProjectList from '../components/ExtraProjectList.astro';
+import { getSystems } from '../lib/content';
+import { ICONS, projectDateLabels, projectsHref } from '../data/site';
+import { pages } from '../i18n/pages';
+import { systemsEs } from '../i18n/content-es';
+import {
+  additionalBuilds,
+  clientWork,
+  projectsInDiscussion,
+} from '../i18n/projects-extra';
+
+const systems = await getSystems();
+const t = pages.projects;
+const showExtra = additionalBuilds.length > 0 || clientWork.length > 0;
+---
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="projects"
+>
+  <main class="page-main shell">
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.projects}
+    />
+    <header class="page-header">
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
+    </header>
+
+    <div class="card panel-pad" style="margin-top: 20px;">
+      <ul class="entry-list">
+        {systems.map((entry) => {
+          const es = systemsEs[entry.id];
+          return (
+            <li>
+              <a class="entry" href={projectsHref(entry.id)}>
+                <span class="entry-year">
+                  <span class="lang-en">{projectDateLabels[entry.id]?.en ?? '—'}</span>
+                  <span class="lang-es">{projectDateLabels[entry.id]?.es ?? '—'}</span>
+                </span>
+                <span class="entry-body">
+                  <span class="entry-title">
+                    <span class="lang-en">{entry.data.title}</span>
+                    <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                  </span>
+                  <span class="entry-meta lang-en">{entry.data.summary}</span>
+                  <span class="entry-meta lang-es">{es?.summary ?? entry.data.summary}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="guide-groups">
+      {projectsInDiscussion.length > 0 && (
+        <details class="guide-group" open>
+          <summary>
+            <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="guide-summary-text">
+              <span class="guide-summary-title lang-en">{t.en.discussionTitle}</span>
+              <span class="guide-summary-title lang-es">{t.es.discussionTitle}</span>
+              <span class="guide-summary-sub lang-en">{t.en.discussionSub}</span>
+              <span class="guide-summary-sub lang-es">{t.es.discussionSub}</span>
+            </span>
+          </summary>
+          <ExtraProjectList items={projectsInDiscussion} />
+        </details>
+      )}
+
+      {showExtra && (
+        <details class="guide-group">
+          <summary>
+            <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="guide-summary-text">
+              <span class="guide-summary-title lang-en">{t.en.extraTitle}</span>
+              <span class="guide-summary-title lang-es">{t.es.extraTitle}</span>
+              <span class="guide-summary-sub lang-en">{t.en.extraSub}</span>
+              <span class="guide-summary-sub lang-es">{t.es.extraSub}</span>
+            </span>
+          </summary>
+
+          {additionalBuilds.length > 0 && (
+            <div class="extra-block">
+              <h3 class="extra-heading">
+                <span class="lang-en">{t.en.buildsTitle}</span>
+                <span class="lang-es">{t.es.buildsTitle}</span>
+              </h3>
+              <ExtraProjectList items={additionalBuilds} />
+            </div>
+          )}
+
+          {clientWork.length > 0 && (
+            <div class="extra-block">
+              <h3 class="extra-heading">
+                <span class="lang-en">{t.en.clientsTitle}</span>
+                <span class="lang-es">{t.es.clientsTitle}</span>
+              </h3>
+              <ExtraProjectList items={clientWork} />
+            </div>
+          )}
+        </details>
+      )}
+    </div>
+  </main>
+</Base>

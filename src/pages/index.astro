@@ -1,132 +1,228 @@
 ---
 import Base from '../layouts/Base.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { getSystems, getWriting } from '../lib/content';
-import { pad2, site, teaching, writingHref, writingMeta, systemsHref } from '../data/site';
+import { getGuides, getSystems, getWriting, guideHref, guideSlug } from '../lib/content';
+import { blogHref, links, projectsHref, site } from '../data/site';
+import { pages } from '../i18n/pages';
+import { guidesEs, writingEs, systemsEs } from '../i18n/content-es';
 
 const writing = await getWriting();
 const systems = await getSystems();
+const guides = await getGuides();
+const t = pages.home;
+
+const featuredGuideIds = [
+  '01-applied-ai-for-business',
+  '06-mcp-for-business',
+  '11-rag-knowledge-base',
+  '04-whatsapp-ai-chatbots',
+];
+const featuredGuides = featuredGuideIds
+  .map((id) => guides.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const featuredProjects = systems.slice(0, 3);
+const latestPosts = writing.slice(0, 3);
 ---
-<Base view="home" readout="SYNC READY">
-  <main>
-    <section class="hero col">
-      <p class="hero-kicker">
-        <span>{site.kickerLeft}</span>
-        <span class="gold">◆</span>
-        <span>{site.kickerRight}</span>
-      </p>
-      <h1><span class="slice" data-text={site.name} data-slice>{site.name}</span></h1>
-      <p class="headline">{site.headline}</p>
-      <p class="subline">{site.subline}</p>
-      <div class="hero-links"><SocialLinks /></div>
-    </section>
-
-    <section class="section col" id="writing">
-      <h2 class="eyebrow">
-        <span class="idx">01</span>
-        <span class="slice" data-text="writing" data-slice>writing</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">MEM {pad2(writing.length)}</span>
-      </h2>
-      <p class="section-desc">{site.writingDesc}</p>
-      <ul class="list">
-        {writing.map((entry) => (
-          <li>
-            <a class="row" href={writingHref(entry.id)} data-tele={`MEM // ${pad2(entry.data.mem)} · WRITING`} data-wipe>
-              <span class="row-idx">{pad2(entry.data.mem)}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
-                <span class="row-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabel)}</span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
+<Base
+  section="home"
+  description={site.description}
+  descriptionEs="Gabriel Zavarse — Ingeniero de IA y Full-Stack, profesor y mentor de AI Engineering en 4Geeks Academy. Con base en México, trabaja en remoto con equipos en EE. UU. y Latinoamérica."
+>
+  <main class="page-main shell">
+    <div class="bento">
+      <!-- Hero -->
+      <section class="card card-glow span-8 hero-card" aria-labelledby="home-name">
+        <div class="hero-copy">
+          <p class="eyebrow lang-en">{t.en.eyebrow}</p>
+          <p class="eyebrow lang-es">{t.es.eyebrow}</p>
+          <h1 id="home-name">{site.name}</h1>
+          <p class="lede lang-en">{t.en.lede}</p>
+          <p class="lede lang-es">{t.es.lede}</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/guides">
+              <span class="lang-en">{t.en.ctaGuides}</span>
+              <span class="lang-es">{t.es.ctaGuides}</span>
             </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section col" id="systems">
-      <h2 class="eyebrow">
-        <span class="idx">02</span>
-        <span class="slice" data-text="systems" data-slice>systems</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">SYS {pad2(systems.length)}</span>
-      </h2>
-      <p class="section-desc">{site.systemsDesc}</p>
-      <ul class="list">
-        {systems.map((entry) => (
-          <li>
-            <a class="row" href={systemsHref(entry.id)} data-tele={entry.data.tele} data-wipe>
-              <span class="row-idx">{pad2(entry.data.order)}</span>
-              <span class="row-body">
-                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
-                <span class="row-meta">
-                  {entry.id === 'ghostagent' ? (
-                    <>hackathon · Frontier Labs · <span class="gold">2nd place</span> (Challenge #2)</>
-                  ) : (
-                    entry.data.summary
-                  )}
-                </span>
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
+            <a class="btn btn-secondary" href="/contact">
+              <span class="lang-en">{t.en.ctaContact}</span>
+              <span class="lang-es">{t.es.ctaContact}</span>
             </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section col" id="teaching">
-      <h2 class="eyebrow">
-        <span class="idx">03</span>
-        <span class="slice" data-text="teaching & community" data-slice>teaching &amp; community</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">LOG {pad2(teaching.length)}</span>
-      </h2>
-      <p class="section-desc">{site.teachingDesc}</p>
-      <ul class="list">
-        {teaching.map((item) => (
-          <li>
-            <div class="row" data-tele={item.tele} tabindex="0">
-              <span class="row-idx">{pad2(item.order)}</span>
-              <span class="row-body">
-                <span class="row-title">{item.title}</span>
-                {'metaHtml' in item ? (
-                  <span class="row-meta" set:html={item.metaHtml} />
-                ) : (
-                  <span class="row-meta">{item.meta}</span>
-                )}
-              </span>
-              <span class="row-go" aria-hidden="true">▸</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="section col" id="about">
-      <h2 class="eyebrow">
-        <span class="idx">04</span>
-        <span class="slice" data-text="about" data-slice>about</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="count">PROFILE</span>
-      </h2>
-      <p class="section-desc">{site.aboutDesc}</p>
-      <div class="panel" data-tele="PROFILE // LOADED">
-        <span class="rt tl" aria-hidden="true"></span>
-        <span class="rt tr" aria-hidden="true"></span>
-        <span class="rt bl" aria-hidden="true"></span>
-        <span class="rt br" aria-hidden="true"></span>
-        <div class="panel-in">
-          <div class="panel-head"><span><span class="c">◆</span> SUBJECT PROFILE</span><span>{site.about.lang}</span></div>
-          <p>{site.about.p1}</p>
-          <p>{site.about.p2}</p>
-          <div class="panel-foot">
-            <span><b>BASE</b>{site.about.base}</span>
-            <span><b>STUDIO</b>{site.about.studio}</span>
-            <span><b>TEACHING</b>{site.about.teaching}</span>
+          </div>
+          <div class="inline-links">
+            <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="hero-portrait">
+          <img
+            src="/images/gabriel-zavarse.jpg"
+            alt="Gabriel Zavarse"
+            width="1433"
+            height="1600"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </section>
+
+      <!-- Snapshot -->
+      <aside class="card span-4" aria-labelledby="snapshot-title">
+        <h2 id="snapshot-title">
+          <span class="lang-en">{t.en.snapshot}</span>
+          <span class="lang-es">{t.es.snapshot}</span>
+        </h2>
+        <ul class="kv">
+          <li>
+            <span class="k"><span class="lang-en">{t.en.based}</span><span class="lang-es">{t.es.based}</span></span>
+            <span class="v"><span class="lang-en">{t.en.basedVal}</span><span class="lang-es">{t.es.basedVal}</span></span>
+          </li>
+          <li>
+            <span class="k"><span class="lang-en">{t.en.studio}</span><span class="lang-es">{t.es.studio}</span></span>
+            <span class="v">AlphaDev Studios</span>
+          </li>
+          <li>
+            <span class="k"><span class="lang-en">{t.en.teaching}</span><span class="lang-es">{t.es.teaching}</span></span>
+            <span class="v"><span class="lang-en">{t.en.teachingVal}</span><span class="lang-es">{t.es.teachingVal}</span></span>
+          </li>
+          <li>
+            <span class="k"><span class="lang-en">{t.en.stack}</span><span class="lang-es">{t.es.stack}</span></span>
+            <span class="v"><span class="lang-en">{t.en.stackVal}</span><span class="lang-es">{t.es.stackVal}</span></span>
+          </li>
+        </ul>
+        <div class="card-foot">
+          <a href="/faqs">
+            <span class="lang-en">{t.en.readFaqs}</span>
+            <span class="lang-es">{t.es.readFaqs}</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Guides hook -->
+      <section class="card card-accent span-7" aria-labelledby="guides-card-title">
+        <p class="eyebrow lang-en">{t.en.guidesEyebrow}</p>
+        <p class="eyebrow lang-es">{t.es.guidesEyebrow}</p>
+        <h2 id="guides-card-title">
+          <span class="lang-en">{t.en.guidesTitle}</span>
+          <span class="lang-es">{t.es.guidesTitle}</span>
+        </h2>
+        <p class="lede lang-en">{t.en.guidesLede}</p>
+        <p class="lede lang-es">{t.es.guidesLede}</p>
+        <ul class="mini-list">
+          {featuredGuides.map((entry) => {
+            const slug = guideSlug(entry.id);
+            const es = guidesEs[slug];
+            return (
+              <li>
+                <a href={guideHref(entry.id)}>
+                  <span class="t">
+                    <span class="lang-en">{entry.data.title}</span>
+                    <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                  </span>
+                  <span class="m">
+                    <span class="lang-en">{entry.data.topics.slice(0, 3).join(' · ')}</span>
+                    <span class="lang-es">{(es?.topics ?? entry.data.topics).slice(0, 3).join(' · ')}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="card-foot">
+          <a href="/guides#request-guide">
+            <span class="lang-en">{t.en.requestGuideCta}</span>
+            <span class="lang-es">{t.es.requestGuideCta}</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="card span-5" aria-labelledby="projects-card-title">
+        <h2 id="projects-card-title">
+          <span class="lang-en">{t.en.projectsTitle}</span>
+          <span class="lang-es">{t.es.projectsTitle}</span>
+        </h2>
+        <ul class="mini-list">
+          {featuredProjects.map((entry) => {
+            const es = systemsEs[entry.id];
+            return (
+              <li>
+                <a href={projectsHref(entry.id)}>
+                  <span class="t">
+                    <span class="lang-en">{entry.data.title}</span>
+                    <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                  </span>
+                  <span class="m">
+                    <span class="lang-en">{entry.data.summary}</span>
+                    <span class="lang-es">{es?.summary ?? entry.data.summary}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="card-foot">
+          <a href="/projects">
+            <span class="lang-en">{t.en.viewProjects}</span>
+            <span class="lang-es">{t.es.viewProjects}</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Writing -->
+      <section class="card span-7" aria-labelledby="writing-card-title">
+        <h2 id="writing-card-title">
+          <span class="lang-en">{t.en.writingTitle}</span>
+          <span class="lang-es">{t.es.writingTitle}</span>
+        </h2>
+        <ul class="mini-list">
+          {latestPosts.map((entry) => {
+            const es = writingEs[entry.id];
+            return (
+              <li>
+                <a href={blogHref(entry.id)}>
+                  <span class="t">
+                    <span class="lang-en">{entry.data.title}</span>
+                    <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                  </span>
+                  <span class="m">
+                    <span class="lang-en">{entry.data.dateLabel} · {entry.data.minutes} min</span>
+                    <span class="lang-es">{es?.dateLabel ?? entry.data.dateLabel} · {entry.data.minutes} min</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="card-foot">
+          <a href="/blog">
+            <span class="lang-en">{t.en.allPosts}</span>
+            <span class="lang-es">{t.es.allPosts}</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card span-5" aria-labelledby="contact-card-title">
+        <h2 id="contact-card-title">
+          <span class="lang-en">{t.en.workTitle}</span>
+          <span class="lang-es">{t.es.workTitle}</span>
+        </h2>
+        <p class="lede lang-en">{t.en.workLede}</p>
+        <p class="lede lang-es">{t.es.workLede}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">
+            <span class="lang-en">{t.en.openForm}</span>
+            <span class="lang-es">{t.es.openForm}</span>
+          </a>
+          <a class="btn btn-secondary" href="/guides#request-guide">
+            <span class="lang-en">{t.en.requestGuideCta}</span>
+            <span class="lang-es">{t.es.requestGuideCta}</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 </Base>

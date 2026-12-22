@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageChrome from '../../components/PageChrome.astro';
+import { getSystems } from '../../lib/content';
+import { ICONS } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { pages } from '../../i18n/pages';
+import { systemsEs } from '../../i18n/content-es';
+
+export async function getStaticPaths() {
+  const systems = await getSystems();
+  return systems.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const es = systemsEs[entry.id];
+const t = pages.projects;
+---
+<Base
+  title={entry.data.title}
+  titleEs={es?.title ?? entry.data.title}
+  description={entry.data.summary}
+  descriptionEs={es?.summary ?? entry.data.summary}
+  section="projects"
+>
+  <main class="page-main shell">
+    <PageChrome
+      backHref="/projects"
+      backLabelEn={ui.en.backProjects}
+      backLabelEs={ui.es.backProjects}
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.projects}
+    />
+    <header class="page-header">
+      <h1>
+        <span class="lang-en">{entry.data.title}</span>
+        <span class="lang-es">{es?.title ?? entry.data.title}</span>
+      </h1>
+      <p class="detail-meta lang-en">{entry.data.summary}</p>
+      <p class="detail-meta lang-es">{es?.summary ?? entry.data.summary}</p>
+    </header>
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose lang-en">
+        <Content />
+      </div>
+      <div class="prose lang-es">
+        {es?.bodyHtml ? <div set:html={es.bodyHtml} /> : null}
+      </div>
+    </article>
+    <div class="bottom-links">
+      <a href="/projects">
+        <span class="lang-en">{ui.en.allProjects}</span>
+        <span class="lang-es">{ui.es.allProjects}</span>
+      </a>
+      <a href="/docs">
+        <span class="lang-en">{ui.en.docs}</span>
+        <span class="lang-es">{ui.es.docs}</span>
+      </a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,13 @@
+---
+import { ui } from '../i18n/ui';
+---
+<div
+  class="lang-toggle"
+  role="group"
+  aria-label={ui.en.langLabel}
+  data-i18n-aria-label-en={ui.en.langLabel}
+  data-i18n-aria-label-es={ui.es.langLabel}
+>
+  <button type="button" class="lang-btn is-active" data-lang-set="en" aria-pressed="true">EN</button>
+  <button type="button" class="lang-btn" data-lang-set="es" aria-pressed="false">ES</button>
+</div>

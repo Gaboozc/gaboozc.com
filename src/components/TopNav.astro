@@ -1,0 +1,89 @@
+---
+import { ui } from '../i18n/ui';
+import LangToggle from './LangToggle.astro';
+
+interface Props {
+  section?: string;
+}
+const { section = 'other' } = Astro.props;
+
+const primary = [
+  { id: 'home', href: '/', en: ui.en.home, es: ui.es.home },
+  { id: 'guides', href: '/guides', en: ui.en.guides, es: ui.es.guides },
+  { id: 'projects', href: '/projects', en: ui.en.projects, es: ui.es.projects },
+  { id: 'blog', href: '/blog', en: ui.en.blog, es: ui.es.blog },
+  { id: 'about', href: '/about', en: ui.en.about, es: ui.es.about },
+] as const;
+---
+<header class="top-nav">
+  <div class="top-nav-shell">
+    <div class="top-nav-beach" role="presentation" aria-hidden="true"></div>
+
+    <div class="top-nav-dock">
+      <nav
+        class="top-nav-links"
+        aria-label={ui.en.navAria}
+        data-i18n-aria-label-en={ui.en.navAria}
+        data-i18n-aria-label-es={ui.es.navAria}
+      >
+        {primary.map((item) => (
+          <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
+            <span class="lang-en">{item.en}</span>
+            <span class="lang-es">{item.es}</span>
+          </a>
+        ))}
+        <a
+          class="nav-cta"
+          href="/contact"
+          aria-current={section === 'contact' ? 'page' : undefined}
+        >
+          <span class="lang-en">{ui.en.contact}</span>
+          <span class="lang-es">{ui.es.contact}</span>
+        </a>
+      </nav>
+
+      <span class="top-nav-divider" aria-hidden="true"></span>
+      <LangToggle />
+      <span class="top-nav-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="music-btn"
+        data-spotify-toggle
+        aria-expanded="false"
+        aria-controls="spotify-popover"
+        aria-label={ui.en.musicOpen}
+        data-i18n-aria-label-en={ui.en.musicOpen}
+        data-i18n-aria-label-es={ui.es.musicOpen}
+        data-label-open-en={ui.en.musicOpen}
+        data-label-open-es={ui.es.musicOpen}
+        data-label-close-en={ui.en.musicClose}
+        data-label-close-es={ui.es.musicClose}
+      >
+        <svg class="music-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <!-- Crisp pixel music note (obsidian + gold via currentColor) -->
+          <rect x="10" y="2" width="2" height="8" fill="currentColor"></rect>
+          <rect x="12" y="2" width="2" height="2" fill="currentColor"></rect>
+          <rect x="4" y="9" width="6" height="2" fill="currentColor"></rect>
+          <rect x="3" y="10" width="2" height="4" fill="currentColor"></rect>
+          <rect x="5" y="12" width="4" height="2" fill="currentColor"></rect>
+          <rect x="9" y="10" width="2" height="4" fill="currentColor"></rect>
+        </svg>
+      </button>
+    </div>
+
+    <div
+      id="spotify-popover"
+      class="spotify-popover"
+      data-spotify-popover
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-label={ui.en.musicPopover}
+      data-i18n-aria-label-en={ui.en.musicPopover}
+      data-i18n-aria-label-es={ui.es.musicPopover}
+    >
+      <div class="spotify-popover-inner" data-spotify-mount></div>
+    </div>
+  </div>
+</header>

@@ -1,16 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
 ---
-<Base title="Not found" description="This memory is not in the archive." view="other" readout="NOT FOUND">
-  <main class="essay col">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">← home</a>
-      <span class="mem">MEM // --</span>
-    </nav>
-    <h1><span class="slice" data-text="Not found" data-slice>Not found</span></h1>
-    <div class="essay-meta">this path is not in the archive</div>
-    <article class="prose">
-      <p>Return to <a href="/">home</a>, or open the <a href="/docs">docs</a> index.</p>
-    </article>
+<Base
+  title="Not found"
+  titleEs="No encontrado"
+  description="Page not found."
+  descriptionEs="Página no encontrada."
+  section="other"
+>
+  <main class="page-main shell">
+    <header class="page-header">
+      <h1>
+        <span class="lang-en">Not found</span>
+        <span class="lang-es">No encontrado</span>
+      </h1>
+      <p class="subtitle lang-en">That page does not exist.</p>
+      <p class="subtitle lang-es">Esa página no existe.</p>
+    </header>
+    <div class="card panel-pad" style="margin-top: 20px;">
+      <p class="contact-note">
+        <a href="/">
+          <span class="lang-en">{ui.en.backHome}</span>
+          <span class="lang-es">{ui.es.backHome}</span>
+        </a>
+      </p>
+    </div>
   </main>
 </Base>

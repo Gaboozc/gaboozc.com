@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import { ICONS, links } from '../data/site';
+import { pages } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+
+const t = pages.about;
+---
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="about"
+>
+  <main class="page-main shell">
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.about}
+    />
+    <header class="page-header about-header">
+      <div class="about-header-copy">
+        <h1>
+          <span class="lang-en">{t.en.title}</span>
+          <span class="lang-es">{t.es.title}</span>
+        </h1>
+        <p class="subtitle lang-en">{t.en.subtitle}</p>
+        <p class="subtitle lang-es">{t.es.subtitle}</p>
+      </div>
+      <div class="about-portrait">
+        <img
+          src="/images/gabriel-zavarse.jpg"
+          alt="Gabriel Zavarse"
+          width="1433"
+          height="1600"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </header>
+
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose lang-en">
+        <p>{t.en.p1}</p>
+        <h2>{t.en.hTelecom}</h2>
+        <p>{t.en.pTelecom}</p>
+        <h2>{t.en.hBuild}</h2>
+        <p>{t.en.pBuild1}</p>
+        <p>{t.en.pBuild2}</p>
+        <h2>{t.en.hTeach}</h2>
+        <p>{t.en.pTeach}</p>
+        <h2>{t.en.hAgents}</h2>
+        <p>{t.en.pAgents}</p>
+        <h2>{t.en.hNow}</h2>
+        <p>{t.en.pNow}</p>
+      </div>
+      <div class="prose lang-es">
+        <p>{t.es.p1}</p>
+        <h2>{t.es.hTelecom}</h2>
+        <p>{t.es.pTelecom}</p>
+        <h2>{t.es.hBuild}</h2>
+        <p>{t.es.pBuild1}</p>
+        <p>{t.es.pBuild2}</p>
+        <h2>{t.es.hTeach}</h2>
+        <p>{t.es.pTeach}</p>
+        <h2>{t.es.hAgents}</h2>
+        <p>{t.es.pAgents}</p>
+        <h2>{t.es.hNow}</h2>
+        <p>{t.es.pNow}</p>
+      </div>
+      <div class="inline-links" style="margin-top: 8px;">
+        <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/contact">
+          <span class="lang-en">{ui.en.contact}</span>
+          <span class="lang-es">{ui.es.contact}</span>
+        </a>
+      </div>
+    </article>
+  </main>
+</Base>

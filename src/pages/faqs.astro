@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import { ICONS } from '../data/site';
+import { pages } from '../i18n/pages';
+
+const t = pages.faqs;
+const count = t.en.items.length;
+---
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="faqs"
+>
+  <main class="page-main shell">
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.faqs}
+    />
+    <header class="page-header">
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
+    </header>
+
+    <div class="guide-groups" style="margin-top: 20px;">
+      {Array.from({ length: count }, (_, i) => {
+        const en = t.en.items[i];
+        const es = t.es.items[i];
+        return (
+          <details class="guide-group faq-item">
+            <summary>
+              <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="guide-summary-text">
+                <span class="guide-summary-title lang-en">{en.q}</span>
+                <span class="guide-summary-title lang-es">{es.q}</span>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              {'aHtml' in en && en.aHtml ? (
+                <p class="lang-en" set:html={en.aHtml} />
+              ) : (
+                <p class="lang-en">{'a' in en ? en.a : ''}</p>
+              )}
+              {'aHtml' in es && es.aHtml ? (
+                <p class="lang-es" set:html={es.aHtml} />
+              ) : (
+                <p class="lang-es">{'a' in es ? es.a : ''}</p>
+              )}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </main>
+</Base>

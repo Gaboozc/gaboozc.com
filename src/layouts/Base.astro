@@ -1,69 +1,64 @@
 ---
 import '../styles/global.css';
-import TelemetryBar from '../components/TelemetryBar.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import TopNav from '../components/TopNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
+import { ui } from '../i18n/ui';
 
 interface Props {
   title?: string;
+  titleEs?: string;
   description?: string;
-  view?: 'home' | 'essay' | 'other';
-  readout?: string;
-  essayHref?: string;
+  descriptionEs?: string;
+  section?: 'home' | 'about' | 'faqs' | 'blog' | 'guides' | 'projects' | 'contact' | 'docs' | 'mcp' | 'other';
 }
 
 const {
   title = site.title,
+  titleEs,
   description = site.description,
-  view = 'other',
-  readout = 'SYNC READY',
-  essayHref,
+  descriptionEs,
+  section = 'other',
 } = Astro.props;
 
-const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
+const pageTitleEn = title === site.title ? title : `${title} · ${site.name}`;
+const pageTitleEs = titleEs
+  ? titleEs === site.title
+    ? titleEs
+    : `${titleEs} · ${site.name}`
+  : pageTitleEn;
+const descEs = descriptionEs ?? description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-fx="on">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description} data-desc-en={description} data-desc-es={descEs} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} writing`} href="/rss.xml" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml" />
+    <meta property="og:title" content={pageTitleEn} data-og-title-en={pageTitleEn} data-og-title-es={pageTitleEs} />
+    <meta property="og:description" content={description} data-og-desc-en={description} data-og-desc-es={descEs} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <title>{pageTitle}</title>
-    <script is:inline src="/fx-boot.js"></script>
+    <title data-title-en={pageTitleEn} data-title-es={pageTitleEs}>{pageTitleEn}</title>
+    <script is:inline src="/lang-boot.js"></script>
   </head>
-  <body data-view={view} data-readout={readout} data-essay-href={essayHref ?? ''}>
-    <a class="skip" href="#content">Skip to content</a>
-    <canvas id="lattice" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="hud-edge l" aria-hidden="true">MEMORY CORRIDOR · 01</div>
-    <div class="hud-edge r" aria-hidden="true">SYNC · STABLE · 02</div>
-    <div class="wipe" aria-hidden="true">
-      <div class="veil"></div>
-      <div class="hline h1"></div>
-      <div class="hline h2"></div>
-      <div class="bar"></div>
-      <div class="lbl">SYNCHRONIZING…</div>
-    </div>
+  <body>
+    <a class="skip lang-en" href="#content">{ui.en.skip}</a>
+    <a class="skip lang-es" href="#content">{ui.es.skip}</a>
     <div class="page">
-      <TelemetryBar view={view} readout={readout} />
-      <Header />
+      <TopNav section={section} />
       <div id="content">
         <slot />
       </div>
-      <Footer />
+      <SiteFooter />
     </div>
-    <script>
-      import '../scripts/animus.js';
-    </script>
+    <!-- External files required: Vercel CSP is script-src 'self' (blocks inline modules). -->
+    <script is:inline src="/i18n.js" defer></script>
+    <script is:inline src="/spotify-popover.js" defer></script>
   </body>
 </html>

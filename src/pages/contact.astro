@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import PageChrome from '../components/PageChrome.astro';
+import { ICONS } from '../data/site';
+import { pages } from '../i18n/pages';
+import { AMERICAS_DIAL_CODES, MESSAGE_MIN_LENGTH } from '../../shared/form-constants';
+
+const t = pages.contact;
+---
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="contact"
+>
+  <main class="page-main shell">
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.contact}
+    />
+    <header class="page-header">
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
+    </header>
+
+    <div class="card panel-pad contact-card" style="margin-top: 20px;">
+      <p class="contact-note lang-en">{t.en.intro}</p>
+      <p class="contact-note lang-es">{t.es.intro}</p>
+
+      <form
+        id="contact-form"
+        class="contact-form"
+        novalidate
+        data-msg-min={MESSAGE_MIN_LENGTH}
+        data-msg-sending-en={t.en.sending}
+        data-msg-sending-es={t.es.sending}
+        data-msg-submit-en={t.en.submit}
+        data-msg-submit-es={t.es.submit}
+        data-msg-err-en={t.en.errGeneric}
+        data-msg-err-es={t.es.errGeneric}
+        data-msg-net-en={t.en.errNetwork}
+        data-msg-net-es={t.es.errNetwork}
+        data-msg-required-en={t.en.requiredField}
+        data-msg-required-es={t.es.requiredField}
+        data-msg-email-en={t.en.invalidEmail}
+        data-msg-email-es={t.es.invalidEmail}
+        data-msg-short-en={t.en.messageTooShort}
+        data-msg-short-es={t.es.messageTooShort}
+      >
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Company website</label>
+          <input
+            type="text"
+            id="company_website"
+            name="company_website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">
+              <span class="lang-en">{t.en.firstName}</span>
+              <span class="lang-es">{t.es.firstName}</span>
+            </label>
+            <input id="firstName" name="firstName" type="text" required maxlength="80" autocomplete="given-name" />
+            <p class="field-error" data-error-for="firstName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="lastName">
+              <span class="lang-en">{t.en.lastName}</span>
+              <span class="lang-es">{t.es.lastName}</span>
+            </label>
+            <input id="lastName" name="lastName" type="text" required maxlength="80" autocomplete="family-name" />
+            <p class="field-error" data-error-for="lastName" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contactMethod">
+            <span class="lang-en">{t.en.contactMethod}</span>
+            <span class="lang-es">{t.es.contactMethod}</span>
+          </label>
+          <select id="contactMethod" name="contactMethod" required>
+            <option value="" data-label-en={t.en.contactMethodPlaceholder} data-label-es={t.es.contactMethodPlaceholder}>{t.en.contactMethodPlaceholder}</option>
+            <option value="email" data-label-en={t.en.methodEmail} data-label-es={t.es.methodEmail}>{t.en.methodEmail}</option>
+            <option value="phone" data-label-en={t.en.methodPhone} data-label-es={t.es.methodPhone}>{t.en.methodPhone}</option>
+            <option value="whatsapp" data-label-en={t.en.methodWhatsapp} data-label-es={t.es.methodWhatsapp}>{t.en.methodWhatsapp}</option>
+          </select>
+          <p class="field-error" data-error-for="contactMethod" hidden></p>
+        </div>
+
+        <div class="field" id="email-field" hidden>
+          <label for="email">
+            <span class="lang-en">{t.en.email}</span>
+            <span class="lang-es">{t.es.email}</span>
+          </label>
+          <input id="email" name="email" type="email" maxlength="200" autocomplete="email" />
+          <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+
+        <div class="field-row phone-fields" id="phone-fields" hidden>
+          <div class="field">
+            <label for="countryCode">
+              <span class="lang-en">{t.en.countryCode}</span>
+              <span class="lang-es">{t.es.countryCode}</span>
+            </label>
+            <select id="countryCode" name="countryCode">
+              <option value="" data-label-en={t.en.countryCodePlaceholder} data-label-es={t.es.countryCodePlaceholder}>{t.en.countryCodePlaceholder}</option>
+              {AMERICAS_DIAL_CODES.map((entry) => (
+                <option value={entry.code} data-label-en={entry.labelEn} data-label-es={entry.labelEs}>
+                  {entry.labelEn}
+                </option>
+              ))}
+            </select>
+            <p class="field-error" data-error-for="countryCode" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">
+              <span class="lang-en">{t.en.phone}</span>
+              <span class="lang-es">{t.es.phone}</span>
+            </label>
+            <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel-national" />
+            <p class="field-error" data-error-for="phone" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">
+            <span class="lang-en">{t.en.topic}</span>
+            <span class="lang-es">{t.es.topic}</span>
+          </label>
+          <select id="topic" name="topic" required>
+            <option value="" data-label-en={t.en.topicPlaceholder} data-label-es={t.es.topicPlaceholder}>{t.en.topicPlaceholder}</option>
+            <option value="service" data-label-en={t.en.topicService} data-label-es={t.es.topicService}>{t.en.topicService}</option>
+            <option value="consulting" data-label-en={t.en.topicConsulting} data-label-es={t.es.topicConsulting}>{t.en.topicConsulting}</option>
+            <option value="hiring" data-label-en={t.en.topicHiring} data-label-es={t.es.topicHiring}>{t.en.topicHiring}</option>
+            <option value="collaboration" data-label-en={t.en.topicCollaboration} data-label-es={t.es.topicCollaboration}>{t.en.topicCollaboration}</option>
+            <option value="general" data-label-en={t.en.topicGeneral} data-label-es={t.es.topicGeneral}>{t.en.topicGeneral}</option>
+          </select>
+          <p class="field-error" data-error-for="topic" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="message">
+            <span class="lang-en">{t.en.message}</span>
+            <span class="lang-es">{t.es.message}</span>
+          </label>
+          <textarea id="message" name="message" required maxlength="4000" minlength={MESSAGE_MIN_LENGTH} rows="6"></textarea>
+          <p class="field-hint">
+            <span class="lang-en">{t.en.messageHint}</span>
+            <span class="lang-es">{t.es.messageHint}</span>
+          </p>
+          <p class="field-error" data-error-for="message" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button
+            class="btn btn-primary"
+            type="submit"
+            id="contact-submit"
+            data-label-en={t.en.submit}
+            data-label-es={t.es.submit}
+          >{t.en.submit}</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="form-success" id="contact-success" hidden>
+        <h2>
+          <span class="lang-en">{t.en.successTitle}</span>
+          <span class="lang-es">{t.es.successTitle}</span>
+        </h2>
+        <p class="lang-en">{t.en.successBody}</p>
+        <p class="lang-es">{t.es.successBody}</p>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script is:inline src="/contact-form.js" defer></script>
