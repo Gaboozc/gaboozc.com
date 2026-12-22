@@ -1,0 +1,96 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import {
+  getGuides,
+  guideHref,
+  guideRequestMailto,
+  guideSlug,
+  guideTopicsMeta,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((entry, index) => ({
+    params: { slug: guideSlug(entry.id) },
+    props: {
+      entry,
+      prev: index > 0 ? guides[index - 1] : null,
+      next: index < guides.length - 1 ? guides[index + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const mailto = guideRequestMailto(entry.data.title);
+const readout = `GUIDE // ${entry.data.number} · SUMMARY`;
+---
+<Base
+  title={entry.data.title}
+  description={entry.data.hook}
+  view="other"
+  readout={readout}
+>
+  <main class="essay col guide-detail">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/guides">← guides</a>
+      <span class="mem">GUIDE // {entry.data.number}</span>
+    </nav>
+
+    <p class="guide-kicker">{guideTopicsMeta(entry.data.topics)} · {entry.data.level}</p>
+    <h1>
+      <span class="slice" data-text={entry.data.hook} data-slice>{entry.data.hook}</span>
+    </h1>
+    <div class="essay-meta">{entry.data.title} · {entry.data.track} · EN &amp; ES</div>
+
+    <article class="prose">
+      <p>{entry.data.summary}</p>
+
+      <h2>Who it's for</h2>
+      <p>{entry.data.audience}</p>
+
+      <Content />
+    </article>
+
+    <aside class="guide-cta panel" data-tele="GUIDE // REQUEST">
+      <span class="rt tl" aria-hidden="true"></span>
+      <span class="rt tr" aria-hidden="true"></span>
+      <span class="rt bl" aria-hidden="true"></span>
+      <span class="rt br" aria-hidden="true"></span>
+      <div class="panel-in">
+        <div class="panel-head"><span><span class="c">◆</span> FULL GUIDE REQUEST</span><span>EN · ES</span></div>
+        <h2 class="guide-cta-title">Want the full guide (EN &amp; ES editions)?</h2>
+        <p>This page is a summary. Ask for the full guide by email — available in English and Spanish.</p>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-primary" href={mailto}>Request the full guide</a>
+          <a class="guide-cta-secondary" href="/#contact">Or use the contact section →</a>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="guide-pager" aria-label="Guide navigation">
+      {prev ? (
+        <a href={guideHref(prev.id)} data-wipe>
+          <span class="pager-label">← previous</span>
+          <span class="pager-title">{prev.data.number} · {prev.data.title}</span>
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {next ? (
+        <a class="pager-next" href={guideHref(next.id)} data-wipe>
+          <span class="pager-label">next →</span>
+          <span class="pager-title">{next.data.number} · {next.data.title}</span>
+        </a>
+      ) : (
+        <span></span>
+      )}
+    </nav>
+
+    <div class="bottom-bar">
+      <a href="/guides">← all guides</a>
+      <a href="/#contact">contact</a>
+    </div>
+  </main>
+</Base>

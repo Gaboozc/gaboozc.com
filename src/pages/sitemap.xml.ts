@@ -1,18 +1,21 @@
 import type { APIRoute } from 'astro';
-import { getSystems, getWriting, absoluteUrl } from '../lib/content';
+import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
 
 export const GET: APIRoute = async ({ site }) => {
   const writing = await getWriting();
+  const guides = await getGuides();
   const systems = await getSystems();
   const origin = site ?? new URL('http://localhost:4321');
   const paths = [
     '/',
     '/about',
     '/blog',
+    '/guides',
     '/projects',
     '/docs',
     '/mcp',
     ...writing.map((entry) => `/writing/${entry.id}`),
+    ...guides.map((entry) => `/guides/${guideSlug(entry.id)}`),
     ...systems.map((entry) => `/systems/${entry.id}`),
   ];
 

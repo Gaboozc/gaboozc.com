@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getSystems, getWriting, absoluteUrl } from '../lib/content';
+import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
 import { contactRows, facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
+  const guides = await getGuides();
   const systems = await getSystems();
   const origin = astroSite ?? new URL('http://localhost:4321');
 
@@ -26,6 +27,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       home: absoluteUrl('/', origin),
       about: absoluteUrl('/about', origin),
       blog: absoluteUrl('/blog', origin),
+      guides: absoluteUrl('/guides', origin),
       projects: absoluteUrl('/projects', origin),
       docs: absoluteUrl('/docs', origin),
       llms: absoluteUrl('/llms.txt', origin),
@@ -54,6 +56,21 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       fullText: entry.data.fullText,
       url: absoluteUrl(`/writing/${entry.id}`, origin),
       markdown: absoluteUrl(`/writing/${entry.id}.md`, origin),
+    })),
+    guides: guides.map((entry) => ({
+      id: entry.id,
+      slug: guideSlug(entry.id),
+      order: entry.data.order,
+      number: entry.data.number,
+      title: entry.data.title,
+      hook: entry.data.hook,
+      summary: entry.data.summary,
+      audience: entry.data.audience,
+      track: entry.data.track,
+      level: entry.data.level,
+      topics: entry.data.topics,
+      editions: entry.data.editions,
+      url: absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin),
     })),
     systems: systems.map((entry) => ({
       id: entry.id,

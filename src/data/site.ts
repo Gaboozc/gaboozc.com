@@ -21,6 +21,10 @@ export const site = {
   factsDesc: 'The short version',
   blogDesc:
     'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software',
+  guidesDesc:
+    'Practical AI guides I wrote for business owners, teams, developers and agencies, in English and Spanish. Read the summary, then ask me for the full guide.',
+  guidesIndexIntro:
+    '"Practical AI, Step by Step": a bilingual series of hands-on guides for business owners, freelancers, students, agencies and developers who want to use AI safely and with measurable results. 11 guides are available today, every guide in English and Spanish.',
   projectsDesc: 'Products, workflows, and work I build and teach',
   contactDesc: 'The best way to reach me',
   contactIntro:

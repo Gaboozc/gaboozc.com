@@ -192,6 +192,46 @@ h1 { font-size: 2.35rem; line-height: 1.12; font-weight: 600; letter-spacing: -0
 .about-facts { margin-top: 48px; }
 .about-facts .eyebrow { margin-bottom: 12px; }
 .about-links { justify-content: flex-start; }
+.guide-track { margin-top: 40px; }
+.guide-track .eyebrow { margin-bottom: 8px; }
+.row-meta-topics { color: var(--telemetry); font-size: 12px; }
+.guide-kicker {
+  margin: 18px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
+  color: var(--bronze);
+}
+.guide-detail h1 { font-size: 1.85rem; max-width: 24em; }
+.guide-cta { margin-top: 40px; }
+.guide-cta-title {
+  margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; color: var(--text);
+}
+.guide-cta .panel-in > p { color: var(--secondary); max-width: 48ch; }
+.guide-cta-actions {
+  margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
+}
+.guide-cta-primary {
+  display: inline-flex; align-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+  color: var(--void); background: var(--gold); border: 1px solid var(--gold); padding: 10px 16px; line-height: 1.3;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+.guide-cta-primary:hover { background: var(--gold-hi); border-color: var(--gold-hi); color: var(--void); }
+.guide-cta-secondary {
+  font-family: var(--mono); font-size: 13px; color: var(--gold-hi);
+  text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.35); text-underline-offset: 3px;
+}
+.guide-cta-secondary:hover { color: var(--gold); }
+.guide-pager {
+  margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.guide-pager a {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  font-family: var(--mono); color: var(--secondary); transition: color 0.12s;
+}
+.guide-pager a:hover { color: var(--gold); }
+.guide-pager .pager-next { text-align: right; justify-self: end; }
+.guide-pager .pager-label { font-size: 12px; letter-spacing: 0.08em; color: var(--telemetry); }
+.guide-pager .pager-title { font-size: 13px; color: inherit; }
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 30px 1fr auto; column-gap: 0; align-items: start; position: relative; padding: 13px 12px 13px 0; border-top: 1px solid var(--line-soft); transition: background-color 0.14s; }
 .list li:last-child .row { border-bottom: 1px solid var(--line-soft); }
@@ -370,6 +410,10 @@ html[data-fx="reduced"] * { transition-duration: 0.01ms !important; }
   .section-desc, .section-more, .contact-intro { padding-left: 26px; }
   .fact-row { grid-template-columns: 1fr; gap: 4px; }
   .fact-row dt { padding-top: 0; color: var(--gold); }
+  .guide-detail h1 { font-size: 1.55rem; }
+  .guide-pager { grid-template-columns: 1fr; }
+  .guide-pager .pager-next { text-align: left; justify-self: start; }
+  .guide-cta-actions { flex-direction: column; align-items: flex-start; }
   .row { grid-template-columns: 26px 1fr; padding: 13px 0; }
   .row-go { display: none; }
   .row-title { font-size: 16.5px; }

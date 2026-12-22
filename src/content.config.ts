@@ -33,4 +33,20 @@ const systems = defineCollection({
   }),
 });
 
-export const collections = { writing, systems };
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    order: z.number().int().min(1).max(11),
+    number: z.string(),
+    title: z.string(),
+    hook: z.string(),
+    summary: z.string(),
+    audience: z.string(),
+    track: z.enum(['business', 'technical']),
+    level: z.string(),
+    topics: z.array(z.string()),
+    editions: z.array(z.string()).default(['en', 'es']),
+  }),
+});
+
+export const collections = { writing, systems, guides };

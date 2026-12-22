@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
-import { getSystems, getWriting, absoluteUrl } from '../lib/content';
+import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
 import { contactRows, facts, pad2, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
+  const guides = await getGuides();
   const systems = await getSystems();
   const origin = astroSite ?? new URL('http://localhost:4321');
 
@@ -38,6 +39,13 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       return `- [${entry.data.title}](${absoluteUrl(`/writing/${entry.id}`, origin)}) — ${entry.data.tags.join(', ')} · ${entry.data.minutes} min · ${entry.data.dateLabel} · ${entry.data.lang} · full text published`;
     }),
     '',
+    '## Guides',
+    '',
+    `- Index: ${absoluteUrl('/guides', origin)} — AlphaDev Practical AI Guides (11 available, EN & ES). Summaries only; full guides by email request.`,
+    ...guides.map((entry) => {
+      return `- [${entry.data.title}](${absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin)}) — ${entry.data.hook}`;
+    }),
+    '',
     '## Projects',
     '',
     ...systems.map((entry) => {
@@ -53,6 +61,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     `- Home: ${absoluteUrl('/', origin)}`,
     `- About: ${absoluteUrl('/about', origin)}`,
     `- Blog: ${absoluteUrl('/blog', origin)}`,
+    `- Guides: ${absoluteUrl('/guides', origin)}`,
     `- Projects: ${absoluteUrl('/projects', origin)}`,
     `- Docs: ${absoluteUrl('/docs', origin)}`,
     `- llms.txt: ${absoluteUrl('/llms.txt', origin)}`,
@@ -64,7 +73,8 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '## Notes',
     '',
     '- No write APIs are offered.',
-    `- BLOG count: ${pad2(writing.length)}. PROJECTS count: ${pad2(systems.length)}.`,
+    '- Guide PDFs are not hosted here; request full guides by email.',
+    `- BLOG count: ${pad2(writing.length)}. GUIDES count: ${pad2(guides.length)}. PROJECTS count: ${pad2(systems.length)}.`,
     '',
   ];
 
