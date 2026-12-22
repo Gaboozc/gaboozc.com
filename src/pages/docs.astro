@@ -18,11 +18,14 @@ const systems = await getSystems();
       <p>This site is a static personal archive. Human pages use the Animus layout. Agent endpoints return plain text, RSS, or JSON.</p>
       <h2>Human routes</h2>
       <ul class="doc-list">
-        <li><a class="path" href="/">/</a><p>Home: writing, systems, teaching &amp; community, about.</p></li>
+        <li><a class="path" href="/">/</a><p>Home: about me, quick facts, blog, projects, contact.</p></li>
+        <li><a class="path" href="/about">/about</a><p>Full About me page.</p></li>
+        <li><a class="path" href="/blog">/blog</a><p>Blog index of all posts.</p></li>
+        <li><a class="path" href="/projects">/projects</a><p>Projects index.</p></li>
         {writing.map((entry) => (
           <li>
             <a class="path" href={writingHref(entry.id)}>/writing/{entry.id}</a>
-            <p>MEM {pad2(entry.data.mem)} · {entry.data.title}{entry.data.fullText ? '' : ' · full text not published yet'}</p>
+            <p>MEM {pad2(entry.data.mem)} · {entry.data.title}</p>
           </li>
         ))}
         {systems.map((entry) => (
@@ -34,15 +37,15 @@ const systems = await getSystems();
       </ul>
       <h2>Agent endpoints</h2>
       <ul class="doc-list">
-        <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text index of identity, essays, systems, and endpoints.</p></li>
-        <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS 2.0 feed of the writing collection.</p></li>
+        <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text index of identity, about, blog, projects, and endpoints.</p></li>
+        <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS 2.0 feed of the blog collection.</p></li>
         <li><a class="path" href="/docs">/docs</a><p>This page.</p></li>
         <li><a class="path" href="/mcp">/mcp</a><p>Read-only documentation for machine consumers. No write tools.</p></li>
         <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index of the same read-only resources.</p></li>
         <li><a class="path" href="/sitemap.xml">/sitemap.xml</a><p>Sitemap of public HTML routes.</p></li>
       </ul>
       <h2>Adding content</h2>
-      <p>New essays go in <code>src/content/writing/</code>. New systems go in <code>src/content/systems/</code>. Set <code>lang</code> to <code>en</code> or <code>es</code>. Spanish entries show an <code>es</code> tag. Do not invent metrics or unpublished essay text.</p>
+      <p>New posts go in <code>src/content/writing/</code>. New projects go in <code>src/content/systems/</code>. Set <code>lang</code> to <code>en</code> or <code>es</code>. Spanish entries show an <code>es</code> tag. Do not invent metrics or unpublished text.</p>
     </article>
   </main>
 </Base>

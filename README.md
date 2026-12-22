@@ -5,7 +5,7 @@ Personal site for Gabriel Zavarse. Black-and-gold Animus interface, static Astro
 ## Stack
 
 - Astro (static output)
-- Markdown content collections for writing and systems
+- Markdown content collections for blog posts (`writing`) and projects (`systems`)
 - Self-hosted Geist and JetBrains Mono via Fontsource
 
 ## Local development
@@ -24,20 +24,29 @@ npm run preview
 
 ## Content
 
-- Essays: `src/content/writing/*.md`
-- Systems: `src/content/systems/*.md`
+- Blog posts: `src/content/writing/*.md` (4 complete posts)
+- Projects: `src/content/systems/*.md` (5 complete project pages)
 - Site copy: `src/data/site.ts`
+
+Homepage sections: about me → quick facts → blog → projects → contact.
+
+Human routes include `/about`, `/blog`, and `/projects`. Post URLs stay under `/writing/[slug]`; project URLs stay under `/systems/[slug]`.
 
 Frontmatter supports `lang: en` or `lang: es`. Spanish entries render an `es` tag. There are no Spanish posts in the approved source yet.
 
-Only the first essay has approved full text. The other listed essays keep their approved titles and metadata; their pages state that the full text is not published yet.
-
 RSS `pubDate` uses the first day of the month shown in the approved date labels (`Dec 2026`, `Nov 2026`, `Oct 2026`), because those labels do not include a day.
+
+## Redirects
+
+Configured in `vercel.json`:
+
+- `/writing/ghostagent-what-we-built-and-cut` → `/blog` (301)
+- `/systems/ghostagent` → `/systems/ghostoperator` (301)
 
 ## Agent endpoints
 
 - `/llms.txt` — plain-text index
-- `/rss.xml` — RSS 2.0 feed of writing
+- `/rss.xml` — RSS 2.0 feed of blog posts
 - `/docs` — site structure
 - `/mcp` — read-only documentation (not a live MCP server)
 - `/mcp.json` — JSON index of the same resources
@@ -61,15 +70,17 @@ vercel
 vercel --prod
 ```
 
-`vercel.json` sets clean URLs, security headers, and cache headers.
+`vercel.json` sets clean URLs, redirects, security headers, and cache headers.
 
 ## Contact links
 
-- Email uses the address published on the AlphaDev Studios privacy page for Leer con Monstruos: `zavarsegabriel@gmail.com`
+- Email: `zavarsegabriel@gmail.com`
 - GitHub: `https://github.com/Gaboozc`
 - LinkedIn: `https://www.linkedin.com/in/gabriel-zavarse`
-- X: no public URL was listed in the approved prototype or on the verified public profiles, so the label stays visible without a destination.
+- Studio: `https://alphadev.studio`
+
+Do not list phone numbers on the public site.
 
 ## Design notes
 
-Visual identity, copy, and motion follow the approved black-and-gold Animus prototype: deep black surfaces, gold telemetry, lattice canvas, chamfered panels, scanline row hover, title flicker, sync-wipe transitions, `FX: ON / REDUCED`, and a static layout under 640px.
+Visual identity, copy, and motion follow the approved black-and-gold Animus look: deep black surfaces, gold telemetry, lattice canvas, chamfered panels, scanline row hover, title flicker, sync-wipe transitions, `FX: ON / REDUCED`, and a static layout under 640px. Media-player UI is out of scope.

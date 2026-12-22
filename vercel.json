@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/writing/ghostagent-what-we-built-and-cut",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/systems/ghostagent",
+      "destination": "/systems/ghostoperator",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

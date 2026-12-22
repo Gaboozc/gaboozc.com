@@ -47,10 +47,6 @@
     readout.classList.toggle('live', !!live);
   }
 
-  var essayTab = document.querySelector('[data-essay-tab]');
-  var essayHref = document.body.getAttribute('data-essay-href');
-  if (essayTab && essayHref) essayTab.setAttribute('href', essayHref);
-
   function samePageHash(url) {
     return url.pathname === location.pathname && url.search === location.search && url.hash;
   }

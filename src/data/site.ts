@@ -2,27 +2,29 @@ export const site = {
   name: 'Gabriel Zavarse',
   title: 'Gabriel Zavarse',
   description:
-    'Shipping production AI systems and multi-agent workflows that survive contact with reality.',
+    'Gabriel Zavarse — AI & Full-Stack Engineer, founder of AlphaDev Studios, AI Engineering professor and mentor at 4Geeks Academy. Based in Mexico, working remotely with teams in the US and Latin America.',
   location: 'Mexico · Remote US & LATAM',
   kickerLeft: 'SUBJECT // GABRIEL ZAVARSE',
   kickerRight: 'MEXICO · REMOTE US & LATAM',
   headline:
-    'Shipping production AI systems and multi-agent workflows that survive contact with reality.',
+    'AI & Full-Stack Engineer building production APIs, RAG search, and governed multi-agent workflows.',
   subline:
     'Used to wire fiber for theme parks and hospitals; now I wire agents—and still hate messy cables.',
   about: {
-    p1: 'I’m Gabriel Zavarse, founder of AlphaDev Studios, an AI and full-stack engineer based in Mexico, working remotely with teams in the US and Latin America.',
-    p2: 'I teach and mentor AI engineering students at 4Geeks, contribute to the MDC / Caxton work, and build multi-agent workflows where humans approve what matters.',
+    p1: "I'm Gabriel Zavarse, an AI & Full-Stack Engineer and founder of AlphaDev Studios. I'm based in Mexico and work remotely with teams in the US and Latin America.",
+    p2: 'I moved into software in 2024 after three years leading network and cabling infrastructure crews for projects such as Universal Orlando\'s Epic Universe, Orlando Health and Marriott hotel renovations. Today I build production APIs, RAG-powered search and governed agentic workflows with Python, TypeScript and PostgreSQL, and I teach and mentor AI Engineering students at 4Geeks Academy.',
     base: 'Mexico',
     studio: 'AlphaDev Studios',
     teaching: '4Geeks Academy',
-    lang: 'EN',
   },
-  writingDesc:
-    'Quotidian notes on multi-agent systems, engineering discipline, and teaching AI',
-  systemsDesc: 'Products, frameworks, and operational systems I build and ship',
-  teachingDesc: 'Classrooms, mentoring, and field engineering before software',
   aboutDesc: 'Who is behind the work',
+  factsDesc: 'The short version',
+  blogDesc:
+    'Notes on multi-agent workflows, teaching AI engineering, and the road from infrastructure to software',
+  projectsDesc: 'Products, workflows, and work I build and teach',
+  contactDesc: 'The best way to reach me',
+  contactIntro:
+    'For roles, collaborations, or projects with AlphaDev Studios, email is the fastest way to reach me.',
   footerSigLeft: 'END OF MEMORY BLOCK',
   footerSigRight: 'GZ · 2026',
 } as const;
@@ -40,31 +42,85 @@ export const links = {
     label: 'linkedin',
     href: 'https://www.linkedin.com/in/gabriel-zavarse',
   },
-  x: {
-    label: 'x',
-    href: null as string | null,
+  studio: {
+    label: 'alphadev.studio',
+    href: 'https://alphadev.studio',
   },
-  studio: 'https://www.alphadev.studio',
 } as const;
 
-export const teaching = [
+export const facts = [
   {
-    order: 1,
-    title: '4Geeks Academy — AI Engineering Professor & TA',
-    meta: 'teaching · since May 2025 · miami-ft-ai-engineering-2',
-    tele: 'LOG // 01 · 4GEEKS ACADEMY',
+    label: 'based',
+    value: 'Mexico · remote with teams in the US and Latin America',
   },
   {
-    order: 2,
-    title: 'Frontier Labs Hackathon',
-    metaHtml: 'hackathon · <span class="gold">2nd place</span> · Challenge #2 · 2026',
-    tele: 'LOG // 02 · FRONTIER LABS',
+    label: 'role',
+    value: 'AI & Full-Stack Engineer · Founder of AlphaDev Studios',
   },
   {
-    order: 3,
-    title: 'Before software — Wiring Technologies Inc',
-    meta: 'telecom & field ops · 2022–2025 · Universal Epic Universe · Orlando Health · Marriott',
-    tele: 'LOG // 03 · WIRING TECHNOLOGIES',
+    label: 'before software',
+    value:
+      "Lead Technician & Project Manager Assistant, Wiring Technologies Inc (2022–2025) — Universal Orlando's Epic Universe, Orlando Health, Marriott hotel renovations",
+  },
+  {
+    label: 'since 2024',
+    value: 'Full-Stack development; founded AlphaDev Studios',
+  },
+  {
+    label: 'teaching',
+    value:
+      'Teaching Assistant at 4Geeks Academy since May 2025; AI Engineering professor & mentor, Miami Full-Time cohort',
+  },
+  {
+    label: 'current',
+    value:
+      'AI & Backend Systems Engineer, Miami Dade College — Digital Platform (since Oct 2026)',
+  },
+  {
+    label: 'hackathon',
+    value: 'GhostOperator — 2nd place, Frontier Labs Hackathon (Oct 2026)',
+  },
+  {
+    label: 'how I build',
+    value:
+      'Multi-agent workflow with separate architect, builder, cleaner and independent QA phases; human approval before publishing',
+  },
+  {
+    label: 'stack',
+    value:
+      'Python, TypeScript, React, FastAPI, Flask, Node.js, PostgreSQL, Supabase (RLS), RAG, MCP, LangGraph',
+  },
+  {
+    label: 'languages',
+    value: 'Spanish (native) · English (C1, fluent)',
+  },
+  {
+    label: 'contact',
+    value: 'zavarsegabriel@gmail.com',
+    href: 'mailto:zavarsegabriel@gmail.com',
+  },
+] as const;
+
+export const contactRows = [
+  {
+    label: 'email',
+    value: 'zavarsegabriel@gmail.com',
+    href: 'mailto:zavarsegabriel@gmail.com',
+  },
+  {
+    label: 'github',
+    value: 'github.com/Gaboozc',
+    href: 'https://github.com/Gaboozc',
+  },
+  {
+    label: 'linkedin',
+    value: 'linkedin.com/in/gabriel-zavarse',
+    href: 'https://www.linkedin.com/in/gabriel-zavarse',
+  },
+  {
+    label: 'studio',
+    value: 'alphadev.studio',
+    href: 'https://alphadev.studio',
   },
 ] as const;
 

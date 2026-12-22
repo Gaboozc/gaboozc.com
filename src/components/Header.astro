@@ -1,15 +1,14 @@
 ---
 const path = Astro.url.pathname;
-const onHome = path === '/';
-const writingHref = onHome ? '/#writing' : '/#writing';
-const systemsHref = onHome ? '/#systems' : '/#systems';
-const aboutHref = onHome ? '/#about' : '/#about';
+const home = path === '/' ? '' : '/';
 ---
 <header class="site-header col">
   <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Gabriel Zavarse</a>
   <nav class="nav" aria-label="Primary">
-    <a href={writingHref}>writing</a>
-    <a href={systemsHref}>systems</a>
-    <a href={aboutHref}>about</a>
+    <a href="/about">about</a>
+    <a href={`${home}#facts`}>facts</a>
+    <a href="/blog">blog</a>
+    <a href={`${home}#projects`}>projects</a>
+    <a href={`${home}#contact`}>contact</a>
   </nav>
 </header>

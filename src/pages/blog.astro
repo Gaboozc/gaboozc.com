@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getWriting } from '../lib/content';
+import { pad2, site, writingHref, writingMeta } from '../data/site';
+
+const writing = await getWriting();
+---
+<Base
+  title="Blog"
+  description={site.blogDesc}
+  view="other"
+  readout="BLOG // INDEX"
+>
+  <main class="essay col">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">← home</a>
+      <span class="mem">BLOG // INDEX</span>
+    </nav>
+    <h1><span class="slice" data-text="Blog" data-slice>Blog</span></h1>
+    <div class="essay-meta">{site.blogDesc}</div>
+    <ul class="list index-list">
+      {writing.map((entry) => (
+        <li>
+          <a class="row" href={writingHref(entry.id)} data-tele={`MEM // ${pad2(entry.data.mem)} · READING`} data-wipe>
+            <span class="row-idx">{pad2(entry.data.mem)}</span>
+            <span class="row-body">
+              <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
+              <span class="row-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabel)}</span>
+            </span>
+            <span class="row-go" aria-hidden="true">▸</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

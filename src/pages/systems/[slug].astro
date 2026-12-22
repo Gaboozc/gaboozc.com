@@ -20,11 +20,11 @@ const order = pad2(entry.data.order);
   title={entry.data.title}
   description={entry.data.summary}
   view="other"
-  readout={`SYS // ${order} · PLAYBACK`}
+  readout={`SYS // ${order} · DETAILS`}
 >
   <main class="essay col">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/#systems">← systems</a>
+      <a href="/projects">← projects</a>
       <span class="mem">SYS // {order}</span>
     </nav>
     <h1>
@@ -34,12 +34,9 @@ const order = pad2(entry.data.order);
     <div class="essay-meta">{entry.data.summary}</div>
     <article class="prose">
       <Content />
-      {entry.data.href && (
-        <p><a href={entry.data.href} rel="noopener noreferrer">{entry.data.href.replace(/^https?:\/\//, '')}</a></p>
-      )}
     </article>
     <div class="bottom-bar">
-      <a href="/#systems">← systems</a>
+      <a href="/projects">← projects</a>
       <a href="/docs">docs</a>
     </div>
   </main>

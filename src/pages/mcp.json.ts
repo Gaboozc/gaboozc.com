@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getSystems, getWriting, absoluteUrl } from '../lib/content';
-import { site } from '../data/site';
+import { contactRows, facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
@@ -14,13 +14,19 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     liveMcpServer: false,
     writeCapabilities: false,
     identity: {
+      role: 'AI & Full-Stack Engineer',
       base: 'Mexico',
       work: 'Remote US & LATAM',
       studio: 'AlphaDev Studios',
-      teaching: '4Geeks Academy',
+      teaching: '4Geeks Academy — AI Engineering professor & mentor',
+      current: 'AI & Backend Systems Engineer, Miami Dade College — Digital Platform',
+      languages: ['Spanish (native)', 'English (C1, fluent)'],
     },
     endpoints: {
       home: absoluteUrl('/', origin),
+      about: absoluteUrl('/about', origin),
+      blog: absoluteUrl('/blog', origin),
+      projects: absoluteUrl('/projects', origin),
       docs: absoluteUrl('/docs', origin),
       llms: absoluteUrl('/llms.txt', origin),
       rss: absoluteUrl('/rss.xml', origin),
@@ -28,6 +34,15 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       mcpJson: absoluteUrl('/mcp.json', origin),
       sitemap: absoluteUrl('/sitemap.xml', origin),
     },
+    quickFacts: facts.map((fact) => ({
+      label: fact.label,
+      value: fact.value,
+    })),
+    contact: contactRows.map((row) => ({
+      label: row.label,
+      value: row.value,
+      href: row.href,
+    })),
     writing: writing.map((entry) => ({
       id: entry.id,
       title: entry.data.title,

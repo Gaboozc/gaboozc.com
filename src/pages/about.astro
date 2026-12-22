@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { facts } from '../data/site';
+---
+<Base
+  title="About me"
+  description="AI & Full-Stack Engineer · Founder of AlphaDev Studios · Mexico"
+  view="other"
+  readout="PROFILE // ABOUT"
+>
+  <main class="essay col about-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">← home</a>
+      <span class="mem">PROFILE // ABOUT</span>
+    </nav>
+    <h1><span class="slice" data-text="About me" data-slice>About me</span></h1>
+    <div class="essay-meta">AI &amp; Full-Stack Engineer · Founder of AlphaDev Studios · Mexico</div>
+
+    <article class="prose">
+      <p>I'm Gabriel Zavarse, an AI &amp; Full-Stack Engineer based in Mexico. I work remotely with teams in the US and Latin America, I founded AlphaDev Studios, and I teach and mentor AI Engineering students at 4Geeks Academy.</p>
+
+      <h2>From infrastructure to software</h2>
+      <p>Before software, I spent 2022 to 2025 at Wiring Technologies Inc as Lead Technician and Project Manager Assistant. I led technical crews delivering network and cabling infrastructure for enterprise clients, including Universal Orlando's Epic Universe, Orlando Health and Marriott hotel renovations. The job was about coordinating field teams, schedules and client stakeholders, and making sure handoffs between the crews and management were clean. That habit — plan the work, make every step traceable, hand it off properly — is still how I approach software.</p>
+
+      <h2>Building software and AI systems</h2>
+      <p>I moved into software in 2024 and founded AlphaDev Studios (alphadev.studio), a digital engineering agency that delivers production full-stack web apps for local service businesses and clients in the US and Latin America: booking, store and inventory platforms with authentication, admin dashboards, and PostgreSQL/Supabase secured with row-level security.</p>
+      <p>Since October 2026 I work as an AI &amp; Backend Systems Engineer on Miami Dade College's digital platform. There I built a governed MCP platform that gives AI agents role-based, OAuth 2.0-secured access to backoffice tools, with server-side session tracking and centralized audit logging; semantic search and FAQ retrieval (RAG) to help students find courses; and a multi-agent editorial workflow that automates keyword and SEO research and draft generation, with human approval before publishing.</p>
+
+      <h2>Teaching</h2>
+      <p>I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor the Miami Full-Time AI Engineering cohort. I run mentoring sessions, review student code and project submissions, and guide students through production APIs, RAG pipelines and agentic workflows.</p>
+
+      <h2>How I work with agents</h2>
+      <p>I run a daily multi-agent development workflow with Claude Code and Cursor, split into separate architect, builder, cleaner and independent QA phases, so no agent approves its own work. Changes to core logic pass written quality gates and every pull request gets a security checklist. In October 2026 my project GhostOperator, a Python + FastAPI visual agent that operates software with no API through the screen, placed 2nd at the Frontier Labs Hackathon.</p>
+
+      <h2>Now</h2>
+      <p>Today I build production APIs, RAG-powered search and governed agentic workflows, teach AI Engineering, and keep improving how humans and AI agents work together with clear approvals and reviews.</p>
+    </article>
+
+    <aside class="about-facts" aria-labelledby="about-facts-title">
+      <h2 id="about-facts-title" class="eyebrow">
+        <span class="idx">◆</span>
+        <span>quick facts</span>
+        <span class="rule" aria-hidden="true"></span>
+      </h2>
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div class="fact-row">
+            <dt>{fact.label}</dt>
+            <dd>
+              {'href' in fact && fact.href ? (
+                <a href={fact.href}>{fact.value}</a>
+              ) : (
+                fact.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+
+    <div class="bottom-bar about-links">
+      <div class="hero-links"><SocialLinks /></div>
+    </div>
+  </main>
+</Base>

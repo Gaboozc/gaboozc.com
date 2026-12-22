@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSystems } from '../lib/content';
+import { pad2, site, systemsHref } from '../data/site';
+
+const systems = await getSystems();
+---
+<Base
+  title="Projects"
+  description={site.projectsDesc}
+  view="other"
+  readout="PROJECTS // INDEX"
+>
+  <main class="essay col">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">← home</a>
+      <span class="mem">PROJECTS // INDEX</span>
+    </nav>
+    <h1><span class="slice" data-text="Projects" data-slice>Projects</span></h1>
+    <div class="essay-meta">{site.projectsDesc}</div>
+    <ul class="list index-list">
+      {systems.map((entry) => (
+        <li>
+          <a class="row" href={systemsHref(entry.id)} data-tele={entry.data.tele} data-wipe>
+            <span class="row-idx">{pad2(entry.data.order)}</span>
+            <span class="row-body">
+              <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
+              <span class="row-meta">{entry.data.summary}</span>
+            </span>
+            <span class="row-go" aria-hidden="true">▸</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

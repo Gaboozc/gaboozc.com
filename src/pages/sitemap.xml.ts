@@ -7,6 +7,9 @@ export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL('http://localhost:4321');
   const paths = [
     '/',
+    '/about',
+    '/blog',
+    '/projects',
     '/docs',
     '/mcp',
     ...writing.map((entry) => `/writing/${entry.id}`),

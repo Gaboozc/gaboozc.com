@@ -6,8 +6,8 @@ import { site } from '../data/site';
 export const GET: APIRoute = async (context) => {
   const writing = await getWriting();
   return rss({
-    title: `${site.name} — writing`,
-    description: site.writingDesc,
+    title: `${site.name} — blog`,
+    description: site.blogDesc,
     site: context.site ?? 'http://localhost:4321',
     items: writing.map((entry) => ({
       title: entry.data.title,
