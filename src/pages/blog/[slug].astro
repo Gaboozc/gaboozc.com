@@ -17,7 +17,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.title} section="blog">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome
       backHref="/blog"
       backLabel="← back to blog"
@@ -28,8 +28,10 @@ const { Content } = await render(entry);
       <h1>{entry.data.title}</h1>
       <p class="detail-meta">{entry.data.tags.join(', ')} · {entry.data.minutes} min · {entry.data.dateLabelLong}</p>
     </header>
-    <article class="prose">
-      <Content />
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose">
+        <Content />
+      </div>
     </article>
     <div class="bottom-links">
       <a href="/blog">← all posts</a>

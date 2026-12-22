@@ -7,25 +7,27 @@ import { ICONS, projectYear, projectsHref, site } from '../data/site';
 const systems = await getSystems();
 ---
 <Base title="Projects" description={site.projectsSubtitle} section="projects">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome sectionLabel="projects" iconPath={ICONS.projects} />
     <header class="page-header">
       <h1>Projects</h1>
       <p class="subtitle">{site.projectsSubtitle}</p>
     </header>
 
-    <ul class="entry-list">
-      {systems.map((entry) => (
-        <li>
-          <a class="entry" href={projectsHref(entry.id)}>
-            <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
-            <span class="entry-body">
-              <span class="entry-title">{entry.data.title}</span>
-              <span class="entry-meta">{entry.data.summary}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="card panel-pad" style="margin-top: 20px;">
+      <ul class="entry-list">
+        {systems.map((entry) => (
+          <li>
+            <a class="entry" href={projectsHref(entry.id)}>
+              <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
+              <span class="entry-body">
+                <span class="entry-title">{entry.data.title}</span>
+                <span class="entry-meta">{entry.data.summary}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </main>
 </Base>

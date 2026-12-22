@@ -1,12 +1,12 @@
 # Gabriel Zavarse
 
-Personal site for Gabriel Zavarse. Calm black-and-gold layout, static Astro build, ready for Vercel.
+Personal site for Gabriel Zavarse. Obsidian dark + warm gold Bento layout, static Astro build, ready for Vercel.
 
 ## Stack
 
 - Astro (static output)
 - Markdown content collections for blog (`writing`), projects (`systems`), and guides
-- Self-hosted Geist and JetBrains Mono via Fontsource
+- Self-hosted Plus Jakarta Sans and JetBrains Mono via Fontsource
 
 ## Local development
 

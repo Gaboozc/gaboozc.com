@@ -4,24 +4,26 @@ import PageChrome from '../components/PageChrome.astro';
 import { ICONS } from '../data/site';
 ---
 <Base title="MCP" description="Read-only machine index for Gabriel Zavarse. No write capabilities." section="mcp">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome sectionLabel="mcp" iconPath={ICONS.facts} />
     <header class="page-header">
       <h1>MCP</h1>
       <p class="subtitle">Read-only · no write tools · no live MCP server</p>
     </header>
-    <article class="prose">
-      <p>This route documents a read-only index for agents. It is not a live Model Context Protocol server, and it does not accept writes, tool calls, or authentication.</p>
-      <h2>What agents can read</h2>
-      <ul class="doc-list">
-        <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index of identity, about, facts, blog, guides, projects, and contact.</p></li>
-        <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text equivalent of the same index.</p></li>
-        <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS 2.0 feed of published blog posts.</p></li>
-        <li><a class="path" href="/guides">/guides</a><p>AlphaDev Practical AI Guides summaries.</p></li>
-        <li><a class="path" href="/docs">/docs</a><p>Human-readable map of the site.</p></li>
-      </ul>
-      <h2>What this route does not do</h2>
-      <p>There are no write tools, no account actions, and no claim that an MCP transport is running on this host. Consumers should treat every URL here as a static GET resource.</p>
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose">
+        <p>This route documents a read-only index for agents. It is not a live Model Context Protocol server, and it does not accept writes, tool calls, or authentication.</p>
+        <h2>What agents can read</h2>
+        <ul class="doc-list">
+          <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index of identity, about, facts, blog, guides, projects, and contact.</p></li>
+          <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text equivalent of the same index.</p></li>
+          <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS 2.0 feed of published blog posts.</p></li>
+          <li><a class="path" href="/guides">/guides</a><p>AlphaDev Practical AI Guides summaries.</p></li>
+          <li><a class="path" href="/docs">/docs</a><p>Human-readable map of the site.</p></li>
+        </ul>
+        <h2>What this route does not do</h2>
+        <p>There are no write tools, no account actions, and no claim that an MCP transport is running on this host. Consumers should treat every URL here as a static GET resource.</p>
+      </div>
     </article>
   </main>
 </Base>

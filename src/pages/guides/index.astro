@@ -15,15 +15,15 @@ const technical = guides.filter((g) => g.data.track === 'technical');
 const seriesMailto = guideRequestMailto('AlphaDev Practical AI Guides');
 ---
 <Base title="Guides" description={site.guidesSubtitle} section="guides">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome sectionLabel="guides" iconPath={ICONS.guides} />
     <header class="page-header">
       <h1>Guides</h1>
       <p class="subtitle">{site.guidesSubtitle}</p>
     </header>
 
-    <div class="guides-intro">
-      <p>{site.guidesIndexIntro}</p>
+    <div class="card panel-pad" style="margin-top: 20px;">
+      <p class="guides-intro">{site.guidesIndexIntro}</p>
     </div>
 
     <div class="guide-groups">
@@ -80,7 +80,7 @@ const seriesMailto = guideRequestMailto('AlphaDev Practical AI Guides');
       <h2>Want the full guide (EN &amp; ES editions)?</h2>
       <p>Summaries stay on this site. The full AlphaDev Practical AI Guides are delivered on request by email.</p>
       <div class="cta-actions">
-        <a class="cta-primary" href={seriesMailto}>Request the full guide</a>
+        <a class="btn btn-primary" href={seriesMailto}>Request the full guide</a>
         <a class="cta-secondary" href="/contact">Or go to contact →</a>
       </div>
     </aside>

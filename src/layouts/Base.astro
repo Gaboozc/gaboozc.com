@@ -1,20 +1,18 @@
 ---
 import '../styles/global.css';
 import TopNav from '../components/TopNav.astro';
-import InnerFooter from '../components/InnerFooter.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
-  home?: boolean;
-  section?: 'about' | 'facts' | 'blog' | 'guides' | 'projects' | 'contact' | 'docs' | 'mcp' | 'other';
+  section?: 'home' | 'about' | 'facts' | 'blog' | 'guides' | 'projects' | 'contact' | 'docs' | 'mcp' | 'other';
 }
 
 const {
   title = site.title,
   description = site.description,
-  home = false,
   section = 'other',
 } = Astro.props;
 
@@ -37,14 +35,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
   </head>
-  <body class:list={[{ 'is-home': home }]}>
+  <body>
     <a class="skip" href="#content">Skip to content</a>
     <div class="page">
-      {!home && <TopNav section={section} />}
+      <TopNav section={section} />
       <div id="content">
         <slot />
       </div>
-      {!home && <InnerFooter />}
+      <SiteFooter />
     </div>
   </body>
 </html>

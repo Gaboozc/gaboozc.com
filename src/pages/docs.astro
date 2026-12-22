@@ -9,52 +9,54 @@ const guides = await getGuides();
 const systems = await getSystems();
 ---
 <Base title="Docs" description="Site structure and agent endpoints for Gabriel Zavarse." section="docs">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome sectionLabel="docs" iconPath={ICONS.facts} />
     <header class="page-header">
       <h1>Docs</h1>
       <p class="subtitle">Structure, routes, and agent endpoints.</p>
     </header>
 
-    <article class="prose">
-      <p>This site is a static personal site. Human pages use a calm black-and-gold layout. Agent endpoints return plain text, RSS, or JSON.</p>
-      <h2>Human routes</h2>
-      <ul class="doc-list">
-        <li><a class="path" href="/">/</a><p>Home — name, tagline, links, and section nav.</p></li>
-        <li><a class="path" href="/about">/about</a><p>About page.</p></li>
-        <li><a class="path" href="/facts">/facts</a><p>Quick facts.</p></li>
-        <li><a class="path" href="/blog">/blog</a><p>Blog index.</p></li>
-        <li><a class="path" href="/guides">/guides</a><p>Guides index (summaries; full guides by email).</p></li>
-        <li><a class="path" href="/projects">/projects</a><p>Projects index.</p></li>
-        <li><a class="path" href="/contact">/contact</a><p>Contact page.</p></li>
-        {writing.map((entry) => (
-          <li>
-            <a class="path" href={blogHref(entry.id)}>{blogHref(entry.id)}</a>
-            <p>{entry.data.title}</p>
-          </li>
-        ))}
-        {guides.map((entry) => (
-          <li>
-            <a class="path" href={guideHref(entry.id)}>{guideHref(entry.id)}</a>
-            <p>{entry.data.title}</p>
-          </li>
-        ))}
-        {systems.map((entry) => (
-          <li>
-            <a class="path" href={projectsHref(entry.id)}>{projectsHref(entry.id)}</a>
-            <p>{entry.data.title}</p>
-          </li>
-        ))}
-      </ul>
-      <h2>Agent endpoints</h2>
-      <ul class="doc-list">
-        <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text index.</p></li>
-        <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS feed of blog posts.</p></li>
-        <li><a class="path" href="/docs">/docs</a><p>This page.</p></li>
-        <li><a class="path" href="/mcp">/mcp</a><p>Read-only documentation for agents.</p></li>
-        <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index.</p></li>
-        <li><a class="path" href="/sitemap.xml">/sitemap.xml</a><p>Sitemap.</p></li>
-      </ul>
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose">
+        <p>This site is a static personal site with a black-and-gold Bento layout. Agent endpoints return plain text, RSS, or JSON.</p>
+        <h2>Human routes</h2>
+        <ul class="doc-list">
+          <li><a class="path" href="/">/</a><p>Home — Bento overview of guides, projects, writing, and contact.</p></li>
+          <li><a class="path" href="/about">/about</a><p>About page.</p></li>
+          <li><a class="path" href="/facts">/facts</a><p>Quick facts.</p></li>
+          <li><a class="path" href="/blog">/blog</a><p>Blog index.</p></li>
+          <li><a class="path" href="/guides">/guides</a><p>Guides index (summaries; full guides by email).</p></li>
+          <li><a class="path" href="/projects">/projects</a><p>Projects index.</p></li>
+          <li><a class="path" href="/contact">/contact</a><p>Contact page.</p></li>
+          {writing.map((entry) => (
+            <li>
+              <a class="path" href={blogHref(entry.id)}>{blogHref(entry.id)}</a>
+              <p>{entry.data.title}</p>
+            </li>
+          ))}
+          {guides.map((entry) => (
+            <li>
+              <a class="path" href={guideHref(entry.id)}>{guideHref(entry.id)}</a>
+              <p>{entry.data.title}</p>
+            </li>
+          ))}
+          {systems.map((entry) => (
+            <li>
+              <a class="path" href={projectsHref(entry.id)}>{projectsHref(entry.id)}</a>
+              <p>{entry.data.title}</p>
+            </li>
+          ))}
+        </ul>
+        <h2>Agent endpoints</h2>
+        <ul class="doc-list">
+          <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text index.</p></li>
+          <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS feed of blog posts.</p></li>
+          <li><a class="path" href="/docs">/docs</a><p>This page.</p></li>
+          <li><a class="path" href="/mcp">/mcp</a><p>Read-only documentation for agents.</p></li>
+          <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index.</p></li>
+          <li><a class="path" href="/sitemap.xml">/sitemap.xml</a><p>Sitemap.</p></li>
+        </ul>
+      </div>
     </article>
   </main>
 </Base>

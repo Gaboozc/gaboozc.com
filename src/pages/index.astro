@@ -1,21 +1,123 @@
 ---
 import Base from '../layouts/Base.astro';
-import HomeSocial from '../components/HomeSocial.astro';
-import IconNav from '../components/IconNav.astro';
-import { site } from '../data/site';
+import { getGuides, getSystems, getWriting, guideHref } from '../lib/content';
+import { blogHref, links, projectsHref, site } from '../data/site';
+
+const writing = await getWriting();
+const systems = await getSystems();
+const guides = await getGuides();
+
+const featuredGuideIds = [
+  '01-applied-ai-for-business',
+  '06-mcp-for-business',
+  '11-rag-knowledge-base',
+  '04-whatsapp-ai-chatbots',
+];
+const featuredGuides = featuredGuideIds
+  .map((id) => guides.find((g) => g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const featuredProjects = systems.slice(0, 3);
+const latestPosts = writing.slice(0, 3);
 ---
-<Base home>
-  <main class="home">
-    <h1>{site.name}</h1>
-    <p class="home-tagline">{site.headline}</p>
-    <HomeSocial />
-    <p class="home-note">{site.subline}</p>
-    <IconNav />
+<Base section="home">
+  <main class="page-main shell">
+    <div class="bento">
+      <!-- Hero -->
+      <section class="card card-glow span-8" aria-labelledby="home-name">
+        <p class="eyebrow">AI &amp; Full-Stack Engineer · Founder, AlphaDev Studios</p>
+        <h1 id="home-name">{site.name}</h1>
+        <p class="lede">
+          Building production APIs, RAG search, and governed multi-agent workflows. Used to wire fiber for theme parks and hospitals; now I wire agents—and still hate messy cables.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/guides">Explore 11 AI Guides →</a>
+          <a class="btn btn-secondary" href="/contact">Get in touch</a>
+        </div>
+        <div class="inline-links">
+          <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
+        </div>
+      </section>
+
+      <!-- Snapshot -->
+      <aside class="card span-4" aria-labelledby="snapshot-title">
+        <h2 id="snapshot-title">Snapshot</h2>
+        <ul class="kv">
+          <li><span class="k">Based</span><span class="v">Mexico · remote US Central/Eastern</span></li>
+          <li><span class="k">Studio</span><span class="v">AlphaDev Studios</span></li>
+          <li><span class="k">Teaching</span><span class="v">4Geeks AI Engineering</span></li>
+          <li><span class="k">Core Stack</span><span class="v">Python, TypeScript, Postgres, RAG, MCP</span></li>
+        </ul>
+        <div class="card-foot"><a href="/facts">All facts →</a></div>
+      </aside>
+
+      <!-- Guides hook -->
+      <section class="card card-accent span-7" aria-labelledby="guides-card-title">
+        <p class="eyebrow">Practical AI Guides · EN &amp; ES</p>
+        <h2 id="guides-card-title">11 Practical AI Guides</h2>
+        <p class="lede">
+          Hands-on summaries covering business AI strategy, WhatsApp chatbots, Instagram funnels, n8n, MCP servers, and RAG. Read any summary and request the full guide.
+        </p>
+        <ul class="mini-list">
+          {featuredGuides.map((entry) => (
+            <li>
+              <a href={guideHref(entry.id)}>
+                <span class="t">{entry.data.title}</span>
+                <span class="m">{entry.data.topics.slice(0, 3).join(' · ')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="card-foot"><a href="/guides">Browse all 11 guides →</a></div>
+      </section>
+
+      <!-- Projects -->
+      <section class="card span-5" aria-labelledby="projects-card-title">
+        <h2 id="projects-card-title">Selected Projects</h2>
+        <ul class="mini-list">
+          {featuredProjects.map((entry) => (
+            <li>
+              <a href={projectsHref(entry.id)}>
+                <span class="t">{entry.data.title}</span>
+                <span class="m">{entry.data.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="card-foot"><a href="/projects">View all projects →</a></div>
+      </section>
+
+      <!-- Writing -->
+      <section class="card span-7" aria-labelledby="writing-card-title">
+        <h2 id="writing-card-title">Writing</h2>
+        <ul class="mini-list">
+          {latestPosts.map((entry) => (
+            <li>
+              <a href={blogHref(entry.id)}>
+                <span class="t">{entry.data.title}</span>
+                <span class="m">{entry.data.dateLabel} · {entry.data.minutes} min</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="card-foot"><a href="/blog">All posts →</a></div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card span-5" aria-labelledby="contact-card-title">
+        <h2 id="contact-card-title">Work with me</h2>
+        <p class="lede">
+          Available for AI &amp; Full-Stack engineering roles, consulting, and full guide requests.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={links.email.href}>zavarsegabriel@gmail.com</a>
+        </div>
+        <div class="card-foot"><a href="/contact">Contact page →</a></div>
+      </section>
+    </div>
   </main>
-  <footer class="home-footer">
-    <a href="/about">about</a><span class="sep" aria-hidden="true">·</span>
-    <a href="/contact">contact</a><span class="sep" aria-hidden="true">·</span>
-    <a href="/docs">docs</a><span class="sep" aria-hidden="true">·</span>
-    <a href="/mcp">mcp</a>
-  </footer>
 </Base>

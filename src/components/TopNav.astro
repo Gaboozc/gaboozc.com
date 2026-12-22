@@ -1,24 +1,29 @@
 ---
+import { site } from '../data/site';
+
 interface Props {
   section?: string;
 }
 const { section = 'other' } = Astro.props;
 const items = [
-  { id: 'home', href: '/', label: 'home' },
-  { id: 'about', href: '/about', label: 'about' },
-  { id: 'facts', href: '/facts', label: 'facts' },
-  { id: 'blog', href: '/blog', label: 'blog' },
-  { id: 'guides', href: '/guides', label: 'guides' },
-  { id: 'projects', href: '/projects', label: 'projects' },
-  { id: 'contact', href: '/contact', label: 'contact' },
+  { id: 'about', href: '/about', label: 'About' },
+  { id: 'facts', href: '/facts', label: 'Facts' },
+  { id: 'blog', href: '/blog', label: 'Blog' },
+  { id: 'guides', href: '/guides', label: 'Guides' },
+  { id: 'projects', href: '/projects', label: 'Projects' },
+  { id: 'contact', href: '/contact', label: 'Contact' },
 ] as const;
 ---
-<nav class="top-nav" aria-label="Primary">
+<header class="top-nav">
   <div class="top-nav-in">
-    <div class="top-nav-links">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>{site.name}</span>
+    </a>
+    <nav class="top-nav-links" aria-label="Primary">
       {items.map((item) => (
         <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>{item.label}</a>
       ))}
-    </div>
+    </nav>
   </div>
-</nav>
+</header>

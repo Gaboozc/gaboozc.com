@@ -7,25 +7,27 @@ import { blogHref, ICONS, site, writingMeta } from '../data/site';
 const writing = await getWriting();
 ---
 <Base title="Blog" description={site.blogSubtitle} section="blog">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome sectionLabel="blog" iconPath={ICONS.blog} />
     <header class="page-header">
       <h1>Blog</h1>
       <p class="subtitle">{site.blogSubtitle}</p>
     </header>
 
-    <ul class="entry-list">
-      {writing.map((entry) => (
-        <li>
-          <a class="entry" href={blogHref(entry.id)}>
-            <span class="entry-year">{yearFromDate(entry.data.pubDate)}</span>
-            <span class="entry-body">
-              <span class="entry-title">{entry.data.title}</span>
-              <span class="entry-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabelLong)}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="card panel-pad" style="margin-top: 20px;">
+      <ul class="entry-list">
+        {writing.map((entry) => (
+          <li>
+            <a class="entry" href={blogHref(entry.id)}>
+              <span class="entry-year">{yearFromDate(entry.data.pubDate)}</span>
+              <span class="entry-body">
+                <span class="entry-title">{entry.data.title}</span>
+                <span class="entry-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabelLong)}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </main>
 </Base>

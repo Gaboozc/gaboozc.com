@@ -17,7 +17,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.summary} section="projects">
-  <main class="page-main col">
+  <main class="page-main shell">
     <PageChrome
       backHref="/projects"
       backLabel="← back to projects"
@@ -28,8 +28,10 @@ const { Content } = await render(entry);
       <h1>{entry.data.title}</h1>
       <p class="detail-meta">{entry.data.summary}</p>
     </header>
-    <article class="prose">
-      <Content />
+    <article class="card panel-pad" style="margin-top: 20px;">
+      <div class="prose">
+        <Content />
+      </div>
     </article>
     <div class="bottom-links">
       <a href="/projects">← all projects</a>
