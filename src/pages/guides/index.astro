@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import PageChrome from '../../components/PageChrome.astro';
 import {
   getGuides,
+  guideContactHref,
   guideHref,
-  guideRequestMailto,
   guideTopicsMeta,
 } from '../../lib/content';
 import { ICONS, site } from '../../data/site';
@@ -12,7 +12,6 @@ import { ICONS, site } from '../../data/site';
 const guides = await getGuides();
 const business = guides.filter((g) => g.data.track === 'business');
 const technical = guides.filter((g) => g.data.track === 'technical');
-const seriesMailto = guideRequestMailto('AlphaDev Practical AI Guides');
 ---
 <Base title="Guides" description={site.guidesSubtitle} section="guides">
   <main class="page-main shell">
@@ -78,10 +77,10 @@ const seriesMailto = guideRequestMailto('AlphaDev Practical AI Guides');
 
     <aside class="cta-box">
       <h2>Want the full guide (EN &amp; ES editions)?</h2>
-      <p>Summaries stay on this site. The full AlphaDev Practical AI Guides are delivered on request by email.</p>
+      <p>Fill out the contact form to request the full guide (EN &amp; ES editions). Summaries stay on this site.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href={seriesMailto}>Request the full guide</a>
-        <a class="cta-secondary" href="/contact">Or go to contact →</a>
+        <a class="btn btn-primary" href={guideContactHref()}>Request the full guide</a>
+        <a class="cta-secondary" href="/contact">Open contact form →</a>
       </div>
     </aside>
   </main>

@@ -27,8 +27,11 @@ export function guideTopicsMeta(topics: string[]): string {
   return topics.join(' · ');
 }
 
-export function guideRequestMailto(title: string): string {
-  return `mailto:zavarsegabriel@gmail.com?subject=${encodeURIComponent(`Full Guide Request: ${title}`)}`;
+/** Contact form deep-link for requesting a full guide. */
+export function guideContactHref(idOrSlug?: string): string {
+  if (!idOrSlug) return '/contact?topic=guide';
+  const slug = guideSlug(idOrSlug);
+  return `/contact?topic=guide&guide=${encodeURIComponent(slug)}`;
 }
 
 export function absoluteUrl(path: string, site: URL | undefined): string {

@@ -19,16 +19,12 @@ export const site = {
   guidesIndexIntro:
     'Practical AI, Step by Step is a bilingual series of hands-on guides for business owners, freelancers, students, agencies and developers who want to use AI safely and with measurable results. Eleven guides are available today, every one in English and Spanish.',
   projectsSubtitle: 'Products, workflows, and work I build and teach.',
-  contactSubtitle: 'For roles, collaborations, consulting, or requesting a full guide.',
+  contactSubtitle: 'Use the form below for roles, consulting, collaborations, or full guide requests.',
   contactIntro:
-    'Email is the fastest way to reach me — for engineering roles, AlphaDev Studios projects, teaching collaborations, or requesting any of the AlphaDev Practical AI Guides (EN & ES editions).',
+    'Fill out the contact form to reach me about engineering roles, AlphaDev Studios projects, teaching collaborations, or to request any of the AlphaDev Practical AI Guides (EN & ES editions). Direct email addresses are not published on this site.',
 } as const;
 
 export const links = {
-  email: {
-    label: 'email',
-    href: 'mailto:zavarsegabriel@gmail.com',
-  },
   github: {
     label: 'github',
     href: 'https://github.com/Gaboozc',
@@ -88,34 +84,6 @@ export const facts = [
   {
     label: 'languages',
     value: 'Spanish (native) · English (C1, fluent)',
-  },
-  {
-    label: 'contact',
-    value: 'zavarsegabriel@gmail.com',
-    href: 'mailto:zavarsegabriel@gmail.com',
-  },
-] as const;
-
-export const contactRows = [
-  {
-    label: 'email',
-    value: 'zavarsegabriel@gmail.com',
-    href: 'mailto:zavarsegabriel@gmail.com',
-  },
-  {
-    label: 'github',
-    value: 'github.com/Gaboozc',
-    href: 'https://github.com/Gaboozc',
-  },
-  {
-    label: 'linkedin',
-    value: 'linkedin.com/in/gabriel-zavarse',
-    href: 'https://www.linkedin.com/in/gabriel-zavarse',
-  },
-  {
-    label: 'studio',
-    value: 'alphadev.studio',
-    href: 'https://alphadev.studio',
   },
 ] as const;
 

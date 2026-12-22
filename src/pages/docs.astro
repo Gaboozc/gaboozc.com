@@ -25,9 +25,9 @@ const systems = await getSystems();
           <li><a class="path" href="/about">/about</a><p>About page.</p></li>
           <li><a class="path" href="/facts">/facts</a><p>Quick facts.</p></li>
           <li><a class="path" href="/blog">/blog</a><p>Blog index.</p></li>
-          <li><a class="path" href="/guides">/guides</a><p>Guides index (summaries; full guides by email).</p></li>
+          <li><a class="path" href="/guides">/guides</a><p>Guides index (summaries; request full guides via the contact form).</p></li>
           <li><a class="path" href="/projects">/projects</a><p>Projects index.</p></li>
-          <li><a class="path" href="/contact">/contact</a><p>Contact page.</p></li>
+          <li><a class="path" href="/contact">/contact</a><p>Contact form only — no published email address.</p></li>
           {writing.map((entry) => (
             <li>
               <a class="path" href={blogHref(entry.id)}>{blogHref(entry.id)}</a>

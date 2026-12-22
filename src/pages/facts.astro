@@ -16,13 +16,7 @@ import { facts, ICONS, site } from '../data/site';
         {facts.map((fact) => (
           <div class="fact-row">
             <dt>{fact.label}</dt>
-            <dd>
-              {'href' in fact && fact.href ? (
-                <a href={fact.href}>{fact.value}</a>
-              ) : (
-                fact.value
-              )}
-            </dd>
+            <dd>{fact.value}</dd>
           </div>
         ))}
       </dl>

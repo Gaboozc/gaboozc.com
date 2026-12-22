@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
-import { contactRows, facts, site } from '../data/site';
+import { facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
@@ -43,7 +43,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Guides',
     '',
-    `- Index: ${absoluteUrl('/guides', origin)} — AlphaDev Practical AI Guides (11 available, EN & ES). Summaries only; full guides by email request.`,
+    `- Index: ${absoluteUrl('/guides', origin)} — AlphaDev Practical AI Guides (11 available, EN & ES). Summaries only; request full guides via the contact form.`,
     ...guides.map((entry) => {
       return `- [${entry.data.title}](${absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin)}) — ${entry.data.hook}`;
     }),
@@ -57,8 +57,8 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Contact',
     '',
-    `- ${absoluteUrl('/contact', origin)}`,
-    ...contactRows.map((row) => `- ${row.label}: ${row.href.startsWith('mailto:') ? row.value : row.href}`),
+    `- Form only: ${absoluteUrl('/contact', origin)}`,
+    '- Direct email addresses are not published. Use the contact form for roles, consulting, or full guide requests.',
     '',
     '## Endpoints',
     '',
@@ -78,8 +78,8 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Notes',
     '',
-    '- No write APIs are offered.',
-    '- Guide PDFs are not hosted here; request full guides by email.',
+    '- No write APIs are offered except the contact form POST endpoint.',
+    '- Guide PDFs are not hosted here; request full guides through /contact.',
     '',
   ];
 

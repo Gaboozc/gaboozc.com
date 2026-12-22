@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getGuides, getSystems, getWriting, absoluteUrl, guideSlug } from '../lib/content';
-import { contactRows, facts, site } from '../data/site';
+import { facts, site } from '../data/site';
 
 export const GET: APIRoute = async ({ site: astroSite }) => {
   const writing = await getWriting();
@@ -42,11 +42,11 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       label: fact.label,
       value: fact.value,
     })),
-    contact: contactRows.map((row) => ({
-      label: row.label,
-      value: row.value,
-      href: row.href,
-    })),
+    contact: {
+      method: 'form',
+      url: absoluteUrl('/contact', origin),
+      note: 'Direct email addresses are not published. Use the contact form for roles, consulting, or full guide requests.',
+    },
     writing: writing.map((entry) => ({
       id: entry.id,
       title: entry.data.title,
@@ -67,6 +67,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       topics: entry.data.topics,
       editions: entry.data.editions,
       url: absoluteUrl(`/guides/${guideSlug(entry.id)}`, origin),
+      requestVia: absoluteUrl(`/contact?topic=guide&guide=${guideSlug(entry.id)}`, origin),
     })),
     systems: systems.map((entry) => ({
       id: entry.id,

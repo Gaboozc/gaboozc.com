@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
-import { contactRows, ICONS, site } from '../data/site';
+import { getGuides, guideSlug } from '../lib/content';
+import { ICONS, site } from '../data/site';
+
+const guides = await getGuides();
 ---
 <Base title="Contact" description={site.contactSubtitle} section="contact">
   <main class="page-main shell">
@@ -11,16 +14,163 @@ import { contactRows, ICONS, site } from '../data/site';
       <p class="subtitle">{site.contactSubtitle}</p>
     </header>
 
-    <div class="card panel-pad" style="margin-top: 20px;">
+    <div class="card panel-pad contact-card" style="margin-top: 20px;">
       <p class="contact-note">{site.contactIntro}</p>
-      <ul class="contact-links">
-        {contactRows.map((row) => (
-          <li>
-            <span class="label">{row.label}</span>
-            <a href={row.href} {...(row.href.startsWith('http') ? { rel: 'noopener noreferrer' } : {})}>{row.value}</a>
-          </li>
-        ))}
-      </ul>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Company website</label>
+          <input
+            type="text"
+            id="company_website"
+            name="company_website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic" required>
+            <option value="">Select a topic</option>
+            <option value="guide">Request a full guide</option>
+            <option value="consulting">Consulting / Project</option>
+            <option value="role">Engineering role</option>
+            <option value="general">General inquiry</option>
+          </select>
+        </div>
+
+        <div class="field-row guide-fields" id="guide-fields" hidden>
+          <div class="field">
+            <label for="guide">Guide</label>
+            <select id="guide" name="guide">
+              <option value="">Select a guide</option>
+              {guides.map((entry) => (
+                <option value={guideSlug(entry.id)}>{entry.data.title}</option>
+              ))}
+              <option value="all">All / multiple guides</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edition">Edition</label>
+            <select id="edition" name="edition">
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="both" selected>Both (EN &amp; ES)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="4000" rows="6"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="contact-submit">Send message</button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="form-success" id="contact-success" hidden>
+        <h2>Message sent</h2>
+        <p>Thanks — your message was delivered. I will reply to the email you provided.</p>
+      </div>
     </div>
   </main>
 </Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
+  const guideFields = document.getElementById('guide-fields') as HTMLElement | null;
+  const guideEl = document.getElementById('guide') as HTMLSelectElement | null;
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('contact-status') as HTMLElement | null;
+  const successEl = document.getElementById('contact-success') as HTMLElement | null;
+
+  function syncGuideFields() {
+    if (!topicEl || !guideFields || !guideEl) return;
+    const isGuide = topicEl.value === 'guide';
+    guideFields.hidden = !isGuide;
+    guideEl.required = isGuide;
+    if (!isGuide) {
+      guideEl.value = '';
+    }
+  }
+
+  function prefillFromQuery() {
+    if (!topicEl || !guideEl) return;
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get('topic');
+    const guide = params.get('guide');
+    if (topic === 'guide') {
+      topicEl.value = 'guide';
+      syncGuideFields();
+      if (guide) {
+        const option = Array.from(guideEl.options).find((o) => o.value === guide);
+        if (option) guideEl.value = guide;
+      }
+    }
+  }
+
+  topicEl?.addEventListener('change', syncGuideFields);
+  prefillFromQuery();
+  syncGuideFields();
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form || !submitBtn || !statusEl || !successEl) return;
+
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-error');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get('name') ?? ''),
+      email: String(data.get('email') ?? ''),
+      topic: String(data.get('topic') ?? ''),
+      guide: String(data.get('guide') ?? ''),
+      edition: String(data.get('edition') ?? ''),
+      message: String(data.get('message') ?? ''),
+      company_website: String(data.get('company_website') ?? ''),
+    };
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+
+      if (!res.ok || !body.ok) {
+        statusEl.textContent = body.error || 'Something went wrong. Please try again.';
+        statusEl.classList.add('is-error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+        return;
+      }
+
+      form.hidden = true;
+      successEl.hidden = false;
+    } catch {
+      statusEl.textContent = 'Network error. Please try again.';
+      statusEl.classList.add('is-error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    }
+  });
+</script>

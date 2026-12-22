@@ -7,6 +7,7 @@ Personal site for Gabriel Zavarse. Obsidian dark + warm gold Bento layout, stati
 - Astro (static output)
 - Markdown content collections for blog (`writing`), projects (`systems`), and guides
 - Self-hosted Plus Jakarta Sans and JetBrains Mono via Fontsource
+- Contact form via Vercel Serverless Function + Resend (`api/contact.ts`)
 
 ## Local development
 
@@ -26,10 +27,20 @@ npm run preview
 
 - Blog posts: `src/content/writing/*.md` → `/blog/[slug]`
 - Projects: `src/content/systems/*.md` → `/projects/[slug]`
-- Guides: `src/content/guides/*.md` → `/guides/[slug]` (summaries only; full guides by email)
+- Guides: `src/content/guides/*.md` → `/guides/[slug]` (summaries only; request full guides via `/contact`)
 - Site copy: `src/data/site.ts`
 
 Human routes: `/`, `/about`, `/facts`, `/blog`, `/guides`, `/projects`, `/contact`.
+
+## Contact
+
+Direct email addresses are **not** published. Visitors use the form on `/contact`, which posts to `/api/contact`.
+
+Configure these Vercel environment variables (see `.env.example`):
+
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL`
+- `CONTACT_FROM_EMAIL` (optional)
 
 ## Redirects
 
@@ -48,11 +59,10 @@ Configured in `vercel.json`:
 - `/mcp` — read-only documentation (not a live MCP server)
 - `/mcp.json` — JSON index
 
-## Contact
+## Profiles
 
-- Email: `zavarsegabriel@gmail.com`
 - GitHub: `https://github.com/Gaboozc`
 - LinkedIn: `https://www.linkedin.com/in/gabriel-zavarse`
 - Studio: `https://alphadev.studio`
 
-Do not list phone numbers on the public site.
+Do not list phone numbers or personal email addresses on the public site.
