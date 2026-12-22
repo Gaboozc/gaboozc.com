@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+.astro/
+
+# vercel
+.vercel/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs and caches
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo

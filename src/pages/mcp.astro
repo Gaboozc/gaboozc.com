@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="MCP" description="Read-only machine index for Gabriel Zavarse. No write capabilities." view="other" readout="MCP // READ ONLY">
+  <main class="essay col">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">← home</a>
+      <span class="mem">MCP // READ ONLY</span>
+    </nav>
+    <h1><span class="slice" data-text="MCP" data-slice>MCP</span></h1>
+    <div class="essay-meta">read-only · no write tools · no live MCP server</div>
+    <article class="prose">
+      <p>This route documents a read-only index for agents. It is not a live Model Context Protocol server, and it does not accept writes, tool calls, or authentication.</p>
+      <h2>What agents can read</h2>
+      <ul class="doc-list">
+        <li><a class="path" href="/mcp.json">/mcp.json</a><p>JSON index of identity, writing, systems, and public endpoints.</p></li>
+        <li><a class="path" href="/llms.txt">/llms.txt</a><p>Plain-text equivalent of the same index.</p></li>
+        <li><a class="path" href="/rss.xml">/rss.xml</a><p>RSS 2.0 feed of published writing entries.</p></li>
+        <li><a class="path" href="/docs">/docs</a><p>Human-readable map of the site.</p></li>
+      </ul>
+      <h2>What this route does not do</h2>
+      <p>There are no write tools, no account actions, and no claim that an MCP transport is running on this host. Consumers should treat every URL here as a static GET resource.</p>
+    </article>
+  </main>
+</Base>

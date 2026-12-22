@@ -1,0 +1,15 @@
+---
+import { links } from '../data/site';
+
+const items = [links.email, links.github, links.linkedin, links.x];
+---
+{items.map((item, i) => (
+  <>
+    {i > 0 && <span class="sep" aria-hidden="true">·</span>}
+    {item.href ? (
+      <a href={item.href} {...(item.href.startsWith('http') ? { rel: 'noopener noreferrer' } : {})}>{item.label}</a>
+    ) : (
+      <span class="plain" title="No public URL is listed yet">{item.label}</span>
+    )}
+  </>
+))}

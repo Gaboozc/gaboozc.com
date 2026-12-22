@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { getSystems, getWriting } from '../lib/content';
+import { pad2, site, teaching, writingHref, writingMeta, systemsHref } from '../data/site';
+
+const writing = await getWriting();
+const systems = await getSystems();
+---
+<Base view="home" readout="SYNC READY">
+  <main>
+    <section class="hero col">
+      <p class="hero-kicker">
+        <span>{site.kickerLeft}</span>
+        <span class="gold">◆</span>
+        <span>{site.kickerRight}</span>
+      </p>
+      <h1><span class="slice" data-text={site.name} data-slice>{site.name}</span></h1>
+      <p class="headline">{site.headline}</p>
+      <p class="subline">{site.subline}</p>
+      <div class="hero-links"><SocialLinks /></div>
+    </section>
+
+    <section class="section col" id="writing">
+      <h2 class="eyebrow">
+        <span class="idx">01</span>
+        <span class="slice" data-text="writing" data-slice>writing</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="count">MEM {pad2(writing.length)}</span>
+      </h2>
+      <p class="section-desc">{site.writingDesc}</p>
+      <ul class="list">
+        {writing.map((entry) => (
+          <li>
+            <a class="row" href={writingHref(entry.id)} data-tele={`MEM // ${pad2(entry.data.mem)} · WRITING`} data-wipe>
+              <span class="row-idx">{pad2(entry.data.mem)}</span>
+              <span class="row-body">
+                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
+                <span class="row-meta">{writingMeta(entry.data.tags, entry.data.minutes, entry.data.dateLabel)}</span>
+              </span>
+              <span class="row-go" aria-hidden="true">▸</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section col" id="systems">
+      <h2 class="eyebrow">
+        <span class="idx">02</span>
+        <span class="slice" data-text="systems" data-slice>systems</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="count">SYS {pad2(systems.length)}</span>
+      </h2>
+      <p class="section-desc">{site.systemsDesc}</p>
+      <ul class="list">
+        {systems.map((entry) => (
+          <li>
+            <a class="row" href={systemsHref(entry.id)} data-tele={entry.data.tele} data-wipe>
+              <span class="row-idx">{pad2(entry.data.order)}</span>
+              <span class="row-body">
+                <span class="row-title">{entry.data.title}{entry.data.lang === 'es' && <span class="lang">es</span>}</span>
+                <span class="row-meta">
+                  {entry.id === 'ghostagent' ? (
+                    <>hackathon · Frontier Labs · <span class="gold">2nd place</span> (Challenge #2)</>
+                  ) : (
+                    entry.data.summary
+                  )}
+                </span>
+              </span>
+              <span class="row-go" aria-hidden="true">▸</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section col" id="teaching">
+      <h2 class="eyebrow">
+        <span class="idx">03</span>
+        <span class="slice" data-text="teaching & community" data-slice>teaching &amp; community</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="count">LOG {pad2(teaching.length)}</span>
+      </h2>
+      <p class="section-desc">{site.teachingDesc}</p>
+      <ul class="list">
+        {teaching.map((item) => (
+          <li>
+            <div class="row" data-tele={item.tele} tabindex="0">
+              <span class="row-idx">{pad2(item.order)}</span>
+              <span class="row-body">
+                <span class="row-title">{item.title}</span>
+                {'metaHtml' in item ? (
+                  <span class="row-meta" set:html={item.metaHtml} />
+                ) : (
+                  <span class="row-meta">{item.meta}</span>
+                )}
+              </span>
+              <span class="row-go" aria-hidden="true">▸</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section col" id="about">
+      <h2 class="eyebrow">
+        <span class="idx">04</span>
+        <span class="slice" data-text="about" data-slice>about</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="count">PROFILE</span>
+      </h2>
+      <p class="section-desc">{site.aboutDesc}</p>
+      <div class="panel" data-tele="PROFILE // LOADED">
+        <span class="rt tl" aria-hidden="true"></span>
+        <span class="rt tr" aria-hidden="true"></span>
+        <span class="rt bl" aria-hidden="true"></span>
+        <span class="rt br" aria-hidden="true"></span>
+        <div class="panel-in">
+          <div class="panel-head"><span><span class="c">◆</span> SUBJECT PROFILE</span><span>{site.about.lang}</span></div>
+          <p>{site.about.p1}</p>
+          <p>{site.about.p2}</p>
+          <div class="panel-foot">
+            <span><b>BASE</b>{site.about.base}</span>
+            <span><b>STUDIO</b>{site.about.studio}</span>
+            <span><b>TEACHING</b>{site.about.teaching}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
