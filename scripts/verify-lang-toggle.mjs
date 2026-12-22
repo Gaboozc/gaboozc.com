@@ -162,20 +162,21 @@ async function assertToggle(page, viewportName) {
   }));
 
   // Static header must leave the viewport after scrolling (not sticky/fixed).
-  await page.evaluate(() => window.scrollTo(0, 500));
-  await page.waitForFunction(() => window.scrollY > 400);
+  // Use page.evaluate only (avoid waitForFunction string eval under CSP).
   const scrollCheck = await page.evaluate(() => {
+    window.scrollTo(0, 500);
     const nav = document.querySelector('.top-nav');
     const rect = nav.getBoundingClientRect();
-    return {
+    const result = {
       scrollY: window.scrollY,
       position: getComputedStyle(nav).position,
       top: getComputedStyle(nav).top,
       bottom: rect.bottom,
       leftViewport: rect.bottom < 0,
     };
+    window.scrollTo(0, 0);
+    return result;
   });
-  await page.evaluate(() => window.scrollTo(0, 0));
 
   // Persist lang across navigation
   await page.locator('[data-lang-set="es"]').click();
