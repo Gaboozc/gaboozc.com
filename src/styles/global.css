@@ -600,6 +600,27 @@ a.entry:hover .entry-title, a.entry-title:hover { color: var(--gold-hi); }
 }
 .guide-group .entry { grid-template-columns: 1fr; gap: 0; }
 .guide-group .entry-year { display: none; }
+.entry-static {
+  cursor: default;
+  color: inherit;
+}
+.entry-static:hover { color: inherit; }
+.extra-block { padding: 4px 0 8px; }
+.extra-block + .extra-block { border-top: 1px solid var(--line); }
+.extra-heading {
+  margin: 0;
+  padding: 16px 20px 4px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: var(--mono);
+}
+.guide-group .extra-block .entry-list {
+  border-top: 0;
+  padding-top: 0;
+}
 
 /* ——— Prose / detail ——— */
 .prose {

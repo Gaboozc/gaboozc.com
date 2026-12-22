@@ -396,4 +396,68 @@ export const systemsEs: Record<
 <p>Los gates atrapan lo medible; QA atrapa lo que no, como una spec que se cumplió técnicamente pero resolvió el problema equivocado.</p>
 <p>Artículo relacionado: <a href="/blog/why-my-multi-agent-workflow-needed-an-independent-qa-gate">Por qué mi flujo multiagente necesitaba un gate de QA independiente</a></p>`,
   },
+  athenea: {
+    title: 'ATHENEA',
+    summary:
+      'Sistema operativo personal de IA con orquestador multi-agente (Cortana, Jarvis, SHODAN). Stack: React 18, Vite, Redux Toolkit, Electron, Capacitor (Android), @xenova/transformers.',
+    bodyHtml: `<p>ATHENEA es un sistema operativo personal de IA con un orquestador multi-agente (Cortana, Jarvis, SHODAN).</p>
+<p><strong>Stack:</strong> React 18, Vite, Redux Toolkit, Electron, Capacitor (Android), <code>@xenova/transformers</code></p>
+<p><a href="https://github.com/Gaboozc/ATHENEA">github.com/Gaboozc/ATHENEA</a></p>`,
+  },
+  wirescope: {
+    title: 'WireScope',
+    summary:
+      'Gestión de proyectos de cableado estructurado y redes de datos en web, escritorio y móvil. Stack: React, Vite, Electron, Express, PostgreSQL, Redis, Auth0, S3, WebSockets, React Native.',
+    bodyHtml: `<p>WireScope es gestión de proyectos de cableado estructurado y redes de datos en web, escritorio y móvil.</p>
+<p><strong>Stack:</strong> React, Vite, Electron, Express, PostgreSQL, Redis, Auth0, S3, WebSockets, React Native</p>
+<p><a href="https://github.com/Gaboozc/scope">github.com/Gaboozc/scope</a></p>`,
+  },
+  'prisma-moneytracker': {
+    title: 'Prisma (MoneyTracker)',
+    summary:
+      'Prisma Desktop / Web Suite — aplicación de finanzas personales para escritorio y web. Stack: React, Flask, Electron, Chart.js.',
+    bodyHtml: `<p>Prisma Desktop / Web Suite es una aplicación de finanzas personales para escritorio y web.</p>
+<p><strong>Stack:</strong> React, Flask, Electron, Chart.js</p>
+<p>Este repositorio es privado.</p>`,
+  },
+  myscriptum: {
+    title: 'MyScriptum',
+    summary:
+      'Plataforma bilingüe de estudio bíblico (local-first, sin backend). Stack: Next.js 16, React 19, TypeScript, Tailwind v4, Zustand, @xyflow/react.',
+    bodyHtml: `<p>MyScriptum es una plataforma bilingüe de estudio bíblico, local-first y sin backend.</p>
+<p><strong>Stack:</strong> Next.js 16, React 19, TypeScript, Tailwind v4, Zustand, <code>@xyflow/react</code></p>
+<p><a href="https://github.com/Gaboozc/iBible">github.com/Gaboozc/iBible</a></p>`,
+  },
+  'la-bocina': {
+    title: 'La Bocina',
+    summary:
+      'Proyecto en equipo del Cursor Hackatón México 2026 — cobro contra entrega con CoDi por voz, confirmación bancaria y herramienta MCP cobrar(). Stack: FastAPI, Vite, TypeScript, MCP.',
+    bodyHtml: `<p>La Bocina es un proyecto en equipo del Cursor Hackatón México 2026: cobro contra entrega con CoDi por voz, confirmación bancaria y una herramienta MCP <code>cobrar()</code>.</p>
+<p><strong>Stack:</strong> FastAPI, Vite, TypeScript, MCP</p>
+<p><a href="https://github.com/rafaelcedilloav-eng/la-bocina">github.com/rafaelcedilloav-eng/la-bocina</a></p>`,
+  },
+  'digimon-alysion-meta': {
+    title: 'Digimon Alysion Meta',
+    summary:
+      'Hub de meta con 30 mazos, base de 655 cartas y deck builder con validación de reglas y estadísticas. Stack: JavaScript, Python.',
+    bodyHtml: `<p>Digimon Alysion Meta es un hub de meta con 30 mazos, una base de 655 cartas y un deck builder con validación de reglas y estadísticas.</p>
+<p><strong>Stack:</strong> JavaScript, Python</p>
+<p><a href="https://github.com/Gaboozc/DigimonAlysionMeta">github.com/Gaboozc/DigimonAlysionMeta</a></p>`,
+  },
+  myresume: {
+    title: 'MyResume',
+    summary:
+      'CV interactivo en formato libro 3D. Stack: Next.js, Three.js (react-three-fiber), react-pageflip, Framer Motion, Zustand.',
+    bodyHtml: `<p>MyResume es un CV interactivo en formato libro 3D.</p>
+<p><strong>Stack:</strong> Next.js, Three.js (<code>react-three-fiber</code>), <code>react-pageflip</code>, Framer Motion, Zustand</p>
+<p><a href="https://github.com/Gaboozc/MyResume">github.com/Gaboozc/MyResume</a></p>`,
+  },
+  'whatsapp-reservation': {
+    title: 'WhatsApp Reservation',
+    summary:
+      'Plataforma demo de AlphaDev con módulos de reservas, catálogo y pedidos integrados con Google Calendar, Sheets y WhatsApp. Stack: React, TypeScript, FastAPI.',
+    bodyHtml: `<p>WhatsApp Reservation es una plataforma demo de AlphaDev con módulos de reservas, catálogo y pedidos integrados con Google Calendar, Sheets y WhatsApp.</p>
+<p><strong>Stack:</strong> React, TypeScript, FastAPI</p>
+<p>Este repositorio es privado.</p>`,
+  },
 };

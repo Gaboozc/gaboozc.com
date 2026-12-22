@@ -5,6 +5,7 @@ import { getSystems } from '../lib/content';
 import { ICONS, projectYear, projectsHref } from '../data/site';
 import { pages } from '../i18n/pages';
 import { systemsEs } from '../i18n/content-es';
+import { additionalBuilds, clientWork } from '../i18n/projects-extra';
 
 const systems = await getSystems();
 const t = pages.projects;
@@ -52,6 +53,88 @@ const t = pages.projects;
           );
         })}
       </ul>
+    </div>
+
+    <div class="guide-groups">
+      <details class="guide-group">
+        <summary>
+          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span class="guide-summary-text">
+            <span class="guide-summary-title lang-en">{t.en.extraTitle}</span>
+            <span class="guide-summary-title lang-es">{t.es.extraTitle}</span>
+            <span class="guide-summary-sub lang-en">{t.en.extraSub}</span>
+            <span class="guide-summary-sub lang-es">{t.es.extraSub}</span>
+          </span>
+        </summary>
+
+        <div class="extra-block">
+          <h3 class="extra-heading">
+            <span class="lang-en">{t.en.buildsTitle}</span>
+            <span class="lang-es">{t.es.buildsTitle}</span>
+          </h3>
+          <ul class="entry-list">
+            {additionalBuilds.map((item) =>
+              item.href ? (
+                <li>
+                  <a class="entry" href={item.href} rel="noopener noreferrer">
+                    <span class="entry-year"></span>
+                    <span class="entry-body">
+                      <span class="entry-title">{item.title}</span>
+                      <span class="entry-meta lang-en">{item.en}</span>
+                      <span class="entry-meta lang-es">{item.es}</span>
+                    </span>
+                  </a>
+                </li>
+              ) : (
+                <li>
+                  <div class="entry entry-static">
+                    <span class="entry-year"></span>
+                    <span class="entry-body">
+                      <span class="entry-title">{item.title}</span>
+                      <span class="entry-meta lang-en">{item.en}</span>
+                      <span class="entry-meta lang-es">{item.es}</span>
+                    </span>
+                  </div>
+                </li>
+              )
+            )}
+          </ul>
+        </div>
+
+        <div class="extra-block">
+          <h3 class="extra-heading">
+            <span class="lang-en">{t.en.clientsTitle}</span>
+            <span class="lang-es">{t.es.clientsTitle}</span>
+          </h3>
+          <ul class="entry-list">
+            {clientWork.map((item) =>
+              item.href ? (
+                <li>
+                  <a class="entry" href={item.href} rel="noopener noreferrer">
+                    <span class="entry-year"></span>
+                    <span class="entry-body">
+                      <span class="entry-title">{item.title}</span>
+                      <span class="entry-meta lang-en">{item.en}</span>
+                      <span class="entry-meta lang-es">{item.es}</span>
+                    </span>
+                  </a>
+                </li>
+              ) : (
+                <li>
+                  <div class="entry entry-static">
+                    <span class="entry-year"></span>
+                    <span class="entry-body">
+                      <span class="entry-title">{item.title}</span>
+                      <span class="entry-meta lang-en">{item.en}</span>
+                      <span class="entry-meta lang-es">{item.es}</span>
+                    </span>
+                  </div>
+                </li>
+              )
+            )}
+          </ul>
+        </div>
+      </details>
     </div>
   </main>
 </Base>

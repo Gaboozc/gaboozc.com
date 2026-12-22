@@ -103,6 +103,14 @@ export const projectYear: Record<string, string> = {
   ghostoperator: '2026',
   'leads-inbox': '2026',
   '4geeks-ai-engineering-teaching': '2025',
+  athenea: '2026',
+  wirescope: '2026',
+  'prisma-moneytracker': '2026',
+  myscriptum: '2026',
+  'la-bocina': '2026',
+  'digimon-alysion-meta': '2026',
+  myresume: '2026',
+  'whatsapp-reservation': '2025–2026',
 };
 
 export function writingMeta(tags: string[], minutes: number, dateLabel: string): string {

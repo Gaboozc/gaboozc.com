@@ -244,8 +244,24 @@ export const pages = {
     es: { title: 'Blog', subtitle: 'Notas sobre flujos multiagente, enseñar AI engineering y el camino de la infraestructura al software.', sectionLabel: 'blog' },
   },
   projects: {
-    en: { title: 'Projects', subtitle: 'Products, workflows, and work I build and teach.', sectionLabel: 'projects' },
-    es: { title: 'Proyectos', subtitle: 'Productos, flujos y trabajo que construyo y enseño.', sectionLabel: 'proyectos' },
+    en: {
+      title: 'Projects',
+      subtitle: 'Products, workflows, and work I build and teach.',
+      sectionLabel: 'projects',
+      extraTitle: 'Additional & client work',
+      extraSub: 'Builds, prototypes, and client / organization projects',
+      buildsTitle: 'Additional builds',
+      clientsTitle: 'Client & organization work',
+    },
+    es: {
+      title: 'Proyectos',
+      subtitle: 'Productos, flujos y trabajo que construyo y enseño.',
+      sectionLabel: 'proyectos',
+      extraTitle: 'Trabajos adicionales y clientes',
+      extraSub: 'Builds, prototipos y proyectos de clientes / organizaciones',
+      buildsTitle: 'Builds adicionales',
+      clientsTitle: 'Clientes y organizaciones',
+    },
   },
   guides: {
     en: {
