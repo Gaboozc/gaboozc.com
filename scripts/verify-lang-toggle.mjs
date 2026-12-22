@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(__dirname, '../dist');
 const CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://open.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -56,6 +56,15 @@ const browser = await chromium.launch();
 const results = [];
 const pagesToVisit = ['/', '/about', '/faqs', '/guides', '/blog', '/projects', '/contact'];
 
+function relevantErrors(errors) {
+  return errors.filter((e) => {
+    const t = String(e);
+    // Ignore third-party Spotify noise inside iframe; keep our CSP/runtime errors.
+    if (t.includes('open.spotify.com') && !t.includes("Content Security Policy")) return false;
+    return true;
+  });
+}
+
 async function assertToggle(page, viewportName) {
   const errors = [];
   page.on('pageerror', (err) => errors.push(String(err)));
@@ -65,6 +74,17 @@ async function assertToggle(page, viewportName) {
 
   await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => typeof window.gzSetLang === 'function');
+
+  const chrome = await page.evaluate(() => ({
+    hasBeach: !!document.querySelector('.top-nav-beach'),
+    hasDock: !!document.querySelector('.top-nav-dock'),
+    hasMusic: !!document.querySelector('[data-spotify-toggle]'),
+    hasFaqsInNav: Array.from(document.querySelectorAll('.top-nav-links a')).some((a) =>
+      (a.getAttribute('href') || '').includes('/faqs')
+    ),
+    navHrefs: Array.from(document.querySelectorAll('.top-nav-links a')).map((a) => a.getAttribute('href')),
+    overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  }));
 
   const before = await page.evaluate(() => ({
     lang: document.documentElement.getAttribute('data-lang'),
@@ -99,7 +119,47 @@ async function assertToggle(page, viewportName) {
     esVisible: getComputedStyle(document.querySelector('.eyebrow.lang-es')).display !== 'none',
   }));
 
-  // Persist across navigation
+  // Spotify popover: closed by default, opens on click, closes on Escape.
+  const spotifyClosed = await page.evaluate(() => {
+    const btn = document.querySelector('[data-spotify-toggle]');
+    const pop = document.querySelector('[data-spotify-popover]');
+    return {
+      expanded: btn?.getAttribute('aria-expanded'),
+      hasOpenClass: pop?.classList.contains('is-open'),
+      iframeCount: pop?.querySelectorAll('iframe').length ?? -1,
+    };
+  });
+
+  await page.locator('[data-spotify-toggle]').click();
+  await page.waitForFunction(() => {
+    const pop = document.querySelector('[data-spotify-popover]');
+    return pop?.classList.contains('is-open') && pop.querySelector('iframe');
+  });
+
+  const spotifyOpen = await page.evaluate(() => {
+    const btn = document.querySelector('[data-spotify-toggle]');
+    const iframe = document.querySelector('[data-spotify-popover] iframe');
+    return {
+      expanded: btn?.getAttribute('aria-expanded'),
+      src: iframe?.getAttribute('src') || '',
+      allow: iframe?.getAttribute('allow') || '',
+    };
+  });
+
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => {
+    const btn = document.querySelector('[data-spotify-toggle]');
+    const pop = document.querySelector('[data-spotify-popover]');
+    return btn?.getAttribute('aria-expanded') === 'false' && !pop?.classList.contains('is-open');
+  });
+
+  const spotifyAfterClose = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-spotify-toggle]')?.getAttribute('aria-expanded'),
+    iframeStillMounted: !!document.querySelector('[data-spotify-popover] iframe'),
+    isOpen: document.querySelector('[data-spotify-popover]')?.classList.contains('is-open'),
+  }));
+
+  // Persist lang across navigation
   await page.locator('[data-lang-set="es"]').click();
   await page.waitForFunction(() => document.documentElement.getAttribute('data-lang') === 'es');
   const navChecks = [];
@@ -115,7 +175,14 @@ async function assertToggle(page, viewportName) {
     navChecks.push(state);
   }
 
+  const filteredErrors = relevantErrors(errors);
   const ok =
+    chrome.hasBeach &&
+    chrome.hasDock &&
+    chrome.hasMusic &&
+    !chrome.hasFaqsInNav &&
+    chrome.navHrefs.join(',') === '/,/guides,/projects,/blog,/about,/contact' &&
+    !chrome.overflowX &&
     before.lang === 'en' &&
     before.enVisible &&
     !before.esVisible &&
@@ -130,23 +197,35 @@ async function assertToggle(page, viewportName) {
     afterEn.stored === 'en' &&
     afterEn.enVisible &&
     !afterEn.esVisible &&
+    spotifyClosed.expanded === 'false' &&
+    spotifyClosed.iframeCount === 0 &&
+    spotifyOpen.expanded === 'true' &&
+    spotifyOpen.src.includes('open.spotify.com/embed/playlist/37i9dQZF1DXc8kgYqQLMfH') &&
+    spotifyOpen.allow.includes('autoplay') &&
+    spotifyAfterClose.expanded === 'false' &&
+    spotifyAfterClose.iframeStillMounted === true &&
+    spotifyAfterClose.isOpen === false &&
     navChecks.every((n) => n.lang === 'es' && n.stored === 'es' && n.esPressed === 'true') &&
-    errors.length === 0;
+    filteredErrors.length === 0;
 
   results.push({
     viewport: viewportName,
     ok,
+    chrome,
     before,
     afterEs,
     afterEn,
+    spotifyClosed,
+    spotifyOpen,
+    spotifyAfterClose,
     navChecks,
-    errors,
+    errors: filteredErrors,
   });
 }
 
 for (const [name, size] of [
   ['mobile-390x844', { width: 390, height: 844 }],
-  ['desktop-1280x800', { width: 1280, height: 800 }],
+  ['desktop-1440x900', { width: 1440, height: 900 }],
 ]) {
   const context = await browser.newContext({ viewport: size });
   const page = await context.newPage();
