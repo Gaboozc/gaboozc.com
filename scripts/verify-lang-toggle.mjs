@@ -1,0 +1,166 @@
+import { chromium } from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.resolve(__dirname, '../dist');
+const CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.json': 'application/json',
+};
+
+function resolveFile(urlPath) {
+  let p = decodeURIComponent(urlPath.split('?')[0]);
+  if (p.endsWith('/')) p += 'index.html';
+  if (!path.extname(p)) {
+    const asDir = path.join(dist, p, 'index.html');
+    if (fs.existsSync(asDir)) return asDir;
+    const asHtml = path.join(dist, `${p}.html`);
+    if (fs.existsSync(asHtml)) return asHtml;
+  }
+  return path.join(dist, p);
+}
+
+const server = http.createServer((req, res) => {
+  const file = resolveFile(req.url || '/');
+  if (!file.startsWith(dist) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    res.writeHead(404, { 'Content-Security-Policy': CSP });
+    res.end('not found');
+    return;
+  }
+  const ext = path.extname(file);
+  res.writeHead(200, {
+    'Content-Type': MIME[ext] || 'application/octet-stream',
+    'Content-Security-Policy': CSP,
+  });
+  fs.createReadStream(file).pipe(res);
+});
+
+await new Promise((resolve) => server.listen(4173, '127.0.0.1', resolve));
+const origin = 'http://127.0.0.1:4173';
+
+const browser = await chromium.launch();
+const results = [];
+const pagesToVisit = ['/', '/about', '/faqs', '/guides', '/blog', '/projects', '/contact'];
+
+async function assertToggle(page, viewportName) {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(String(err)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+
+  await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => typeof window.gzSetLang === 'function');
+
+  const before = await page.evaluate(() => ({
+    lang: document.documentElement.getAttribute('data-lang'),
+    enVisible: getComputedStyle(document.querySelector('.eyebrow.lang-en')).display !== 'none',
+    esVisible: getComputedStyle(document.querySelector('.eyebrow.lang-es')).display !== 'none',
+    enText: document.querySelector('.eyebrow.lang-en')?.textContent?.trim(),
+    esText: document.querySelector('.eyebrow.lang-es')?.textContent?.trim(),
+    esPressed: document.querySelector('[data-lang-set="es"]')?.getAttribute('aria-pressed'),
+    enPressed: document.querySelector('[data-lang-set="en"]')?.getAttribute('aria-pressed'),
+  }));
+
+  await page.locator('[data-lang-set="es"]').click();
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-lang') === 'es');
+
+  const afterEs = await page.evaluate(() => ({
+    lang: document.documentElement.getAttribute('data-lang'),
+    stored: localStorage.getItem('gz-lang'),
+    enVisible: getComputedStyle(document.querySelector('.eyebrow.lang-en')).display !== 'none',
+    esVisible: getComputedStyle(document.querySelector('.eyebrow.lang-es')).display !== 'none',
+    esPressed: document.querySelector('[data-lang-set="es"]')?.getAttribute('aria-pressed'),
+    enPressed: document.querySelector('[data-lang-set="en"]')?.getAttribute('aria-pressed'),
+    esActive: document.querySelector('[data-lang-set="es"]')?.classList.contains('is-active'),
+  }));
+
+  await page.locator('[data-lang-set="en"]').click();
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-lang') === 'en');
+
+  const afterEn = await page.evaluate(() => ({
+    lang: document.documentElement.getAttribute('data-lang'),
+    stored: localStorage.getItem('gz-lang'),
+    enVisible: getComputedStyle(document.querySelector('.eyebrow.lang-en')).display !== 'none',
+    esVisible: getComputedStyle(document.querySelector('.eyebrow.lang-es')).display !== 'none',
+  }));
+
+  // Persist across navigation
+  await page.locator('[data-lang-set="es"]').click();
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-lang') === 'es');
+  const navChecks = [];
+  for (const route of pagesToVisit.slice(1)) {
+    await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => typeof window.gzGetLang === 'function');
+    const state = await page.evaluate(() => ({
+      route: location.pathname,
+      lang: document.documentElement.getAttribute('data-lang'),
+      stored: localStorage.getItem('gz-lang'),
+      esPressed: document.querySelector('[data-lang-set="es"]')?.getAttribute('aria-pressed'),
+    }));
+    navChecks.push(state);
+  }
+
+  const ok =
+    before.lang === 'en' &&
+    before.enVisible &&
+    !before.esVisible &&
+    afterEs.lang === 'es' &&
+    afterEs.stored === 'es' &&
+    afterEs.esVisible &&
+    !afterEs.enVisible &&
+    afterEs.esPressed === 'true' &&
+    afterEs.enPressed === 'false' &&
+    afterEs.esActive === true &&
+    afterEn.lang === 'en' &&
+    afterEn.stored === 'en' &&
+    afterEn.enVisible &&
+    !afterEn.esVisible &&
+    navChecks.every((n) => n.lang === 'es' && n.stored === 'es' && n.esPressed === 'true') &&
+    errors.length === 0;
+
+  results.push({
+    viewport: viewportName,
+    ok,
+    before,
+    afterEs,
+    afterEn,
+    navChecks,
+    errors,
+  });
+}
+
+for (const [name, size] of [
+  ['mobile-390x844', { width: 390, height: 844 }],
+  ['desktop-1280x800', { width: 1280, height: 800 }],
+]) {
+  const context = await browser.newContext({ viewport: size });
+  const page = await context.newPage();
+  await assertToggle(page, name);
+  await context.close();
+}
+
+await browser.close();
+server.close();
+
+const failed = results.filter((r) => !r.ok);
+console.log(JSON.stringify(results, null, 2));
+if (failed.length) {
+  console.error('LANG TOGGLE VERIFICATION FAILED');
+  process.exit(1);
+}
+console.log('LANG TOGGLE VERIFICATION PASSED');

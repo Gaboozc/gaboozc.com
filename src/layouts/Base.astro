@@ -57,8 +57,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
       <SiteFooter />
     </div>
-    <script>
-      import '../scripts/i18n.ts';
-    </script>
+    <!-- External file required: Vercel CSP is script-src 'self' (blocks inline modules). -->
+    <script is:inline src="/i18n.js" defer></script>
   </body>
 </html>
