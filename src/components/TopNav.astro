@@ -1,5 +1,4 @@
 ---
-import { site } from '../data/site';
 import { ui } from '../i18n/ui';
 import LangToggle from './LangToggle.astro';
 
@@ -8,6 +7,7 @@ interface Props {
 }
 const { section = 'other' } = Astro.props;
 const items = [
+  { id: 'home', href: '/', en: ui.en.home, es: ui.es.home },
   { id: 'about', href: '/about', en: ui.en.about, es: ui.es.about },
   { id: 'faqs', href: '/faqs', en: ui.en.faqs, es: ui.es.faqs },
   { id: 'blog', href: '/blog', en: ui.en.blog, es: ui.es.blog },
@@ -18,31 +18,19 @@ const items = [
 ---
 <header class="top-nav">
   <div class="top-nav-in">
-    <a
-      class="brand"
-      href="/"
-      aria-label={`${site.name} ${ui.en.brandHome}`}
-      data-i18n-aria-label-en={`${site.name} ${ui.en.brandHome}`}
-      data-i18n-aria-label-es={`${site.name} ${ui.es.brandHome}`}
+    <nav
+      class="top-nav-links"
+      aria-label={ui.en.navAria}
+      data-i18n-aria-label-en={ui.en.navAria}
+      data-i18n-aria-label-es={ui.es.navAria}
     >
-      <span class="brand-mark" aria-hidden="true">G</span>
-      <span>{site.name}</span>
-    </a>
-    <div class="top-nav-right">
-      <nav
-        class="top-nav-links"
-        aria-label={ui.en.navAria}
-        data-i18n-aria-label-en={ui.en.navAria}
-        data-i18n-aria-label-es={ui.es.navAria}
-      >
-        {items.map((item) => (
-          <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
-            <span class="lang-en">{item.en}</span>
-            <span class="lang-es">{item.es}</span>
-          </a>
-        ))}
-      </nav>
-      <LangToggle />
-    </div>
+      {items.map((item) => (
+        <a href={item.href} aria-current={section === item.id ? 'page' : undefined}>
+          <span class="lang-en">{item.en}</span>
+          <span class="lang-es">{item.es}</span>
+        </a>
+      ))}
+    </nav>
+    <LangToggle />
   </div>
 </header>

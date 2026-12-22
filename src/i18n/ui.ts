@@ -2,7 +2,7 @@ export const ui = {
   en: {
     skip: 'Skip to content',
     navAria: 'Primary',
-    brandHome: 'home',
+    home: 'Home',
     about: 'About',
     faqs: 'FAQs',
     blog: 'Blog',
@@ -37,7 +37,7 @@ export const ui = {
   es: {
     skip: 'Saltar al contenido',
     navAria: 'Principal',
-    brandHome: 'inicio',
+    home: 'Inicio',
     about: 'Sobre mí',
     faqs: 'Preguntas',
     blog: 'Blog',
