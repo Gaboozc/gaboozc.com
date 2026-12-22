@@ -1,35 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
-import { ICONS, links, site } from '../data/site';
+import { ICONS, links } from '../data/site';
+import { pages } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+
+const t = pages.about;
 ---
-<Base title="About" description={site.aboutSubtitle} section="about">
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="about"
+>
   <main class="page-main shell">
-    <PageChrome sectionLabel="about" iconPath={ICONS.about} />
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.about}
+    />
     <header class="page-header">
-      <h1>About</h1>
-      <p class="subtitle">{site.aboutSubtitle}</p>
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
     </header>
 
     <article class="card panel-pad" style="margin-top: 20px;">
-      <div class="prose">
-        <p>I'm Gabriel Zavarse, an AI &amp; Full-Stack Engineer based in Mexico. I work remotely with teams in the US and Latin America, I founded AlphaDev Studios, and I teach and mentor AI Engineering students at 4Geeks Academy.</p>
-
-        <h2>From telecommunications to software</h2>
-        <p>Before software, I spent 2022 to 2025 in telecommunications at Wiring Technologies Inc as Lead Technician and Project Manager Assistant. I led technical crews delivering network and cabling infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations. The job was about coordinating field teams, schedules and client stakeholders, and making sure handoffs between the crews and management were clean. That habit — plan the work, make every step traceable, hand it off properly — is still how I approach software.</p>
-
-        <h2>Building software and AI systems</h2>
-        <p>I moved into software in 2024 and founded AlphaDev Studios (alphadev.studio), a digital engineering agency that delivers production full-stack web apps for local service businesses and clients in the US and Latin America: booking, store and inventory platforms with authentication, admin dashboards, and PostgreSQL/Supabase secured with row-level security.</p>
-        <p>Since October 2026 I work as an AI &amp; Backend Systems Engineer on Miami Dade College's digital platform. There I built a governed MCP platform that gives AI agents role-based, OAuth 2.0-secured access to backoffice tools, with server-side session tracking and centralized audit logging; semantic search and FAQ retrieval (RAG) to help students find courses; and a multi-agent editorial workflow that automates keyword and SEO research and draft generation, with human approval before publishing.</p>
-
-        <h2>Teaching</h2>
-        <p>I have been a Teaching Assistant at 4Geeks Academy since May 2025, and I now teach and mentor AI Engineering for US cohorts — students across the United States. I run mentoring sessions, review student code and project submissions, and guide students through production APIs, RAG pipelines and agentic workflows.</p>
-
-        <h2>How I work with agents</h2>
-        <p>I run a daily multi-agent development workflow with Claude Code and Cursor, split into separate architect, builder, cleaner and independent QA phases, so no agent approves its own work. Changes to core logic pass written quality gates and every pull request gets a security checklist. In October 2026 my project GhostOperator, a Python + FastAPI visual agent that operates software with no API through the screen, placed 2nd at the Frontier Labs Hackathon.</p>
-
-        <h2>Now</h2>
-        <p>Today I build production APIs, RAG-powered search and governed agentic workflows, teach AI Engineering, and keep improving how humans and AI agents work together with clear approvals and reviews.</p>
+      <div class="prose lang-en">
+        <p>{t.en.p1}</p>
+        <h2>{t.en.hTelecom}</h2>
+        <p>{t.en.pTelecom}</p>
+        <h2>{t.en.hBuild}</h2>
+        <p>{t.en.pBuild1}</p>
+        <p>{t.en.pBuild2}</p>
+        <h2>{t.en.hTeach}</h2>
+        <p>{t.en.pTeach}</p>
+        <h2>{t.en.hAgents}</h2>
+        <p>{t.en.pAgents}</p>
+        <h2>{t.en.hNow}</h2>
+        <p>{t.en.pNow}</p>
+      </div>
+      <div class="prose lang-es">
+        <p>{t.es.p1}</p>
+        <h2>{t.es.hTelecom}</h2>
+        <p>{t.es.pTelecom}</p>
+        <h2>{t.es.hBuild}</h2>
+        <p>{t.es.pBuild1}</p>
+        <p>{t.es.pBuild2}</p>
+        <h2>{t.es.hTeach}</h2>
+        <p>{t.es.pTeach}</p>
+        <h2>{t.es.hAgents}</h2>
+        <p>{t.es.pAgents}</p>
+        <h2>{t.es.hNow}</h2>
+        <p>{t.es.pNow}</p>
       </div>
       <div class="inline-links" style="margin-top: 8px;">
         <a href={links.github.href} rel="noopener noreferrer">GitHub</a>
@@ -38,7 +65,10 @@ import { ICONS, links, site } from '../data/site';
         <span class="sep" aria-hidden="true">·</span>
         <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a>
         <span class="sep" aria-hidden="true">·</span>
-        <a href="/contact">Contact</a>
+        <a href="/contact">
+          <span class="lang-en">{ui.en.contact}</span>
+          <span class="lang-es">{ui.es.contact}</span>
+        </a>
       </div>
     </article>
   </main>

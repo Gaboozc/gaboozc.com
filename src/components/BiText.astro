@@ -1,0 +1,11 @@
+---
+interface Props {
+  en: string;
+  es: string;
+  class?: string;
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'li' | 'div' | 'label' | 'option' | 'a' | 'button';
+}
+const { en, es, class: className, as: Tag = 'span' } = Astro.props;
+---
+<Tag class:list={['lang-en', className]}>{en}</Tag>
+<Tag class:list={['lang-es', className]}>{es}</Tag>

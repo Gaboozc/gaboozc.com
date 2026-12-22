@@ -5,24 +5,44 @@ import {
   getGuides,
   guideContactHref,
   guideHref,
+  guideSlug,
   guideTopicsMeta,
 } from '../../lib/content';
-import { ICONS, site } from '../../data/site';
+import { ICONS } from '../../data/site';
+import { pages } from '../../i18n/pages';
+import { ui } from '../../i18n/ui';
+import { guidesEs } from '../../i18n/content-es';
 
 const guides = await getGuides();
 const business = guides.filter((g) => g.data.track === 'business');
 const technical = guides.filter((g) => g.data.track === 'technical');
+const t = pages.guides;
 ---
-<Base title="Guides" description={site.guidesSubtitle} section="guides">
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="guides"
+>
   <main class="page-main shell">
-    <PageChrome sectionLabel="guides" iconPath={ICONS.guides} />
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.guides}
+    />
     <header class="page-header">
-      <h1>Guides</h1>
-      <p class="subtitle">{site.guidesSubtitle}</p>
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
     </header>
 
     <div class="card panel-pad" style="margin-top: 20px;">
-      <p class="guides-intro">{site.guidesIndexIntro}</p>
+      <p class="guides-intro lang-en">{t.en.intro}</p>
+      <p class="guides-intro lang-es">{t.es.intro}</p>
     </div>
 
     <div class="guide-groups">
@@ -30,23 +50,38 @@ const technical = guides.filter((g) => g.data.track === 'technical');
         <summary>
           <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span class="guide-summary-text">
-            <span class="guide-summary-title">Business &amp; Teams</span>
-            <span class="guide-summary-sub">6 guides · strategy, WhatsApp, funnels, workflows, RAG</span>
+            <span class="guide-summary-title lang-en">{t.en.businessTitle}</span>
+            <span class="guide-summary-title lang-es">{t.es.businessTitle}</span>
+            <span class="guide-summary-sub lang-en">{t.en.businessSub}</span>
+            <span class="guide-summary-sub lang-es">{t.es.businessSub}</span>
           </span>
         </summary>
         <ul class="entry-list">
-          {business.map((entry) => (
-            <li>
-              <a class="entry" href={guideHref(entry.id)}>
-                <span class="entry-year"></span>
-                <span class="entry-body">
-                  <span class="entry-title">{entry.data.title}</span>
-                  <span class="entry-desc">{entry.data.hook}</span>
-                  <span class="entry-meta">{guideTopicsMeta(entry.data.topics)}</span>
-                </span>
-              </a>
-            </li>
-          ))}
+          {business.map((entry) => {
+            const slug = guideSlug(entry.id);
+            const es = guidesEs[slug];
+            return (
+              <li>
+                <a class="entry" href={guideHref(entry.id)}>
+                  <span class="entry-year"></span>
+                  <span class="entry-body">
+                    <span class="entry-title">
+                      <span class="lang-en">{entry.data.title}</span>
+                      <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                    </span>
+                    <span class="entry-desc">
+                      <span class="lang-en">{entry.data.hook}</span>
+                      <span class="lang-es">{es?.hook ?? entry.data.hook}</span>
+                    </span>
+                    <span class="entry-meta">
+                      <span class="lang-en">{guideTopicsMeta(entry.data.topics)}</span>
+                      <span class="lang-es">{guideTopicsMeta(es?.topics ?? entry.data.topics)}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </details>
 
@@ -54,33 +89,58 @@ const technical = guides.filter((g) => g.data.track === 'technical');
         <summary>
           <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span class="guide-summary-text">
-            <span class="guide-summary-title">Technical &amp; Agencies</span>
-            <span class="guide-summary-sub">5 guides · ESP32, Instagram automation, n8n, MCP servers</span>
+            <span class="guide-summary-title lang-en">{t.en.technicalTitle}</span>
+            <span class="guide-summary-title lang-es">{t.es.technicalTitle}</span>
+            <span class="guide-summary-sub lang-en">{t.en.technicalSub}</span>
+            <span class="guide-summary-sub lang-es">{t.es.technicalSub}</span>
           </span>
         </summary>
         <ul class="entry-list">
-          {technical.map((entry) => (
-            <li>
-              <a class="entry" href={guideHref(entry.id)}>
-                <span class="entry-year"></span>
-                <span class="entry-body">
-                  <span class="entry-title">{entry.data.title}</span>
-                  <span class="entry-desc">{entry.data.hook}</span>
-                  <span class="entry-meta">{guideTopicsMeta(entry.data.topics)}</span>
-                </span>
-              </a>
-            </li>
-          ))}
+          {technical.map((entry) => {
+            const slug = guideSlug(entry.id);
+            const es = guidesEs[slug];
+            return (
+              <li>
+                <a class="entry" href={guideHref(entry.id)}>
+                  <span class="entry-year"></span>
+                  <span class="entry-body">
+                    <span class="entry-title">
+                      <span class="lang-en">{entry.data.title}</span>
+                      <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                    </span>
+                    <span class="entry-desc">
+                      <span class="lang-en">{entry.data.hook}</span>
+                      <span class="lang-es">{es?.hook ?? entry.data.hook}</span>
+                    </span>
+                    <span class="entry-meta">
+                      <span class="lang-en">{guideTopicsMeta(entry.data.topics)}</span>
+                      <span class="lang-es">{guideTopicsMeta(es?.topics ?? entry.data.topics)}</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </details>
     </div>
 
     <aside class="cta-box">
-      <h2>Want the full guide (EN &amp; ES editions)?</h2>
-      <p>Fill out the contact form to request the full guide (EN &amp; ES editions). Summaries stay on this site.</p>
+      <h2>
+        <span class="lang-en">{ui.en.ctaGuideTitle}</span>
+        <span class="lang-es">{ui.es.ctaGuideTitle}</span>
+      </h2>
+      <p class="lang-en">{ui.en.ctaGuidesIndexBody}</p>
+      <p class="lang-es">{ui.es.ctaGuidesIndexBody}</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href={guideContactHref()}>Request the full guide</a>
-        <a class="cta-secondary" href="/contact">Open contact form →</a>
+        <a class="btn btn-primary" href={guideContactHref()}>
+          <span class="lang-en">{ui.en.requestGuide}</span>
+          <span class="lang-es">{ui.es.requestGuide}</span>
+        </a>
+        <a class="cta-secondary" href="/contact">
+          <span class="lang-en">{ui.en.openContact}</span>
+          <span class="lang-es">{ui.es.openContact}</span>
+        </a>
       </div>
     </aside>
   </main>

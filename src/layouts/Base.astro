@@ -3,40 +3,53 @@ import '../styles/global.css';
 import TopNav from '../components/TopNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
+import { ui } from '../i18n/ui';
 
 interface Props {
   title?: string;
+  titleEs?: string;
   description?: string;
+  descriptionEs?: string;
   section?: 'home' | 'about' | 'faqs' | 'blog' | 'guides' | 'projects' | 'contact' | 'docs' | 'mcp' | 'other';
 }
 
 const {
   title = site.title,
+  titleEs,
   description = site.description,
+  descriptionEs,
   section = 'other',
 } = Astro.props;
 
-const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
+const pageTitleEn = title === site.title ? title : `${title} · ${site.name}`;
+const pageTitleEs = titleEs
+  ? titleEs === site.title
+    ? titleEs
+    : `${titleEs} · ${site.name}`
+  : pageTitleEn;
+const descEs = descriptionEs ?? description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description} data-desc-en={description} data-desc-es={descEs} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/rss.xml" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitleEn} data-og-title-en={pageTitleEn} data-og-title-es={pageTitleEs} />
+    <meta property="og:description" content={description} data-og-desc-en={description} data-og-desc-es={descEs} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <title>{pageTitle}</title>
+    <title data-title-en={pageTitleEn} data-title-es={pageTitleEs}>{pageTitleEn}</title>
+    <script is:inline src="/lang-boot.js"></script>
   </head>
   <body>
-    <a class="skip" href="#content">Skip to content</a>
+    <a class="skip lang-en" href="#content">{ui.en.skip}</a>
+    <a class="skip lang-es" href="#content">{ui.es.skip}</a>
     <div class="page">
       <TopNav section={section} />
       <div id="content">
@@ -44,5 +57,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
       <SiteFooter />
     </div>
+    <script>
+      import '../scripts/i18n.ts';
+    </script>
   </body>
 </html>

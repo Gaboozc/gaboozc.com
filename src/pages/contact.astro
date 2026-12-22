@@ -2,22 +2,52 @@
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
 import { getGuides, guideSlug } from '../lib/content';
-import { ICONS, site } from '../data/site';
+import { ICONS } from '../data/site';
+import { pages } from '../i18n/pages';
+import { guidesEs } from '../i18n/content-es';
 
 const guides = await getGuides();
+const t = pages.contact;
 ---
-<Base title="Contact" description={site.contactSubtitle} section="contact">
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="contact"
+>
   <main class="page-main shell">
-    <PageChrome sectionLabel="contact" iconPath={ICONS.contact} />
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.contact}
+    />
     <header class="page-header">
-      <h1>Contact</h1>
-      <p class="subtitle">{site.contactSubtitle}</p>
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
     </header>
 
     <div class="card panel-pad contact-card" style="margin-top: 20px;">
-      <p class="contact-note">{site.contactIntro}</p>
+      <p class="contact-note lang-en">{t.en.intro}</p>
+      <p class="contact-note lang-es">{t.es.intro}</p>
 
-      <form id="contact-form" class="contact-form" novalidate>
+      <form
+        id="contact-form"
+        class="contact-form"
+        novalidate
+        data-msg-sending-en={t.en.sending}
+        data-msg-sending-es={t.es.sending}
+        data-msg-submit-en={t.en.submit}
+        data-msg-submit-es={t.es.submit}
+        data-msg-err-en={t.en.errGeneric}
+        data-msg-err-es={t.es.errGeneric}
+        data-msg-net-en={t.en.errNetwork}
+        data-msg-net-es={t.es.errNetwork}
+      >
         <div class="hp" aria-hidden="true">
           <label for="company_website">Company website</label>
           <input
@@ -30,67 +60,111 @@ const guides = await getGuides();
         </div>
 
         <div class="field">
-          <label for="name">Name</label>
+          <label for="name">
+            <span class="lang-en">{t.en.name}</span>
+            <span class="lang-es">{t.es.name}</span>
+          </label>
           <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" />
         </div>
 
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">
+            <span class="lang-en">{t.en.email}</span>
+            <span class="lang-es">{t.es.email}</span>
+          </label>
           <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" />
         </div>
 
         <div class="field">
-          <label for="topic">Topic</label>
+          <label for="topic">
+            <span class="lang-en">{t.en.topic}</span>
+            <span class="lang-es">{t.es.topic}</span>
+          </label>
           <select id="topic" name="topic" required>
-            <option value="">Select a topic</option>
-            <option value="guide">Request a full guide</option>
-            <option value="consulting">Consulting / Project</option>
-            <option value="role">Engineering role</option>
-            <option value="general">General inquiry</option>
+            <option value="" data-label-en={t.en.topicPlaceholder} data-label-es={t.es.topicPlaceholder}>{t.en.topicPlaceholder}</option>
+            <option value="guide" data-label-en={t.en.topicGuide} data-label-es={t.es.topicGuide}>{t.en.topicGuide}</option>
+            <option value="consulting" data-label-en={t.en.topicConsulting} data-label-es={t.es.topicConsulting}>{t.en.topicConsulting}</option>
+            <option value="role" data-label-en={t.en.topicRole} data-label-es={t.es.topicRole}>{t.en.topicRole}</option>
+            <option value="general" data-label-en={t.en.topicGeneral} data-label-es={t.es.topicGeneral}>{t.en.topicGeneral}</option>
           </select>
         </div>
 
         <div class="field-row guide-fields" id="guide-fields" hidden>
           <div class="field">
-            <label for="guide">Guide</label>
+            <label for="guide">
+              <span class="lang-en">{t.en.guide}</span>
+              <span class="lang-es">{t.es.guide}</span>
+            </label>
             <select id="guide" name="guide">
-              <option value="">Select a guide</option>
-              {guides.map((entry) => (
-                <option value={guideSlug(entry.id)}>{entry.data.title}</option>
-              ))}
-              <option value="all">All / multiple guides</option>
+              <option value="" data-label-en={t.en.guidePlaceholder} data-label-es={t.es.guidePlaceholder}>{t.en.guidePlaceholder}</option>
+              {guides.map((entry) => {
+                const slug = guideSlug(entry.id);
+                const esTitle = guidesEs[slug]?.title ?? entry.data.title;
+                return (
+                  <option value={slug} data-label-en={entry.data.title} data-label-es={esTitle}>
+                    {entry.data.title}
+                  </option>
+                );
+              })}
+              <option value="all" data-label-en={t.en.guideAll} data-label-es={t.es.guideAll}>{t.en.guideAll}</option>
             </select>
           </div>
           <div class="field">
-            <label for="edition">Edition</label>
+            <label for="edition">
+              <span class="lang-en">{t.en.edition}</span>
+              <span class="lang-es">{t.es.edition}</span>
+            </label>
             <select id="edition" name="edition">
-              <option value="en">English</option>
-              <option value="es">Spanish</option>
-              <option value="both" selected>Both (EN &amp; ES)</option>
+              <option value="en" data-label-en={t.en.editionEn} data-label-es={t.es.editionEn}>{t.en.editionEn}</option>
+              <option value="es" data-label-en={t.en.editionEs} data-label-es={t.es.editionEs}>{t.en.editionEs}</option>
+              <option value="both" selected data-label-en={t.en.editionBoth} data-label-es={t.es.editionBoth}>{t.en.editionBoth}</option>
             </select>
           </div>
         </div>
 
         <div class="field">
-          <label for="message">Message</label>
+          <label for="message">
+            <span class="lang-en">{t.en.message}</span>
+            <span class="lang-es">{t.es.message}</span>
+          </label>
           <textarea id="message" name="message" required maxlength="4000" rows="6"></textarea>
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-primary" type="submit" id="contact-submit">Send message</button>
+          <button
+            class="btn btn-primary"
+            type="submit"
+            id="contact-submit"
+            data-label-en={t.en.submit}
+            data-label-es={t.es.submit}
+          >{t.en.submit}</button>
           <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
         </div>
       </form>
 
       <div class="form-success" id="contact-success" hidden>
-        <h2>Message sent</h2>
-        <p>Thanks — your message was delivered. I will reply to the email you provided.</p>
+        <h2>
+          <span class="lang-en">{t.en.successTitle}</span>
+          <span class="lang-es">{t.es.successTitle}</span>
+        </h2>
+        <p class="lang-en">{t.en.successBody}</p>
+        <p class="lang-es">{t.es.successBody}</p>
       </div>
     </div>
   </main>
 </Base>
 
 <script>
+  function currentLang(): 'en' | 'es' {
+    const lang = document.documentElement.getAttribute('data-lang');
+    return lang === 'es' ? 'es' : 'en';
+  }
+
+  function formMsg(form: HTMLFormElement, key: string): string {
+    const lang = currentLang();
+    return form.getAttribute(`data-msg-${key}-${lang}`) || form.getAttribute(`data-msg-${key}-en`) || '';
+  }
+
   function initContactForm() {
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     const topicEl = document.getElementById('topic') as HTMLSelectElement | null;
@@ -101,7 +175,6 @@ const guides = await getGuides();
     const successEl = document.getElementById('contact-success') as HTMLElement | null;
 
     if (!form || form.dataset.bound === '1') {
-      // Still refresh query prefill on soft navigations.
       if (topicEl && guideEl && guideFields) {
         const params = new URLSearchParams(window.location.search);
         if (params.get('topic') === 'guide') {
@@ -150,7 +223,7 @@ const guides = await getGuides();
       statusEl.textContent = '';
       statusEl.classList.remove('is-error');
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
+      submitBtn.textContent = formMsg(form, 'sending');
 
       const data = new FormData(form);
       const payload = {
@@ -172,20 +245,20 @@ const guides = await getGuides();
         const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
         if (!res.ok || !body.ok) {
-          statusEl.textContent = body.error || 'Something went wrong. Please try again.';
+          statusEl.textContent = body.error || formMsg(form, 'err');
           statusEl.classList.add('is-error');
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Send message';
+          submitBtn.textContent = formMsg(form, 'submit');
           return;
         }
 
         form.hidden = true;
         successEl.hidden = false;
       } catch {
-        statusEl.textContent = 'Network error. Please try again.';
+        statusEl.textContent = formMsg(form, 'net');
         statusEl.classList.add('is-error');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Send message';
+        submitBtn.textContent = formMsg(form, 'submit');
       }
     });
   }

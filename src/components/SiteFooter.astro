@@ -1,11 +1,30 @@
 ---
 import { links } from '../data/site';
+import { ui } from '../i18n/ui';
 ---
 <footer class="site-footer shell">
-  <a href="/contact">Contact</a><span class="sep" aria-hidden="true">·</span>
-  <a href={links.linkedin.href} rel="noopener noreferrer">LinkedIn</a><span class="sep" aria-hidden="true">·</span>
-  <a href={links.github.href} rel="noopener noreferrer">GitHub</a><span class="sep" aria-hidden="true">·</span>
-  <a href={links.studio.href} rel="noopener noreferrer">AlphaDev</a><span class="sep" aria-hidden="true">·</span>
-  <a href="/docs">Docs</a><span class="sep" aria-hidden="true">·</span>
-  <a href="/mcp">MCP</a>
+  <a href="/contact">
+    <span class="lang-en">{ui.en.contact}</span>
+    <span class="lang-es">{ui.es.contact}</span>
+  </a><span class="sep" aria-hidden="true">·</span>
+  <a href={links.linkedin.href} rel="noopener noreferrer">
+    <span class="lang-en">{ui.en.linkedin}</span>
+    <span class="lang-es">{ui.es.linkedin}</span>
+  </a><span class="sep" aria-hidden="true">·</span>
+  <a href={links.github.href} rel="noopener noreferrer">
+    <span class="lang-en">{ui.en.github}</span>
+    <span class="lang-es">{ui.es.github}</span>
+  </a><span class="sep" aria-hidden="true">·</span>
+  <a href={links.studio.href} rel="noopener noreferrer">
+    <span class="lang-en">{ui.en.alphadev}</span>
+    <span class="lang-es">{ui.es.alphadev}</span>
+  </a><span class="sep" aria-hidden="true">·</span>
+  <a href="/docs">
+    <span class="lang-en">{ui.en.docs}</span>
+    <span class="lang-es">{ui.es.docs}</span>
+  </a><span class="sep" aria-hidden="true">·</span>
+  <a href="/mcp">
+    <span class="lang-en">{ui.en.mcp}</span>
+    <span class="lang-es">{ui.es.mcp}</span>
+  </a>
 </footer>

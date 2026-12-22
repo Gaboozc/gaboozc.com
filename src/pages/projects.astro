@@ -2,31 +2,55 @@
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
 import { getSystems } from '../lib/content';
-import { ICONS, projectYear, projectsHref, site } from '../data/site';
+import { ICONS, projectYear, projectsHref } from '../data/site';
+import { pages } from '../i18n/pages';
+import { systemsEs } from '../i18n/content-es';
 
 const systems = await getSystems();
+const t = pages.projects;
 ---
-<Base title="Projects" description={site.projectsSubtitle} section="projects">
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="projects"
+>
   <main class="page-main shell">
-    <PageChrome sectionLabel="projects" iconPath={ICONS.projects} />
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.projects}
+    />
     <header class="page-header">
-      <h1>Projects</h1>
-      <p class="subtitle">{site.projectsSubtitle}</p>
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
     </header>
 
     <div class="card panel-pad" style="margin-top: 20px;">
       <ul class="entry-list">
-        {systems.map((entry) => (
-          <li>
-            <a class="entry" href={projectsHref(entry.id)}>
-              <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
-              <span class="entry-body">
-                <span class="entry-title">{entry.data.title}</span>
-                <span class="entry-meta">{entry.data.summary}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+        {systems.map((entry) => {
+          const es = systemsEs[entry.id];
+          return (
+            <li>
+              <a class="entry" href={projectsHref(entry.id)}>
+                <span class="entry-year">{projectYear[entry.id] ?? '—'}</span>
+                <span class="entry-body">
+                  <span class="entry-title">
+                    <span class="lang-en">{entry.data.title}</span>
+                    <span class="lang-es">{es?.title ?? entry.data.title}</span>
+                  </span>
+                  <span class="entry-meta lang-en">{entry.data.summary}</span>
+                  <span class="entry-meta lang-es">{es?.summary ?? entry.data.summary}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </main>

@@ -4,6 +4,9 @@ import Base from '../../layouts/Base.astro';
 import PageChrome from '../../components/PageChrome.astro';
 import { getWriting } from '../../lib/content';
 import { ICONS } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { pages } from '../../i18n/pages';
+import { writingEs } from '../../i18n/content-es';
 
 export async function getStaticPaths() {
   const writing = await getWriting();
@@ -15,27 +18,50 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const es = writingEs[entry.id];
+const t = pages.blog;
 ---
-<Base title={entry.data.title} description={entry.data.title} section="blog">
+<Base
+  title={entry.data.title}
+  titleEs={es?.title ?? entry.data.title}
+  description={entry.data.title}
+  descriptionEs={es?.title ?? entry.data.title}
+  section="blog"
+>
   <main class="page-main shell">
     <PageChrome
       backHref="/blog"
-      backLabel="← back to blog"
-      sectionLabel="blog"
+      backLabelEn={ui.en.backBlog}
+      backLabelEs={ui.es.backBlog}
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
       iconPath={ICONS.blog}
     />
     <header class="page-header">
-      <h1>{entry.data.title}</h1>
-      <p class="detail-meta">{entry.data.tags.join(', ')} · {entry.data.minutes} min · {entry.data.dateLabelLong}</p>
+      <h1>
+        <span class="lang-en">{entry.data.title}</span>
+        <span class="lang-es">{es?.title ?? entry.data.title}</span>
+      </h1>
+      <p class="detail-meta lang-en">{entry.data.tags.join(', ')} · {entry.data.minutes} min · {entry.data.dateLabelLong}</p>
+      <p class="detail-meta lang-es">{(es?.tags ?? entry.data.tags).join(', ')} · {entry.data.minutes} min · {es?.dateLabelLong ?? entry.data.dateLabelLong}</p>
     </header>
     <article class="card panel-pad" style="margin-top: 20px;">
-      <div class="prose">
+      <div class="prose lang-en">
         <Content />
+      </div>
+      <div class="prose lang-es">
+        {es?.bodyHtml ? <div set:html={es.bodyHtml} /> : null}
       </div>
     </article>
     <div class="bottom-links">
-      <a href="/blog">← all posts</a>
-      <a href={`/blog/${entry.id}.md`}>View Markdown</a>
+      <a href="/blog">
+        <span class="lang-en">{ui.en.allPosts}</span>
+        <span class="lang-es">{ui.es.allPosts}</span>
+      </a>
+      <a href={`/blog/${entry.id}.md`}>
+        <span class="lang-en">{ui.en.viewMarkdown}</span>
+        <span class="lang-es">{ui.es.viewMarkdown}</span>
+      </a>
     </div>
   </main>
 </Base>

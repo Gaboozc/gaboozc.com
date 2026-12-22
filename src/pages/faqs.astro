@@ -1,100 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageChrome from '../components/PageChrome.astro';
-import { ICONS, site } from '../data/site';
+import { ICONS } from '../data/site';
+import { pages } from '../i18n/pages';
+
+const t = pages.faqs;
+const count = t.en.items.length;
 ---
-<Base title="FAQs" description={site.faqsSubtitle} section="faqs">
+<Base
+  title={t.en.title}
+  titleEs={t.es.title}
+  description={t.en.subtitle}
+  descriptionEs={t.es.subtitle}
+  section="faqs"
+>
   <main class="page-main shell">
-    <PageChrome sectionLabel="faqs" iconPath={ICONS.faqs} />
+    <PageChrome
+      sectionLabelEn={t.en.sectionLabel}
+      sectionLabelEs={t.es.sectionLabel}
+      iconPath={ICONS.faqs}
+    />
     <header class="page-header">
-      <h1>FAQs</h1>
-      <p class="subtitle">{site.faqsSubtitle}</p>
+      <h1>
+        <span class="lang-en">{t.en.title}</span>
+        <span class="lang-es">{t.es.title}</span>
+      </h1>
+      <p class="subtitle lang-en">{t.en.subtitle}</p>
+      <p class="subtitle lang-es">{t.es.subtitle}</p>
     </header>
 
     <div class="guide-groups" style="margin-top: 20px;">
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">Who is Gabriel Zavarse, and what do you do?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>I'm an AI &amp; Full-Stack Engineer and founder of AlphaDev Studios, based in Mexico and working remotely with teams in the US and Latin America. Since October 2026 I also work as an AI &amp; Backend Systems Engineer on Miami Dade College's Digital Platform.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">What did you do before software engineering?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>Telecommunications. From 2022 to 2025 I was Lead Technician &amp; Project Manager Assistant at Wiring Technologies Inc, delivering telecom infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">What do you teach at 4Geeks Academy?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>I've been a Teaching Assistant at 4Geeks Academy since May 2025, and I teach and mentor AI Engineering for US cohorts — students from across the United States. Mentoring covers production APIs, RAG pipelines, agentic workflows, and code review.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">How do you build software, and what is your stack?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>I work with Python, TypeScript, React, FastAPI, Flask, Node.js, PostgreSQL, Supabase (RLS), RAG, MCP, and LangGraph. Day to day I run a multi-agent workflow with separate architect, builder, cleaner, and independent QA phases, with human approval before publishing. In October 2026 my project GhostOperator placed 2nd at the Frontier Labs Hackathon.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">How can I request the full AlphaDev Practical AI Guides (EN &amp; ES)?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>Read any summary on <a href="/guides">/guides</a>, then use the <a href="/contact?topic=guide">contact form</a> to request the full guide. Editions are available in English and Spanish.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">How can I contact you?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>Only through the <a href="/contact">contact form</a>. Direct email addresses are not published on this site.</p>
-        </div>
-      </details>
-
-      <details class="guide-group faq-item">
-        <summary>
-          <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span class="guide-summary-text">
-            <span class="guide-summary-title">What languages do you work in?</span>
-          </span>
-        </summary>
-        <div class="faq-answer">
-          <p>Spanish (native) and English (C1, fluent).</p>
-        </div>
-      </details>
+      {Array.from({ length: count }, (_, i) => {
+        const en = t.en.items[i];
+        const es = t.es.items[i];
+        return (
+          <details class="guide-group faq-item">
+            <summary>
+              <svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="guide-summary-text">
+                <span class="guide-summary-title lang-en">{en.q}</span>
+                <span class="guide-summary-title lang-es">{es.q}</span>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              {'aHtml' in en && en.aHtml ? (
+                <p class="lang-en" set:html={en.aHtml} />
+              ) : (
+                <p class="lang-en">{'a' in en ? en.a : ''}</p>
+              )}
+              {'aHtml' in es && es.aHtml ? (
+                <p class="lang-es" set:html={es.aHtml} />
+              ) : (
+                <p class="lang-es">{'a' in es ? es.a : ''}</p>
+              )}
+            </div>
+          </details>
+        );
+      })}
     </div>
   </main>
 </Base>

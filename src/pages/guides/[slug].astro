@@ -10,6 +10,9 @@ import {
   guideTopicsMeta,
 } from '../../lib/content';
 import { ICONS } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { guidesEs } from '../../i18n/content-es';
+import { pages } from '../../i18n/pages';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -26,51 +29,94 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const contactHref = guideContactHref(entry.id);
+const slug = guideSlug(entry.id);
+const es = guidesEs[slug];
+const tGuides = pages.guides;
 ---
-<Base title={entry.data.title} description={entry.data.hook} section="guides">
+<Base
+  title={entry.data.title}
+  titleEs={es?.title ?? entry.data.title}
+  description={entry.data.hook}
+  descriptionEs={es?.hook ?? entry.data.hook}
+  section="guides"
+>
   <main class="page-main shell">
     <PageChrome
       backHref="/guides"
-      backLabel="← back to guides"
-      sectionLabel="guides"
+      backLabelEn={ui.en.backGuides}
+      backLabelEs={ui.es.backGuides}
+      sectionLabelEn={tGuides.en.sectionLabel}
+      sectionLabelEs={tGuides.es.sectionLabel}
       iconPath={ICONS.guides}
     />
     <header class="page-header">
-      <h1>{entry.data.hook}</h1>
-      <p class="detail-meta">{entry.data.title} · {guideTopicsMeta(entry.data.topics)} · {entry.data.level}</p>
+      <h1>
+        <span class="lang-en">{entry.data.hook}</span>
+        <span class="lang-es">{es?.hook ?? entry.data.hook}</span>
+      </h1>
+      <p class="detail-meta lang-en">{entry.data.title} · {guideTopicsMeta(entry.data.topics)} · {entry.data.level}</p>
+      <p class="detail-meta lang-es">{es?.title ?? entry.data.title} · {guideTopicsMeta(es?.topics ?? entry.data.topics)} · {es?.level ?? entry.data.level}</p>
     </header>
 
     <article class="card panel-pad" style="margin-top: 20px;">
-      <div class="prose">
+      <div class="prose lang-en">
         <p>{entry.data.summary}</p>
-        <h2>Who it's for</h2>
+        <h2>{ui.en.whoFor}</h2>
         <p>{entry.data.audience}</p>
         <Content />
+      </div>
+      <div class="prose lang-es">
+        <p>{es?.summary ?? entry.data.summary}</p>
+        <h2>{ui.es.whoFor}</h2>
+        <p>{es?.audience ?? entry.data.audience}</p>
+        {es?.bodyHtml ? <div set:html={es.bodyHtml} /> : null}
       </div>
     </article>
 
     <aside class="cta-box">
-      <h2>Want the full guide (EN &amp; ES editions)?</h2>
-      <p>Fill out the contact form to request the full guide (EN &amp; ES editions). This page is a summary only.</p>
+      <h2>
+        <span class="lang-en">{ui.en.ctaGuideTitle}</span>
+        <span class="lang-es">{ui.es.ctaGuideTitle}</span>
+      </h2>
+      <p class="lang-en">{ui.en.ctaGuideBody}</p>
+      <p class="lang-es">{ui.es.ctaGuideBody}</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href={contactHref}>Request the full guide</a>
-        <a class="cta-secondary" href="/contact">Open contact form →</a>
+        <a class="btn btn-primary" href={contactHref}>
+          <span class="lang-en">{ui.en.requestGuide}</span>
+          <span class="lang-es">{ui.es.requestGuide}</span>
+        </a>
+        <a class="cta-secondary" href="/contact">
+          <span class="lang-en">{ui.en.openContact}</span>
+          <span class="lang-es">{ui.es.openContact}</span>
+        </a>
       </div>
     </aside>
 
     <nav class="pager" aria-label="Guide navigation">
       {prev ? (
         <a href={guideHref(prev.id)}>
-          <span class="label">← previous</span>
-          <span>{prev.data.title}</span>
+          <span class="label">
+            <span class="lang-en">{ui.en.previous}</span>
+            <span class="lang-es">{ui.es.previous}</span>
+          </span>
+          <span>
+            <span class="lang-en">{prev.data.title}</span>
+            <span class="lang-es">{guidesEs[guideSlug(prev.id)]?.title ?? prev.data.title}</span>
+          </span>
         </a>
       ) : (
         <span></span>
       )}
       {next ? (
         <a class="next" href={guideHref(next.id)}>
-          <span class="label">next →</span>
-          <span>{next.data.title}</span>
+          <span class="label">
+            <span class="lang-en">{ui.en.next}</span>
+            <span class="lang-es">{ui.es.next}</span>
+          </span>
+          <span>
+            <span class="lang-en">{next.data.title}</span>
+            <span class="lang-es">{guidesEs[guideSlug(next.id)]?.title ?? next.data.title}</span>
+          </span>
         </a>
       ) : (
         <span></span>
@@ -78,8 +124,14 @@ const contactHref = guideContactHref(entry.id);
     </nav>
 
     <div class="bottom-links">
-      <a href="/guides">← all guides</a>
-      <a href="/contact">contact</a>
+      <a href="/guides">
+        <span class="lang-en">{ui.en.allGuides}</span>
+        <span class="lang-es">{ui.es.allGuides}</span>
+      </a>
+      <a href="/contact">
+        <span class="lang-en">{ui.en.contact}</span>
+        <span class="lang-es">{ui.es.contact}</span>
+      </a>
     </div>
   </main>
 </Base>
