@@ -104,6 +104,13 @@ export const GUIDE_SLUGS = [
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 export const GUIDE_SLUG_SET = new Set<string>(GUIDE_SLUGS);
 
+/** Special guide-request option: request more than one guide in a single submission. */
+export const MULTIPLE_GUIDES_VALUE = 'multiple-guides';
+export const GUIDE_REQUEST_VALUE_SET = new Set<string>([
+  ...GUIDE_SLUGS,
+  MULTIPLE_GUIDES_VALUE,
+]);
+
 export const GUIDE_EDITIONS = ['en', 'es', 'both'] as const;
 export type GuideEdition = (typeof GUIDE_EDITIONS)[number];
 

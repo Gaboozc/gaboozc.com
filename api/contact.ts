@@ -6,7 +6,7 @@ import {
   EMAIL_RE,
   GUIDE_EDITION_LABELS,
   GUIDE_EDITIONS,
-  GUIDE_SLUG_SET,
+  GUIDE_REQUEST_VALUE_SET,
   MESSAGE_MIN_LENGTH,
   type ContactMethod,
   type ContactTopic,
@@ -196,7 +196,7 @@ function validateGuide(payload: ContactPayload): Response | {
   if (!email || !EMAIL_RE.test(email)) {
     return json(400, { ok: false, error: 'A valid email address is required.' });
   }
-  if (!guide || !GUIDE_SLUG_SET.has(guide)) {
+  if (!guide || !GUIDE_REQUEST_VALUE_SET.has(guide)) {
     return json(400, { ok: false, error: 'Please choose a valid guide.' });
   }
   if (!editionRaw || !isGuideEdition(editionRaw)) {

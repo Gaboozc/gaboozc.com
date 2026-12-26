@@ -2,6 +2,7 @@
 import { getGuides, guideSlug } from '../lib/content';
 import { pages } from '../i18n/pages';
 import { guidesEs } from '../i18n/content-es';
+import { MULTIPLE_GUIDES_VALUE } from '../../shared/form-constants';
 
 interface Props {
   /** Pre-select this guide slug on detail pages. */
@@ -13,7 +14,7 @@ const guides = await getGuides();
 const t = pages.guideRequest;
 const formId = selectedGuide ? `guide-request-form-${selectedGuide}` : 'guide-request-form';
 ---
-<section id="request-guide" class="card panel-pad guide-request-card" aria-labelledby="guide-request-title">
+<section id="request-guide" class="card panel-pad guide-request-card guide-request-card--glow" aria-labelledby="guide-request-title">
   <h2 id="guide-request-title">
     <span class="lang-en">{t.en.title}</span>
     <span class="lang-es">{t.es.title}</span>
@@ -65,6 +66,11 @@ const formId = selectedGuide ? `guide-request-form-${selectedGuide}` : 'guide-re
       </label>
       <select id={`${formId}-guide`} name="guide" required>
         <option value="" data-label-en={t.en.guidePlaceholder} data-label-es={t.es.guidePlaceholder}>{t.en.guidePlaceholder}</option>
+        <option
+          value={MULTIPLE_GUIDES_VALUE}
+          data-label-en={t.en.multipleGuides}
+          data-label-es={t.es.multipleGuides}
+        >{t.en.multipleGuides}</option>
         {guides.map((entry) => {
           const slug = guideSlug(entry.id);
           const esTitle = guidesEs[slug]?.title ?? entry.data.title;

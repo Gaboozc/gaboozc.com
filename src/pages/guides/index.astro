@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PageChrome from '../../components/PageChrome.astro';
 import {
   getGuides,
-  guideContactHref,
   guideHref,
   guideSlug,
   guideTopicsMeta,
@@ -11,7 +10,6 @@ import {
 import GuideRequestForm from '../../components/GuideRequestForm.astro';
 import { ICONS } from '../../data/site';
 import { pages } from '../../i18n/pages';
-import { ui } from '../../i18n/ui';
 import { guidesEs } from '../../i18n/content-es';
 
 const guides = await getGuides();
@@ -125,21 +123,6 @@ const t = pages.guides;
         </ul>
       </details>
     </div>
-
-    <aside class="cta-box">
-      <h2>
-        <span class="lang-en">{ui.en.ctaGuideTitle}</span>
-        <span class="lang-es">{ui.es.ctaGuideTitle}</span>
-      </h2>
-      <p class="lang-en">{ui.en.ctaGuidesIndexBody}</p>
-      <p class="lang-es">{ui.es.ctaGuidesIndexBody}</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href={guideContactHref()}>
-          <span class="lang-en">{ui.en.requestGuide}</span>
-          <span class="lang-es">{ui.es.requestGuide}</span>
-        </a>
-      </div>
-    </aside>
 
     <div style="margin-top: 28px;">
       <GuideRequestForm />

@@ -113,15 +113,15 @@ export const pages = {
       items: [
         {
           q: 'Who is Gabriel Zavarse, and what do you do?',
-          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios (founded in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering). I'm based in Mexico and work remotely with teams in the US and Latin America. Since October 2026 I also work as an AI & Backend Systems Engineer on Miami Dade College's Digital Platform.",
+          a: "I'm an AI & Full-Stack Engineer and founder of AlphaDev Studios (founded in 2025 during my transition from telecommunications to software development and AI engineering, collaborating with people across fields like marketing, which naturally evolved into digital engineering). I'm based in Mexico and work remotely with teams in the US and Latin America. Since October 2026 I also work as an AI System engineer on Miami Dade College's Digital Platform.",
         },
         {
           q: 'What did you do before software engineering?',
-          a: "Telecommunications. From 2022 to 2025 I was Lead Technician & Project Manager Assistant at Wiring Technologies Inc, delivering telecom infrastructure across theme parks, hotels, and hospitals — including Universal Orlando's Epic Universe, Orlando Health, and Marriott renovations.",
+          a: 'Before starting my career in full-stack software development and AI engineering, I worked in telecommunications as a Lead Technician and Assistant Project Manager at Wiring Technologies Inc., delivering telecom infrastructure across a diverse range of projects—including theme parks, hotels, and hospitals such as Epic Universe, Orlando Health, AdventHealth, and Marriott hotels, among others.',
         },
         {
-          q: 'What do you teach at 4Geeks Academy?',
-          a: "I've been a Teaching Assistant at 4Geeks Academy since May 2025, and I teach and mentor AI Engineering for US cohorts — students from across the United States. Mentoring covers production APIs, RAG pipelines, agentic workflows, and code review.",
+          q: 'What do you do at 4Geeks Academy?',
+          a: '4Geeks Academy is where I started my transition in 2024 through the Full-Stack Software Development bootcamp. Afterward, I got the opportunity to join the team—starting as a 1-on-1 mentor for Full-Stack students and advancing to Teaching Assistant (TA) for the AI Engineering cohorts, as well as serving as the mentor for the AI Engineering prework.',
         },
         {
           q: 'How do you build software, and what is your stack?',
@@ -150,15 +150,15 @@ export const pages = {
       items: [
         {
           q: '¿Quién es Gabriel Zavarse y a qué te dedicas?',
-          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios (fundado en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital). Tengo base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI & Backend Systems Engineer en la plataforma digital de Miami Dade College.',
+          a: 'Soy ingeniero AI & Full-Stack y fundador de AlphaDev Studios (fundado en 2025 durante mi transición de telecomunicaciones a desarrollo de software e ingeniería de IA, conociendo y colaborando con personas de áreas como marketing, lo que evolucionó hacia la ingeniería digital). Tengo base en México y trabajo remoto con equipos en EE. UU. y Latinoamérica. Desde octubre de 2026 también soy AI System engineer en la plataforma digital de Miami Dade College.',
         },
         {
           q: '¿Qué hacías antes de la ingeniería de software?',
-          a: 'Telecomunicaciones. De 2022 a 2025 fui Lead Technician & Project Manager Assistant en Wiring Technologies Inc, entregando infraestructura telecom en parques temáticos, hoteles y hospitales — entre ellos Universal Orlando’s Epic Universe, Orlando Health y renovaciones Marriott.',
+          a: 'Antes de empezar mi carrera en desarrollo de software full-stack e ingeniería de IA, trabajé en el área de telecomunicaciones como Lead Technician y asistente de Project Manager en Wiring Technologies Inc., entregando infraestructura de telecomunicaciones en una gran diversidad de proyectos como parques temáticos, hoteles y hospitales —incluyendo Epic Universe, Orlando Health, AdventHealth y hoteles Marriott, entre otros.',
         },
         {
-          q: '¿Qué enseñas en 4Geeks Academy?',
-          a: 'Soy Teaching Assistant en 4Geeks Academy desde mayo de 2025, y enseño y mentoreo AI Engineering en cohorts de EE. UU. — estudiantes de todo el país. La mentoría cubre APIs de producción, pipelines RAG, flujos agenticos y revisión de código.',
+          q: '¿Qué haces en 4Geeks Academy?',
+          a: 'En 4Geeks Academy inicié mi transición en 2024 con el bootcamp de Full-Stack Software Development. Después tuve la oportunidad de trabajar con ellos, empezando como mentor 1 a 1 para Full-Stack y avanzando hasta ser Teaching Assistant (TA) para los cohorts de AI Engineering, además de ser mentor del prework de AI Engineering.',
         },
         {
           q: '¿Cómo construyes software y cuál es tu stack?',
@@ -263,6 +263,7 @@ export const pages = {
       email: 'Email',
       guide: 'Guide',
       guidePlaceholder: 'Select a guide',
+      multipleGuides: 'Multiple guides',
       edition: 'Edition',
       editionEn: 'English',
       editionEs: 'Español',
@@ -283,6 +284,7 @@ export const pages = {
       email: 'Correo electrónico',
       guide: 'Guía',
       guidePlaceholder: 'Elige una guía',
+      multipleGuides: 'Múltiples guías',
       edition: 'Edición',
       editionEn: 'English',
       editionEs: 'Español',
